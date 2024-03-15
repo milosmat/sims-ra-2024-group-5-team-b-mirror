@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
-        Title="GuideOverview" Height="450" Width="800">
+        Title="Guide Overview" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -35,7 +35,7 @@
             <Button Click="ShowTourForm">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="../../Resources/Images/add.png" Width="20" Height="25"/>
-                    <TextBlock Text="Create" FontSize="14" VerticalAlignment="Center" Margin="5,0,0,0" />
+                    <TextBlock Text="Create tour" FontSize="14" VerticalAlignment="Center" Margin="5,0,0,0" />
                 </StackPanel>
             </Button>
             <Separator/>
