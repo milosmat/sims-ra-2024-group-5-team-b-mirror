@@ -51,3 +51,4 @@ namespace BookingApp.Application.UseCases
         }
     }
 }
+//u servise premesti poslovnu logiku a ostavi u viewmodelu samo detalje za prikaz
