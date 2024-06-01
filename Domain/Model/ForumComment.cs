@@ -4,7 +4,7 @@ using System.Linq;
 using BookingApp.Serializer;
 using System.Text;
 using System.Threading.Tasks;
-using BookingApp.Serializer;
+
 
 namespace BookingApp.Domain.Model
 {
