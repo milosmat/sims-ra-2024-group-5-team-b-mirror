@@ -35,45 +35,45 @@
 
             <Grid Grid.Row="1" VerticalAlignment="Center">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="200">
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="Home">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding HomeCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\home-icon-silhouette.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/home-icon-silhouette.png" Width="30" Height="30"/>
                             <TextBlock Text="Home (F1)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="CreateTourPage">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding CreateTourPageCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\add.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/add.png" Width="30" Height="30"/>
                             <TextBlock Text="Create tour (F2)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="AllToursPage">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding AllToursPageCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\front-of-bus.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/front-of-bus.png" Width="30" Height="30"/>
                             <TextBlock Text="All tours (F3)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="TodayToursPage">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding TodayToursPageCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\calendar.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/calendar.png" Width="30" Height="30"/>
                             <TextBlock Text="Today tours (F4)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="RequestsPage">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding RequestsPageCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\user-avatar.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/user-avatar.png" Width="30" Height="30"/>
                             <TextBlock Text="Requests (F5)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="ShowStatisticsPage">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding ShowStatisticsPageCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\pie-chart.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/pie-chart.png" Width="30" Height="30"/>
                             <TextBlock Text="Statistics (F6)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource LeftMenuButtonStyle}" Click="ShowSuperGuidePage">
+                    <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding ShowSuperGuidePageCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources\Images\Guide\trophy.png" Width="30" Height="30"/>
+                            <Image Source="../../../Resources/Images/Guide/trophy.png" Width="30" Height="30"/>
                             <TextBlock Text="Super guide (F7)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
