@@ -2,6 +2,7 @@
 using BookingApp.WPF.ViewModel.Guide;
 using System.Windows.Controls;
 using BookingApp.Domain.Model;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.View.Guide
 {
@@ -37,6 +38,13 @@ namespace BookingApp.WPF.View.Guide
             DataContext = _viewModel;
             this.PageTitle = "CREATE TOUR";
             this.PageIcon = "../../../Resources/Images/Guide/map.png";
+            Loaded += Page_Loaded;
         }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            FocusManager.SetFocusedElement(this, TourNameTextBox);
+        }
+     
     }
 }

@@ -170,7 +170,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         private void SetAchievedStatus(SuperGuide superGuide)
         {
             Status = "STATUS: ACHIEVED";
-            ValidTo = superGuide.ExpirationDate.ToString("yyyy.MM.dd");
+            ValidTo = superGuide.ExpirationDate.ToString("dd.MM.yyyy");
             NumberOfGuidedTours = _tourService.GetTotalGuidedToursSinceSuperStatus(user.Id, SelectedLanguage.Id, superGuide.AccuiredDate);
             List<int> instanceIds = _tourService.GetInstancesSinceSuperStatus(user.Id, SelectedLanguage.Id, superGuide.AccuiredDate);
             AverageGrade = _tourReviewService.GetAverageGrade(instanceIds);

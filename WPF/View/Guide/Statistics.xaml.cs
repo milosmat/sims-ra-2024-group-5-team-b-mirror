@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using BookingApp.WPF.ViewModel.Guide;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.View.Guide
 {
@@ -37,6 +38,13 @@ namespace BookingApp.WPF.View.Guide
             DataContext = _viewModel;
             this.PageTitle = "STATISTICS";
             this.PageIcon = "../../../Resources/Images/Guide/analytics.png";
+            Loaded += Page_Loaded;
         }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            FocusManager.SetFocusedElement(this, SearchToursButton);
+        }
+
     }
 }

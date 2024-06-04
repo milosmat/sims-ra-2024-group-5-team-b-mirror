@@ -42,9 +42,14 @@ namespace BookingApp.WPF.View.Guide
         {
             InitializeComponent();
             _viewModel = new HomeViewModel(user, mainwindow);
-            DataContext = this;
+            DataContext = _viewModel;
             this.PageTitle = "HOME";
             this.PageIcon = "../../../Resources/Images/Guide/house.png";
+            Loaded += Page_Loaded;
+        }
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            FocusManager.SetFocusedElement(this, SignOutButton);
         }
     }
 }

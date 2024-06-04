@@ -6,8 +6,19 @@
       xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
       mc:Ignorable="d"
-      Title="TourForm" Height="500" Width="750" Style="{StaticResource GuidePageStyle}">
+      Title="TourForm" Height="500" Width="750" Style="{StaticResource GuidePageStyle}"
+      Loaded="Page_Loaded">
+
+    <Page.InputBindings>
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding FindBestCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveTourCommand}" />
+        <KeyBinding Key="K" Modifiers="Control" Command="{Binding AddCheckpointsCommand}" />
+        <KeyBinding Key="I" Modifiers="Control" Command="{Binding AddImageCommand}" />
+        <KeyBinding Key="D" Modifiers="Control" Command="{Binding AddStartDateCommand}" />
+    </Page.InputBindings>
+
     <Grid Margin="20">
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -20,7 +31,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Recommended" Grid.Column="1" HorizontalAlignment="left" Margin="0,0,10,0" Width="170" Command="{Binding FindBestCommand}"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Content="Recommended (Ctrl + R)" Grid.Column="1" HorizontalAlignment="left" Margin="0,0,10,0" Width="170" Command="{Binding FindBestCommand}"/>
 
             <Label Style="{StaticResource GuideLabelStyle}" Content="Description (Alt + E):" Grid.Column="1" HorizontalAlignment="Right" Margin="130,0,80,0" FontWeight="Bold"/>
         </Grid>
@@ -49,21 +60,21 @@
                 </Grid.RowDefinitions>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Name (Alt + N):" FontWeight="Bold" Grid.Row="0" Grid.Column="0"/>
-                <TextBox  Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=TourName, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" Margin="5"/>
+                <TextBox x:Name="TourNameTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=TourName, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" Margin="5"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Location (Alt + L):" FontWeight="Bold" Grid.Row="1" Grid.Column="0"/>
-                <ComboBox Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           Grid.Row="1" Grid.Column="1" Width="150" HorizontalAlignment="Right"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Language (Alt + G):" FontWeight="Bold" Grid.Row="2" Grid.Column="0"/>
-                <ComboBox Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           Grid.Row="2" Grid.Column="1" Width="150" HorizontalAlignment="Right"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Capacity (Alt + C):" FontWeight="Bold" Grid.Row="3" Grid.Column="0"/>
-                <TextBox Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1" Margin="5"/>
+                <TextBox x:Name="CapacityTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1" Margin="5"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Duration hours (Alt + D):" FontWeight="Bold" Grid.Row="4" Grid.Column="0"/>
-                <TextBox Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged}" Grid.Row="4" Grid.Column="1" Margin="5"/>
+                <TextBox x:Name="DurationHoursTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged}" Grid.Row="4" Grid.Column="1" Margin="5"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Checkpoints:" FontWeight="Bold" Grid.Row="5" Grid.Column="0"/>
                 <Button Style="{StaticResource GuideButtonStyle}" Content="Add checkpoint (Ctrl + K)" Grid.Row="5" Grid.Column="1" HorizontalAlignment="right" Margin="5" Width="170" Command="{Binding AddCheckpointsCommand}"/>
@@ -74,7 +85,6 @@
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Start date:" FontWeight="Bold" Grid.Row="7" Grid.Column="0"/>
                 <Button Style="{StaticResource GuideButtonStyle}" Content="Add date (Ctrl + D)" Grid.Row="7" Grid.Column="1" HorizontalAlignment="right" Margin="5" Width="170" Command="{Binding AddStartDateCommand}"/>
             </Grid>
-
 
             <Border Grid.Column="1" BorderThickness="1" Padding="5">
                 <TextBox Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>

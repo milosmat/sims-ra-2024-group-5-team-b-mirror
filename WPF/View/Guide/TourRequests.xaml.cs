@@ -52,6 +52,12 @@ namespace BookingApp.WPF.View.Guide
             this.PageIcon = "../../../Resources/Images/Guide/personal.png";
             this.PageTitle = "REQUESTS";
             User = user;
+            Loaded += Page_Loaded;
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            FocusManager.SetFocusedElement(this, FilterButton);
         }
     }
 }

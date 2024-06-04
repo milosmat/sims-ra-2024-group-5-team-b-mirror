@@ -45,6 +45,11 @@ namespace BookingApp.WPF.View.Guide
             DataContext = _viewModel;
             this.PageTitle = "SUPER GUIDE";
             this.PageIcon = "../../../Resources/Images/Guide/badge.png";
+            Loaded += Page_Loaded;
+        }
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            FocusManager.SetFocusedElement(this, ShowProgressButton);
         }
     }
 

@@ -5,7 +5,14 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
       mc:Ignorable="d"
-      Title="Home" Height="450" Width="800">
+      Title="Home" Height="450" Width="800" Style="{StaticResource GuidePageStyle}"
+      Loaded="Page_Loaded">
+
+    <Page.InputBindings>
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding SignOutCommand}" />
+        <KeyBinding Key="Q" Modifiers="Control" Command="{Binding QuitJobCommand}" />
+    </Page.InputBindings>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*" />
@@ -28,12 +35,11 @@
 
             <StackPanel Margin="0,0,0,10">
                 <TextBlock Text="PROFILE:" FontWeight="Bold" />
-                <Button Content="SIGN OUT (Ctrl + O)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding SignOutCommand}"/>
-                <Button Content="QUIT JOB (Ctrl + Q)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding QuitJobCommand}"/>
+                <Button x:Name="SignOutButton" Content="SIGN OUT (Ctrl + O)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding SignOutCommand}"/>
+                <Button x:Name="QuitJobButton" Content="QUIT JOB (Ctrl + Q)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding QuitJobCommand}"/>
             </StackPanel>
         </StackPanel>
 
-        <!-- Image Placeholder -->
         <Border Grid.Column="1" Grid.Row="0" BorderBrush="Black" BorderThickness="1" Margin="10">
             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">Image Placeholder</TextBlock>
         </Border>
