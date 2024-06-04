@@ -18,10 +18,5 @@ namespace BookingApp.WPF.View.Guide
             _viewModel = new CancelTourViewModel(tourId);
             DataContext = _viewModel;
         }
-
-        private void btnCancelTour_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.CancelTour();
-        }
     }
 }

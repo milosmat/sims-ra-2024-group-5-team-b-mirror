@@ -20,7 +20,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Recommended" Grid.Column="1" HorizontalAlignment="left" Margin="0,0,10,0" Width="170" Click="btnRecomended_Click"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Content="Recommended" Grid.Column="1" HorizontalAlignment="left" Margin="0,0,10,0" Width="170" Command="{Binding FindBestCommand}"/>
 
             <Label Style="{StaticResource GuideLabelStyle}" Content="Description (Alt + E):" Grid.Column="1" HorizontalAlignment="Right" Margin="130,0,80,0" FontWeight="Bold"/>
         </Grid>
@@ -66,13 +66,13 @@
                 <TextBox Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged}" Grid.Row="4" Grid.Column="1" Margin="5"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Checkpoints:" FontWeight="Bold" Grid.Row="5" Grid.Column="0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Content="Add checkpoint (Ctrl + K)" Grid.Row="5" Grid.Column="1" HorizontalAlignment="right" Margin="5" Width="170" Click="btnAddCheckpoints_Click"/>
+                <Button Style="{StaticResource GuideButtonStyle}" Content="Add checkpoint (Ctrl + K)" Grid.Row="5" Grid.Column="1" HorizontalAlignment="right" Margin="5" Width="170" Command="{Binding AddCheckpointsCommand}"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Images:" FontWeight="Bold" Grid.Row="6" Grid.Column="0"/>
-                <Button  Style="{StaticResource GuideButtonStyle}" Content="Add images (Ctrl + I)" Grid.Row="6" Grid.Column="1" HorizontalAlignment="right" Width="170" Margin="5" Click="btnAddImage_Click"/>
+                <Button  Style="{StaticResource GuideButtonStyle}" Content="Add images (Ctrl + I)" Grid.Row="6" Grid.Column="1" HorizontalAlignment="right" Width="170" Margin="5" Command="{Binding AddImageCommand}"/>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Start date:" FontWeight="Bold" Grid.Row="7" Grid.Column="0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Content="Add date (Ctrl + D)" Grid.Row="7" Grid.Column="1" HorizontalAlignment="right" Margin="5" Width="170" Click="btnAddStartDate_Click"/>
+                <Button Style="{StaticResource GuideButtonStyle}" Content="Add date (Ctrl + D)" Grid.Row="7" Grid.Column="1" HorizontalAlignment="right" Margin="5" Width="170" Command="{Binding AddStartDateCommand}"/>
             </Grid>
 
 
@@ -81,6 +81,6 @@
             </Border>
         </Grid>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Content="SAVE (Ctrl + S)" Grid.Row="2" HorizontalAlignment="Right" Margin="10,0,10,0" Width="120" Click="btnConfirm_Click"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Content="SAVE (Ctrl + S)" Grid.Row="2" HorizontalAlignment="Right" Margin="10,0,10,0" Width="120" Command="{Binding SaveTourCommand}"/>
     </Grid>
 </Page>

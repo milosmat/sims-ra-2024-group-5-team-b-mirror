@@ -25,6 +25,6 @@
             </DataGrid>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" Content="Show Reviews" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Click="btnShowReviews_Click"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" Content="Show Reviews" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ShowReviewsCommand}"/>
     </Grid>
 </Window>

@@ -8,6 +8,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using BookingApp.Commands;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -25,6 +27,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         private int _userId;
         private ImageResourceType _imageResourceType;
         private ImageService _imageService;
+        private readonly BookingApp.WPF.View.Guide.AddImage _window;
 
         private string _source;
         public string Source
@@ -40,7 +43,11 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
-        public AddImageViewModel(List<Domain.Model.Image> images, int entityId, ImageResourceType imageResourceType, int userId)
+        public ICommand ConfirmCommand { get; }
+        public ICommand AddCommand { get; }
+
+
+        public AddImageViewModel(List<Domain.Model.Image> images, int entityId, ImageResourceType imageResourceType, int userId, BookingApp.WPF.View.Guide.AddImage window)
         {
             Images = new ObservableCollection<Domain.Model.Image>(images);
             _images = images;
@@ -48,6 +55,16 @@ namespace BookingApp.WPF.ViewModel.Guide
             _imageResourceType = imageResourceType;
             _userId = userId;
             _imageService = new ImageService(Injector.CreateInstance<IImageRepository>());
+            _window = window;
+
+            ConfirmCommand = new RelayCommand(_ => Close());
+            AddCommand = new RelayCommand(_ => AddImage());
+
+        }
+
+        private void Close()
+        {
+            _window.Close();
         }
 
         public void AddImage()

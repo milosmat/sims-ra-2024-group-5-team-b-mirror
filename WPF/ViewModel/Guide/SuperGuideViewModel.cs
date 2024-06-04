@@ -11,6 +11,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using BookingApp.Commands;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -102,6 +104,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         private TourReviewService _tourReviewService;
         private SuperGuideService _superGuideService;
 
+        public ICommand ShowProgressCommand { get; }
+
         public ObservableCollection<KeyValuePair<string, int>> GuidedToursData { get; set; }
 
         public SuperGuideViewModel(User user)
@@ -110,6 +114,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             this.user = user;
             Languages = _languageService.GetAll();
             GuidedToursData = new ObservableCollection<KeyValuePair<string, int>>(_tourInstanceService.GetGuidedToursPerMonth(user.Id));
+            ShowProgressCommand = new RelayCommand(_ => ShowProgress());
         }
 
         private void InitializeServices()

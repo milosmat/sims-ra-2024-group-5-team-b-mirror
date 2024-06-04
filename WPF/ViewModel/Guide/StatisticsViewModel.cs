@@ -5,11 +5,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 using BookingApp.Application;
 using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.DTO;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -20,6 +22,9 @@ namespace BookingApp.WPF.ViewModel.Guide
         private LocationService _locationService;
         private TourInstanceService _tourInstanceService;
         private TourRequestSegmentService _tourRequestSegmentService;
+
+        public ICommand SearchToursCommand { get; }
+        public ICommand SearchRequestsCommand { get; }
         public List<Location> Locations { get; set; }
         public List<Language> Languages { get; set; }
 
@@ -104,6 +109,9 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             InitializeServices();
             InitializeYears();
+
+            SearchToursCommand = new RelayCommand(_ => SearchTours());
+            SearchRequestsCommand = new RelayCommand(_ => SearchRequests());
 
             Languages = _languageService.GetAll();
             Locations = _locationService.GetAll();

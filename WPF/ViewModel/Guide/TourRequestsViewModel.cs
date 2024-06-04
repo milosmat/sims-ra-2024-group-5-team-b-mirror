@@ -11,6 +11,8 @@ using GalaSoft.MvvmLight.Messaging;
 using System.Windows;
 using System.Linq;
 using BookingApp.DTO.Factories;
+using System.Windows.Input;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -21,6 +23,10 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         private TourRequestDTO _selectedRequest;
         public string DateRange { get; set; }
+
+        public ICommand FilterCommand { get; }
+        public ICommand AcceptCommand { get; }
+
         public TourRequestDTO SelectedRequest 
         {
             get { return _selectedRequest; }
@@ -160,6 +166,9 @@ namespace BookingApp.WPF.ViewModel.Guide
              
             SelectedFirstDate = DateTime.Now.Date;
             SelectedSecondDate = DateTime.Now.Date;
+
+            FilterCommand = new RelayCommand(_ => Filter());
+            AcceptCommand = new RelayCommand(_ => Accept());
 
             LoadRequests();
         }

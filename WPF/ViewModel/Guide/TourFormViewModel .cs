@@ -4,11 +4,14 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Input;
 using BookingApp.Application;
 using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
+using BookingApp.Commands;
+using BookingApp.WPF.View.Guide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -22,6 +25,12 @@ namespace BookingApp.WPF.ViewModel.Guide
         private  TourInstanceService _tourInstanceService;
         private  TourRequestSegmentService _tourRequestSegmentService;
 
+        public ICommand SaveTourCommand { get; }
+        public ICommand AddCheckpointsCommand { get; }
+        public ICommand AddStartDateCommand { get; }
+        public ICommand AddImageCommand { get; }
+        public ICommand FindBestCommand { get; }
+
         public List<Location> Locations { get; set; }
         public List<Language> Languages { get; set; }
         public List<Domain.Model.Image> Images { get; set; }
@@ -29,10 +38,13 @@ namespace BookingApp.WPF.ViewModel.Guide
         public List<Checkpoint> Checkpoints { get; set; }
 
         private int _tourId;
+        private User user;
 
-        public TourFormViewModel()
+        public TourFormViewModel(User user)
         {
             InitializeServices();
+
+            this.user = user;
 
             _tourId = _tourService.NextId();
             Languages = _languageService.GetAll();
@@ -40,6 +52,12 @@ namespace BookingApp.WPF.ViewModel.Guide
             Images = new List<Domain.Model.Image>();
             Checkpoints = new List<Checkpoint>();
             TourStartDates = new List<TourInstance>();
+
+            SaveTourCommand = new RelayCommand(_ => SaveTour());
+            AddCheckpointsCommand = new RelayCommand(_ => AddCheckpoints());
+            AddStartDateCommand = new RelayCommand(_ => AddStartDate());
+            AddImageCommand = new RelayCommand(_ => AddImage());
+            FindBestCommand = new RelayCommand(_ => FindBest());
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -162,12 +180,37 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
+        public void AddImage()
+        {
+            AddImage addImageWindow = new AddImage(Images, TourId, ImageResourceType.TOUR, -1);
+            addImageWindow.ShowDialog();
+        }
+
+        public void AddStartDate()
+        {
+            if (Capacity > 0)
+            {
+                AddStartDate addStartDateWindow = new AddStartDate(TourStartDates, TourId, Capacity, user.Id);
+                addStartDateWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Enter capacity", "Error", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
         private void SaveImages()
         {
             foreach (var image in Images)
             {
                 _imageService.Save(image);
             }
+        }
+
+        public void AddCheckpoints()
+        {
+            AddCheckpoint addCheckpointWindow = new AddCheckpoint(Checkpoints, TourId);
+            addCheckpointWindow.ShowDialog();
         }
 
         private void SaveCheckpoints()

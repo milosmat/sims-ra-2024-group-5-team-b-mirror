@@ -2,11 +2,14 @@
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 using BookingApp.Application;
 using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Guide;
+using BookingApp.Commands;
+
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -18,10 +21,13 @@ namespace BookingApp.WPF.ViewModel.Guide
         private  TourService _tourService;
         private  TourInstanceService _tourInstanceService;
 
+        public ICommand StartTourCommand { get; }
+
         public TodayToursOverviewViewModel()
         {
             InitializeServices();
             LoadTodayTours();
+            StartTourCommand = new RelayCommand(_ => StartTour());
         }
 
         private void LoadTodayTours()

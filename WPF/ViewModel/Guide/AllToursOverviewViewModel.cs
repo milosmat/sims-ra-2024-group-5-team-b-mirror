@@ -7,6 +7,9 @@ using BookingApp.Domain.Model;
 using System.ComponentModel;
 using BookingApp.Application;
 using BookingApp.Domain.RepositoryInterfaces;
+using System.Windows.Input;
+using BookingApp.Commands;
+using BookingApp.WPF.View.Guide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -52,6 +55,10 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
+        public ICommand CancelTourCommand { get; }
+        public ICommand AdvancedStatisticsCommand { get; }
+        public ICommand ShowReviewsCommand { get; }
+
         public AllToursOverviewViewModel() 
         {
             InitializeServices();
@@ -59,7 +66,29 @@ namespace BookingApp.WPF.ViewModel.Guide
             AllTours = new ObservableCollection<TourDTO>();
             SelectedTourCheckpoints = new ObservableCollection<Checkpoint>();
 
+            CancelTourCommand = new RelayCommand(_ => CancelTour());
+            AdvancedStatisticsCommand = new RelayCommand(_ => AdvancedStatistics());
+            ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
+
             LoadTours();
+        }
+
+        private void CancelTour()
+        {
+            CancelTour cancelTourWindow = new CancelTour(SelectedTour.Id);
+            cancelTourWindow.Show();
+        }
+
+        private void AdvancedStatistics()
+        {
+            AdvancedStatistics advancedStatisticsWindow = new AdvancedStatistics(SelectedTour);
+            advancedStatisticsWindow.Show();
+        }
+
+        private void ShowReviews()
+        {
+            ShowReviews showReviewsWindow = new ShowReviews(SelectedTour);
+            showReviewsWindow.Show();
         }
 
         private void LoadTours()

@@ -25,10 +25,5 @@ namespace BookingApp.WPF.View.Guide
             _viewModel = new ShowReviewsViewModel(tourDTO);
             DataContext = _viewModel;
         }
-
-        private void btnShowReviews_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ShowReviews();
-        }
     }
 }

@@ -10,6 +10,8 @@ using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Owner;
 using BookingApp.WPF.View;
 using BookingApp.WPF.View.Guide;
+using System.Windows.Input;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -20,12 +22,17 @@ namespace BookingApp.WPF.ViewModel.Guide
         private User user { get; set; }
         private GuideMainWindow mainWindow { get; set; }
 
+        public ICommand SignOutCommand { get; }
+        public ICommand QuitJobCommand { get; }
+
 
         public HomeViewModel(User user, GuideMainWindow mainWindow)
         {
             InitializeServices();
             this.user = user;
             this.mainWindow = mainWindow;
+            QuitJobCommand = new RelayCommand(_ => QuitJob());
+            SignOutCommand = new RelayCommand(_ => SignOut());
         }
 
         private void InitializeServices()

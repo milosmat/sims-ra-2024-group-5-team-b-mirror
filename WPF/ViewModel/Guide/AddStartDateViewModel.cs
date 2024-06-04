@@ -4,6 +4,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
+using BookingApp.Commands;
+using System.Windows.Input;
+using Syncfusion.Windows.Shared;
+using BookingApp.WPF.View.Guide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -36,13 +40,27 @@ namespace BookingApp.WPF.ViewModel.Guide
         private int _guideId;
         public DateTime? SelectedDate { get; set; }
 
-        public AddStartDateViewModel(List<TourInstance> startDates, int tourId, int capacity, int guideId)
+        public ICommand ConfirmCommand { get; }
+        public ICommand AddCommand { get; }
+
+        private readonly AddStartDate _window;
+
+        public AddStartDateViewModel(List<TourInstance> startDates, int tourId, int capacity, int guideId, AddStartDate window)
         {
             _startDates = startDates;
             _tourId = tourId;
             _guideId = guideId;
             _capacity = capacity;
             StartDates = new ObservableCollection<TourInstance>(startDates);
+            _window = window;
+
+            ConfirmCommand = new RelayCommand(_ => Close());
+            AddCommand = new RelayCommand(_ => Add());
+        }
+
+        private void Close()
+        {
+            _window.Close();
         }
 
         public void Add()

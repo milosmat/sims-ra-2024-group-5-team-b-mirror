@@ -22,10 +22,5 @@ namespace BookingApp.WPF.View.Guide
             _viewModel = new ReviewsViewModel(instance);
             DataContext = _viewModel;
         }
-
-        private void btnReportReview_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ReportReview();
-        }
     }
 }

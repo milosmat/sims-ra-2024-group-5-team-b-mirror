@@ -28,8 +28,8 @@
 
             <StackPanel Margin="0,0,0,10">
                 <TextBlock Text="PROFILE:" FontWeight="Bold" />
-                <Button Content="SIGN OUT (Ctrl + O)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Click="btnSignOut_Click"/>
-                <Button Content="QUIT JOB (Ctrl + Q)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Click="btnQuitJob_Click"/>
+                <Button Content="SIGN OUT (Ctrl + O)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding SignOutCommand}"/>
+                <Button Content="QUIT JOB (Ctrl + Q)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding QuitJobCommand}"/>
             </StackPanel>
         </StackPanel>
 

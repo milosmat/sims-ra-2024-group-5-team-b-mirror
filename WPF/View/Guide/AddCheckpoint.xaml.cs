@@ -21,18 +21,8 @@ namespace BookingApp.WPF.View.Guide
         public AddCheckpoint(List<Checkpoint> checkpoints, int tourId)
         {
             InitializeComponent();
-            viewModel = new AddCheckpointViewModel(checkpoints, tourId);
+            viewModel = new AddCheckpointViewModel(checkpoints, tourId, this);
             DataContext = viewModel;
-        }
-
-        private void btnConfirm_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.AddCheckpoint();
         }
     }
 }

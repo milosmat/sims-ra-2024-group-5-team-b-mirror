@@ -18,7 +18,7 @@
             <Label Style="{StaticResource GuideLabelStyle}" Content="Path (Alt + P):"/>
             <StackPanel Orientation="Horizontal">
                 <TextBox Style="{StaticResource GuideTextBoxStyle}" Name="txtSource" Text="{Binding Path=Source, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Content="Add (Ctrl + A)" Click="btnAddImage_Click" Margin="70,0,0,0"/>
+                <Button Style="{StaticResource GuideButtonStyle}" Content="Add (Ctrl + A)" Command="{Binding AddCommand}" Margin="70,0,0,0"/>
             </StackPanel>
         </StackPanel>
 
@@ -37,7 +37,7 @@
 
         <!-- Buttons for Save and Cancel -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Save (Ctrl + S)" Click="btnConfirm_Click"  Width="100" Margin="0,0,10,0"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Content="Save (Ctrl + S)" Command="{Binding ConfirmCommand}" Width="100" Margin="0,0,10,0"/>
         </StackPanel>
     </Grid>
 </Window>

@@ -44,8 +44,8 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="150" Content="Cancel Tour" HorizontalAlignment="Left" Margin="590,0,0,0" Click="btnCancelTour_Click"/>
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="150" Content="Advanced Statistics" HorizontalAlignment="Left" Margin="10,0,0,0" Click="btnAdvancedStatistics_Click"/>
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="150" Content="Show Reviews" Click="btnShowReviews_Click"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="150" Content="Cancel Tour" HorizontalAlignment="Left" Margin="590,0,0,0" Command="{Binding CancelTourCommand}"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="150" Content="Advanced Statistics" HorizontalAlignment="Left" Margin="10,0,0,0" Command="{Binding AdvancedStatisticsCommand}"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="150" Content="Show Reviews" Command="{Binding ShowReviewsCommand}"/>
     </Grid>
 </Page>

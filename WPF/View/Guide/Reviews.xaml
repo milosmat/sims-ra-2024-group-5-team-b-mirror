@@ -32,6 +32,6 @@
             <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedReview.Comment}" TextWrapping="Wrap" Margin="5"/>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="3" Width="150" Content="Report review" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Click="btnReportReview_Click"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="3" Width="150" Content="Report review" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ReportReviewCommand}"/>
     </Grid>
 </Window>

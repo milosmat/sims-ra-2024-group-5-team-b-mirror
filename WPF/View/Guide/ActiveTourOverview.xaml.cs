@@ -13,19 +13,8 @@ namespace BookingApp.WPF.View.Guide
         public ActiveTourOverview(int tourId, int tourInstanceId)
         {
             InitializeComponent();
-            viewModel = new ActiveTourOverviewViewModel(tourId, tourInstanceId);
+            viewModel = new ActiveTourOverviewViewModel(tourId, tourInstanceId, this);
             DataContext = viewModel;
-        }
-
-        private void btnMarkAsVisited_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.MarkAsVisited();
-        }
-
-        private void btnEndTour_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.EndTour();
-            Close();
         }
     }
 }

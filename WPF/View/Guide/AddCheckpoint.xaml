@@ -23,7 +23,7 @@
 
             <Label Style="{StaticResource GuideLabelStyle}" Content="Checkpoint Name" Grid.Column="0"/>
             <TextBox Style="{StaticResource GuideTextBoxStyle}" Name="txtName" Text="{Binding Path=CheckpointName, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Margin="0,5,10,5"/>
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Add" Width="100" Grid.Column="2" Click="btnAdd_Click" Margin="0,5,0,5"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Content="Add" Width="100" Grid.Column="2" Command="{Binding AddCommand}" Margin="0,5,0,5"/>
         </Grid>
 
         <DataGrid  Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding Checkpoints}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
@@ -40,7 +40,7 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}" Name="btnConfirm" Content="Save" Width="75" Margin="0,0,10,0" Click="btnConfirm_Click" />
+            <Button Style="{StaticResource GuideButtonStyle}" Name="btnConfirm" Content="Save" Width="75" Margin="0,0,10,0" Command="{Binding ConfirmCommand}" />
         </StackPanel>
     </Grid>
 </Window>

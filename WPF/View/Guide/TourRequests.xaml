@@ -40,7 +40,7 @@
                     <DatePicker Grid.Column="2" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedFirstDate}"/>
                     <DatePicker Grid.Column="3" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedSecondDate}"/>
                 <TextBox Style="{StaticResource GuideTextBoxStyle}" Grid.Column="4" Grid.Row="1" Margin="5,5,5,5" Name="txtCapacity" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Click="btnSearch_Click" Content="Filter" Grid.Column="6" Grid.Row="1" Margin="5,5,0,5" Width="100"/>
+                <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding FilterCommand}" Content="Filter" Grid.Column="6" Grid.Row="1" Margin="5,5,0,5" Width="100"/>
                 </Grid>
 
             <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" AutoGenerateColumns="False" Height="180" Margin="0,0,0,10" IsReadOnly="True"
@@ -70,7 +70,7 @@
 
             </Grid>
 
-            <Button Style="{StaticResource GuideButtonStyle}" Click="btnAccept_Click" Grid.Row="4" Content="Accept" HorizontalAlignment="Right" Width="80" Margin="10"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AcceptCommand}" Grid.Row="4" Content="Accept" HorizontalAlignment="Right" Width="80" Margin="10"/>
             </Grid>
     </Grid>
 </Page>

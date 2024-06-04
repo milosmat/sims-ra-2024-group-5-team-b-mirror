@@ -46,14 +46,5 @@ namespace BookingApp.WPF.View.Guide
             this.PageTitle = "HOME";
             this.PageIcon = "../../../Resources/Images/Guide/house.png";
         }
-
-        private void btnSignOut_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.SignOut();
-        }
-        private void btnQuitJob_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.QuitJob();
-        }
     }
 }

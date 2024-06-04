@@ -13,18 +13,8 @@ namespace BookingApp.WPF.View.Guide
         public AddStartDate(List<TourInstance> startDates, int tourId, int capacity, int guideId)
         {
             InitializeComponent();
-            viewModel = new AddStartDateViewModel(startDates, tourId, capacity, guideId);
+            viewModel = new AddStartDateViewModel(startDates, tourId, capacity, guideId, this);
             DataContext = viewModel;
-        }
-
-        private void btnConfirm_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.Add();
         }
     }
 }

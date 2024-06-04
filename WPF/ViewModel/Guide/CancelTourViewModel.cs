@@ -6,6 +6,8 @@ using BookingApp.Domain.RepositoryInterfaces;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Input;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -17,10 +19,13 @@ namespace BookingApp.WPF.ViewModel.Guide
         private  TourInstanceService _tourInstanceService;
         private  TourReservationService _tourReservationService;
         private  VoucherService _voucherService;
+
+        public ICommand CancelTourCommand { get; }
         public CancelTourViewModel(int tourId)
         {
             InitializeServices();
             TourInstances = new ObservableCollection<TourInstance>(_tourInstanceService.GetAllByTourId(tourId));
+            CancelTourCommand = new RelayCommand(_ => CancelTour());
         }
         public void CancelTour()
         {

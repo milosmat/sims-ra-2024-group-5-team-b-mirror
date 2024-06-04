@@ -35,23 +35,5 @@ namespace BookingApp.WPF.View.Guide
             this.PageTitle = "ALL TOURS";
             this.PageIcon = "../../../Resources/Images/Guide/planet-earth.png";
         }
-
-        private void btnCancelTour_Click(object sender, RoutedEventArgs e)
-        {
-            CancelTour cancelTourWindow = new CancelTour(_viewModel.SelectedTour.Id);
-            cancelTourWindow.Show();
-        }
-
-        private void btnAdvancedStatistics_Click(object sender, RoutedEventArgs e)
-        {
-            AdvancedStatistics advancedStatisticsWindow = new AdvancedStatistics(_viewModel.SelectedTour);
-            advancedStatisticsWindow.Show();
-        }
-
-        private void btnShowReviews_Click(object sender, RoutedEventArgs e)
-        {
-            ShowReviews showReviewsWindow = new ShowReviews(_viewModel.SelectedTour);
-            showReviewsWindow.Show();
-        }
     }
 }

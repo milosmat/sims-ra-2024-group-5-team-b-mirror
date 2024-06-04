@@ -38,15 +38,5 @@ namespace BookingApp.WPF.View.Guide
             this.PageTitle = "STATISTICS";
             this.PageIcon = "../../../Resources/Images/Guide/analytics.png";
         }
-
-        private void btnSearchTours_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.SearchTours();
-        }
-
-        private void btnSearchRequests_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.SearchRequests();
-        }
     }
 }

@@ -10,6 +10,8 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -20,6 +22,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         private List<TourInstance> allTourInstances;
         public TourInstance SelectedInstance { get; set; }
         private  TourInstanceService _tourInstanceService;
+
+        public ICommand ShowReviewsCommand { get; }
         public ShowReviewsViewModel(TourDTO tourDTO)
         {
             InitializeServices();
@@ -32,6 +36,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 if (instance.IsCompleted)
                     TourInstances.Add(instance);
             }
+            ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
         }
 
         public void ShowReviews()

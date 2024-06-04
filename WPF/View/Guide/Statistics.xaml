@@ -36,7 +36,7 @@
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Year:" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" />
                 <ComboBox Style="{StaticResource GuideComboBoxStyle}" SelectedIndex="0" Width="115" HorizontalAlignment="Left" VerticalAlignment="Center"
             ItemsSource="{Binding TourYears}" SelectedItem="{Binding Path=SelectedTourYear, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="3" Margin="79,0,0,0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Content="Search" Width="100" HorizontalAlignment="Left" Grid.Column="3" Click="btnSearchTours_Click" Margin="57,0,0,0"/>
+                <Button Style="{StaticResource GuideButtonStyle}" Content="Search" Width="100" HorizontalAlignment="Left" Grid.Column="3" Command="{Binding SearchToursCommand}" Margin="57,0,0,0"/>
 
                 <Label Content="Tour Name:" FontWeight="Bold" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
                 <Label Content="{Binding MostVisitedTour.Name}" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource GuideLabelStyle}"/>
@@ -85,7 +85,7 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <Button Style="{StaticResource GuideButtonStyle}" Grid.Column="2" Content="Search" Margin="5" Width="100" VerticalAlignment="Top" Click="btnSearchRequests_Click"/>
+                        <Button Style="{StaticResource GuideButtonStyle}" Grid.Column="2" Content="Search" Margin="5" Width="100" VerticalAlignment="Top" Command="{Binding SearchRequestsCommand}"/>
                     </Grid>
                     <chartingToolkit:Chart x:Name="BarChartVisits" Height="236" Background="#FCFFF5" Foreground="#2C3E50" Title="Number of Visits">
                         <chartingToolkit:Chart.Axes>

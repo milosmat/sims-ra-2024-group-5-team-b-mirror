@@ -7,6 +7,8 @@ using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Guide;
+using BookingApp.Commands;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -23,14 +25,21 @@ namespace BookingApp.WPF.ViewModel.Guide
         private TourGuestService _tourGuestService;
         private CheckpointService _checkpointService;
 
-        public ActiveTourOverviewViewModel(
-            int tourId,
-            int tourInstanceId)
+        private readonly ActiveTourOverview _window;
+
+        public ICommand EndCommand { get; }
+        public ICommand MarkAsVisitedCommand { get; }
+
+        public ActiveTourOverviewViewModel(int tourId,int tourInstanceId, ActiveTourOverview window)
         {
             _tourInstaceId = tourInstanceId;
             InitializeServices();
             LoadData(tourId);
             ShowTourAttendanceOverview();
+            _window = window;
+
+            EndCommand = new RelayCommand(_ => EndTour());
+            MarkAsVisitedCommand = new RelayCommand(_ => MarkAsVisited());
         }
 
         private void LoadData(int tourId)
@@ -71,6 +80,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         public void EndTour()
         {
             _tourInstanceService.FinishTour(_tourInstaceId);
+            _window.Close();
         }
 
         private void InitializeServices()

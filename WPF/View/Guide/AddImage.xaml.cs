@@ -21,18 +21,8 @@ namespace BookingApp.WPF.View.Guide
         public AddImage(List<Domain.Model.Image> images, int entityId, ImageResourceType imageResourceType, int userId)
         {
             InitializeComponent();
-            viewModel = new AddImageViewModel(images, entityId, imageResourceType, userId);
+            viewModel = new AddImageViewModel(images, entityId, imageResourceType, userId, this);
             DataContext = viewModel;
-        }
- 
-        private void btnConfirm_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        private void btnAddImage_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.AddImage();
         }
     }
 }

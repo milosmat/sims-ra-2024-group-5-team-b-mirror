@@ -34,7 +34,7 @@
         </Border>
 
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Grid.Column="0" Content="Show progress (Ctrl + S)" HorizontalAlignment="Left" Margin="10" Padding="5" Height="40" Click="btn_ShowProgress"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Grid.Column="0" Content="Show progress (Ctrl + S)" HorizontalAlignment="Left" Margin="10" Padding="5" Height="40" Command="{Binding ShowProgressCommand}"/>
 
         <Grid Grid.Row="2" Grid.Column="0">
             <Grid.ColumnDefinitions>

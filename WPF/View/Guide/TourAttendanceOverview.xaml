@@ -21,6 +21,6 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button Style="{StaticResource GuideButtonStyle}" x:Name="btnMarkAsPresent" Grid.Row="1" Content="Mark as Present" HorizontalAlignment="Right" Margin="10" Padding="10,5" Click="btnMarkAsPresent_Click"/>
+        <Button Style="{StaticResource GuideButtonStyle}" x:Name="btnMarkAsPresent" Grid.Row="1" Content="Mark as Present" HorizontalAlignment="Right" Margin="10" Padding="10,5" Command="{Binding MarkAsPresentCommand}"/>
     </Grid>
 </Window>

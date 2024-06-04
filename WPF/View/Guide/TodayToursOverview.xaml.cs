@@ -35,10 +35,5 @@ namespace BookingApp.WPF.View.Guide
             this.PageTitle = "TODAY TOURS";
             this.PageIcon = "../../../Resources/Images/Guide/tour-guide.png";
         }
-
-        private void btnStartTour_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.StartTour();
-        }
     }
 }

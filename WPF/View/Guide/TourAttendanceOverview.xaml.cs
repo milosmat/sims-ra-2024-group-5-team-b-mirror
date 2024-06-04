@@ -15,10 +15,5 @@ namespace BookingApp.WPF.View.Guide
             _viewModel = new TourAttendanceOverviewViewModel(checkpointId, notPresentTourists);
             DataContext = _viewModel;
         }
-
-        private void btnMarkAsPresent_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.MarkAsPresent();
-        }
     }
 }

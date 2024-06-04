@@ -11,6 +11,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -38,11 +40,15 @@ namespace BookingApp.WPF.ViewModel.Guide
                 }
             }
         }
+
+        public ICommand ReportReviewCommand { get; }
         public ReviewsViewModel(TourInstance instance)
         {
             _tourReviewService = new TourReviewService(Injector.CreateInstance<ITourReviewRepository>());
             var reviewsList = _tourReviewService.GetAllByTourInstanceId(instance.Id);
             Reviews = new ObservableCollection<TourReviewDTO>();
+
+            ReportReviewCommand = new RelayCommand(_ => ReportReview());
 
             foreach(var review in reviewsList)
             {

@@ -46,10 +46,6 @@ namespace BookingApp.WPF.View.Guide
             this.PageTitle = "SUPER GUIDE";
             this.PageIcon = "../../../Resources/Images/Guide/badge.png";
         }
-        private void btn_ShowProgress(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ShowProgress();
-        }
     }
 
 }

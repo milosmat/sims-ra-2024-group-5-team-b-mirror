@@ -53,15 +53,5 @@ namespace BookingApp.WPF.View.Guide
             this.PageTitle = "REQUESTS";
             User = user;
         }
-
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.Filter();
-        }
-
-        private void btnAccept_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.Accept();
-        }
     }
 }
