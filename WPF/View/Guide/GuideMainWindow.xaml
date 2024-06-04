@@ -26,7 +26,12 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Label Grid.Row="0" Content="Tony Parker (user)" Width="200" Height="60" FontSize="16" Padding="10" FontWeight="Bold" HorizontalContentAlignment="Center"/>
+            <Label Grid.Row="0" Width="200" Height="60" Padding="10" HorizontalContentAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="../../../Resources/Images/Guide/user.png" Width="30" Height="30" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{Binding user.Username}" Margin="5,0,0,0" VerticalAlignment="Center" Style="{StaticResource GuideUsernameStyle}"/>
+                </StackPanel>
+            </Label>
 
             <Grid Grid.Row="1" VerticalAlignment="Center">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="200">

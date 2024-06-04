@@ -30,6 +30,7 @@
 		<None Remove="Resources\Images\forum.png" />
 		<None Remove="Resources\Images\forum1.png" />
 		<None Remove="Resources\Images\goBack.png" />
+		<None Remove="Resources\Images\Guide\user.png" />
 		<None Remove="Resources\Images\help.png" />
 		<None Remove="Resources\Images\home.png" />
 		<None Remove="Resources\Images\hotelpark.jpg" />
@@ -143,6 +144,7 @@
     </Content>
     <Resource Include="Resources\Images\cross.png" />
     <Resource Include="Resources\Images\forum1.png" />
+    <Resource Include="Resources\Images\Guide\user.png" />
     <Resource Include="Resources\Images\hotelpark.jpg" />
     <Content Include="Resources\Images\Map.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

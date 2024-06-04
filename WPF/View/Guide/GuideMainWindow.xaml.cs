@@ -17,7 +17,7 @@ namespace BookingApp.WPF.View.Guide
 {
     public partial class GuideMainWindow : Window
     {   
-        private User user { get; set; }
+        public User user { get; set; }
         public GuideMainWindow(User user)
         {
             InitializeComponent();
