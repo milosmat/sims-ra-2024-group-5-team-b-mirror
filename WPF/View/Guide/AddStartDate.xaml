@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         mc:Ignorable="d"
-        Title="Add Start Date" Height="400" Width="600"
+        Title="Add Start Date" Height="400" Width="700"
         WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}">
     <Grid>
         <Grid.RowDefinitions>
@@ -18,9 +18,9 @@
         <StackPanel Grid.Row="0" Margin="10" Orientation="Horizontal">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Date (Alt + D):" FontWeight="Bold"/>
             <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate}" Width="120"/>
-            <Label Style="{StaticResource GuideLabelStyle}" Content="Time (Alt + T):" FontWeight="Bold" Margin="10,0,0,0"/>
-            <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, Mode=TwoWay, PresentationTraceSources.TraceLevel=High}" Format="Custom" FormatString="HH:mm" Width="100"/>
-            <Button Style="{StaticResource GuideButtonStyle}" Margin="20,0,0,0" Content="Add (Ctrl + A)" Command="{Binding AddCommand}"/>
+            <Label Style="{StaticResource GuideLabelStyle}" Content="Time (Alt + T):" FontWeight="Bold" />
+            <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, Mode=TwoWay, PresentationTraceSources.TraceLevel=High}" Format="Custom" FormatString="HH:mm" Width="150"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Margin="70,0,0,0" Content="Add (Ctrl + A)" Command="{Binding AddCommand}"/>
         </StackPanel>
 
         <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding StartDates}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">

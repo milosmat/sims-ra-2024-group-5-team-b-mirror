@@ -13,6 +13,10 @@ Loaded="Page_Loaded"
     <Page.InputBindings>
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding SearchToursCommand}" />
         <KeyBinding Key="R" Modifiers="Control" Command="{Binding SearchRequestsCommand}" />
+        <KeyBinding Key="L" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="LocationComboBox" />
+        <KeyBinding Key="G" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="LanguageComboBox" />
+        <KeyBinding Key="Y" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="TourYearComboBox" />
+        <KeyBinding Key="R" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="RequestYearComboBox" />
     </Page.InputBindings>
 
     <Grid Margin="10">
@@ -39,27 +43,27 @@ Loaded="Page_Loaded"
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Label Style="{StaticResource GuideLabelStyle}" Content="Year:" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" />
-                <ComboBox Style="{StaticResource GuideComboBoxStyle}" SelectedIndex="0" Width="115" HorizontalAlignment="Left" VerticalAlignment="Center"
-            ItemsSource="{Binding TourYears}" SelectedItem="{Binding Path=SelectedTourYear, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="3" Margin="79,0,0,0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" x:Name="SearchToursButton" Content="Search (Ctrl + S)" Width="130" HorizontalAlignment="Left" Grid.Column="3" Command="{Binding SearchToursCommand}" Margin="37,0,0,0"/>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Year (Alt + Y)" FontSize="12" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" />
+                <ComboBox x:Name="TourYearComboBox" Style="{StaticResource GuideComboBoxStyle}" SelectedIndex="0" Width="117" HorizontalAlignment="Left" VerticalAlignment="Center"
+            ItemsSource="{Binding TourYears}" SelectedItem="{Binding Path=SelectedTourYear, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="4" Margin="91,0,0,0"/>
+                <Button Style="{StaticResource GuideButtonStyle}" x:Name="SearchToursButton" Content="Search (Ctrl + S)" Width="130" HorizontalAlignment="Left" Grid.Column="3" Command="{Binding SearchToursCommand}" Margin="96,0,0,0"/>
 
-                <Label Content="Tour Name:" FontWeight="Bold" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
+                <Label Content="Tour Name:" FontWeight="Bold" FontSize="12" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
                 <Label Content="{Binding MostVisitedTour.Name}" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource GuideLabelStyle}"/>
 
-                <Label Content="Location:" FontWeight="Bold" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource GuideLabelStyle}"/>
+                <Label Content="Location:" FontWeight="Bold" FontSize="12" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource GuideLabelStyle}"/>
                 <Label Content="{Binding MostVisitedTour.Location}" Grid.Row="2" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource GuideLabelStyle}"/>
 
-                <Label Content="Language:" FontWeight="Bold" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
+                <Label Content="Language:" FontWeight="Bold" FontSize="12" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
                 <Label Content="{Binding MostVisitedTour.Language}" Grid.Row="3" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource GuideLabelStyle}"/>
 
-                <Label Content="Capacity:" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
+                <Label Content="Capacity:" FontWeight="Bold" Grid.Row="4" FontSize="12" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideLabelStyle}"/>
                 <Label Content="{Binding MostVisitedTour.MaximumCapacity}" Grid.Row="4" Grid.Column="3" HorizontalAlignment="Right"  Style="{StaticResource GuideLabelStyle}"/>
 
-                <Label Content="Duration:" FontWeight="Bold" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource GuideLabelStyle}"/>
+                <Label Content="Duration:" FontWeight="Bold" Grid.Row="5" FontSize="12" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource GuideLabelStyle}"/>
                 <Label Content="{Binding MostVisitedTour.DurationHours}" Grid.Row="5" Grid.Column="3" HorizontalAlignment="Right"  Style="{StaticResource GuideLabelStyle}"/>
 
-                <TextBlock Text="Description:" FontWeight="Bold" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource GuideTextBlockStyle}"/>
+                <TextBlock Text="Description:" FontWeight="Bold" Grid.Row="6"  FontSize="12" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource GuideTextBlockStyle}"/>
                 <TextBlock Text="{Binding MostVisitedTour.Description}" TextWrapping="Wrap" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4" Margin="5, 30, 5, 5" Height="Auto" Style="{StaticResource GuideTextBlockStyle}"/>
 
             </Grid>
@@ -78,20 +82,20 @@ Loaded="Page_Loaded"
 
                         <StackPanel Grid.Column="0" Orientation="Vertical" Margin="0,0,10,0">
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
-                                <Label Style="{StaticResource GuideLabelStyle}" Content="Location:" VerticalAlignment="Center" Margin="0,0,0,0"/>
-                                <ComboBox Style="{StaticResource GuideComboBoxStyle}" Height="30" Width="150" Margin="5,0,0,0" ItemsSource="{Binding Locations}" SelectedItem="{Binding SelectedLocation}"/>
+                                <Label Style="{StaticResource GuideLabelStyle}" Content="Location (Alt + L)" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                                <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" Height="30" Width="100" Margin="0,0,0,0" ItemsSource="{Binding Locations}" SelectedItem="{Binding SelectedLocation}"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
-                                <Label Style="{StaticResource GuideLabelStyle}" Content="Language:" VerticalAlignment="Center" Margin="0,0,0,0"/>
-                                <ComboBox Style="{StaticResource GuideComboBoxStyle}" Height="30" Width="150" Margin="5,0,0,0" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"/>
+                                <Label Style="{StaticResource GuideLabelStyle}" Content="Language (Alt + G)" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                                <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Height="30" Width="100" Margin="5,0,0,0" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
-                                <Label Style="{StaticResource GuideLabelStyle}" Content="Year:" VerticalAlignment="Center" Margin="0,0,0,0"/>
-                                <ComboBox Style="{StaticResource GuideComboBoxStyle}" Height="30" Width="150" Margin="5,0,0,0" ItemsSource="{Binding RequestYears}" SelectedItem="{Binding SelectedRequestYear}"/>
+                                <Label Style="{StaticResource GuideLabelStyle}" Content="Year (Alt + R)" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                                <ComboBox x:Name="RequestYearComboBox" Style="{StaticResource GuideComboBoxStyle}" Height="30" Width="100" Margin="5,0,0,0" ItemsSource="{Binding RequestYears}" SelectedItem="{Binding SelectedRequestYear}"/>
                             </StackPanel>
                         </StackPanel>
 
-                        <Button Style="{StaticResource GuideButtonStyle}" Content="Search (Ctrl + R)" Margin="233,3,0,0" Width="133" VerticalAlignment="Top" Command="{Binding SearchRequestsCommand}" Grid.ColumnSpan="2" HorizontalAlignment="Left"/>
+                        <Button Style="{StaticResource GuideButtonStyle}" Content="Search (Ctrl + R)" Margin="0,3,0,0" Width="134" VerticalAlignment="Top" Command="{Binding SearchRequestsCommand}" Grid.Column="1"/>
                     </Grid>
                     <chartingToolkit:Chart x:Name="BarChartVisits" Height="236" Background="#FCFFF5" Foreground="#2C3E50" Title="Number of Visits">
                         <chartingToolkit:Chart.Axes>

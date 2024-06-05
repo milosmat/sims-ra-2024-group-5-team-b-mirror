@@ -13,6 +13,7 @@ using System.Linq;
 using BookingApp.DTO.Factories;
 using System.Windows.Input;
 using BookingApp.Commands;
+using System.Windows.Controls;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -26,6 +27,7 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public ICommand FilterCommand { get; }
         public ICommand AcceptCommand { get; }
+        public ICommand FocusCommand { get; }
 
         public TourRequestDTO SelectedRequest 
         {
@@ -146,6 +148,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         private NotificationService _notificationService;
 
         private User user { get; set; }
+        private readonly BookingApp.WPF.View.Guide.TourRequests page;
 
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -154,7 +157,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public TourRequestsViewModel(User user)
+        public TourRequestsViewModel(User user, BookingApp.WPF.View.Guide.TourRequests page)
         {
             InitializeServices();
             this.user = user;
@@ -163,16 +166,50 @@ namespace BookingApp.WPF.ViewModel.Guide
             TourRequests = new ObservableCollection<TourRequestDTO>();
             var _guestService = new PrivateTourGuestService(Injector.CreateInstance<IPrivateTourGuestRepository>());
             dtoFactory = new TourRequestDTOFactory(_locationService, _languageService, _guestService, _segmentService);
-             
+            this.page = page; 
+
             SelectedFirstDate = DateTime.Now.Date;
             SelectedSecondDate = DateTime.Now.Date;
 
             FilterCommand = new RelayCommand(_ => Filter());
             AcceptCommand = new RelayCommand(_ => Accept());
+            FocusCommand = new RelayCommand(FocusElement);
 
             LoadRequests();
         }
-        
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = page.FindName(elementName) as UIElement;
+                if (element != null)
+                {
+                    FocusManager.SetFocusedElement(page, element);
+                    Keyboard.Focus(element);
+
+                    if (element is ComboBox comboBox)
+                    {
+                        comboBox.IsDropDownOpen = true;
+                    }
+                    else if(element is DatePicker datePicker)
+                    {
+                        datePicker.IsDropDownOpen = true;
+                        datePicker.LostFocus += DatePicker_LostFocus;
+                    }
+                }
+            }
+        }
+
+        private void DatePicker_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (sender is DatePicker datePicker)
+            {
+                datePicker.IsDropDownOpen = false;
+                datePicker.LostFocus -= DatePicker_LostFocus;
+            }
+        }
+
         public void LoadRequests()
         {
             List<TourRequestSegment> tourRequestSegments = _segmentService.GetAvailableRequestsForGuide(user);

@@ -13,6 +13,9 @@ using System.Threading.Tasks;
 using System.Windows;
 using BookingApp.Commands;
 using System.Windows.Input;
+using System.Windows.Controls;
+using BookingApp.WPF.View.Guide;
+using SuperGuide = BookingApp.Domain.Model.SuperGuide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -97,6 +100,7 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public List<Language> Languages { get; set; }
         private User user { get; set; }
+        private BookingApp.WPF.View.Guide.SuperGuide page;
 
         private LanguageService _languageService;
         private TourService _tourService;
@@ -105,16 +109,37 @@ namespace BookingApp.WPF.ViewModel.Guide
         private SuperGuideService _superGuideService;
 
         public ICommand ShowProgressCommand { get; }
+        public ICommand FocusCommand { get; }
 
         public ObservableCollection<KeyValuePair<string, int>> GuidedToursData { get; set; }
 
-        public SuperGuideViewModel(User user)
+        public SuperGuideViewModel(User user, BookingApp.WPF.View.Guide.SuperGuide page)
         {
             InitializeServices();
             this.user = user;
+            this.page = page;
             Languages = _languageService.GetAll();
             GuidedToursData = new ObservableCollection<KeyValuePair<string, int>>(_tourInstanceService.GetGuidedToursPerMonth(user.Id));
             ShowProgressCommand = new RelayCommand(_ => ShowProgress());
+            FocusCommand = new RelayCommand(FocusElement);
+        }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = page.FindName(elementName) as UIElement;
+                if (element != null)
+                {
+                    FocusManager.SetFocusedElement(page, element);
+                    Keyboard.Focus(element);
+
+                    if (element is ComboBox comboBox)
+                    {
+                        comboBox.IsDropDownOpen = true;
+                    }
+                }
+            }
         }
 
         private void InitializeServices()

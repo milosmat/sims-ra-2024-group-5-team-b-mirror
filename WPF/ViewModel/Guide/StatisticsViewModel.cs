@@ -12,6 +12,8 @@ using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.DTO;
 using BookingApp.Commands;
+using System.Windows.Controls;
+using BookingApp.WPF.View.Guide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -25,6 +27,7 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public ICommand SearchToursCommand { get; }
         public ICommand SearchRequestsCommand { get; }
+        public ICommand FocusCommand { get; }
         public List<Location> Locations { get; set; }
         public List<Language> Languages { get; set; }
 
@@ -105,17 +108,40 @@ namespace BookingApp.WPF.ViewModel.Guide
         public List<object> RequestYears { get; set; }
         public object SelectedRequestYear { get; set; }
 
-        public StatisticsViewModel()
+        private readonly Statistics page;
+
+        public StatisticsViewModel(Statistics page)
         {
             InitializeServices();
             InitializeYears();
 
+            this.page = page;
+
             SearchToursCommand = new RelayCommand(_ => SearchTours());
             SearchRequestsCommand = new RelayCommand(_ => SearchRequests());
+            FocusCommand = new RelayCommand(FocusElement);
 
             Languages = _languageService.GetAll();
             Locations = _locationService.GetAll();
             SelectedTourYear = TourYears.FirstOrDefault(yr => yr.Equals("All time"));
+        }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = page.FindName(elementName) as UIElement;
+                if (element != null)
+                {
+                    FocusManager.SetFocusedElement(page, element);
+                    Keyboard.Focus(element);
+
+                    if (element is ComboBox comboBox)
+                    {
+                        comboBox.IsDropDownOpen = true;
+                    }
+                }
+            }
         }
 
         public void SearchTours()

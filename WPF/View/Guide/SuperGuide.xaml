@@ -11,6 +11,7 @@
 
     <Page.InputBindings>
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding ShowProgressCommand}" />
+        <KeyBinding Key="G" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="LanguageComboBox" />
     </Page.InputBindings>
 
     <Grid Margin="10">
@@ -26,7 +27,7 @@
 
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Language (Alt + G):" VerticalAlignment="Center"/>
-            <ComboBox Style="{StaticResource GuideComboBoxStyle}" Width="120"   IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
+            <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="133"   IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
             </ComboBox>
         </StackPanel>
 

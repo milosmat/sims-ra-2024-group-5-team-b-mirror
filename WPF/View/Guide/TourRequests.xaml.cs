@@ -47,7 +47,7 @@ namespace BookingApp.WPF.View.Guide
         public TourRequests(User user)
         {
             InitializeComponent();
-            _viewModel = new TourRequestsViewModel(user);
+            _viewModel = new TourRequestsViewModel(user, this);
             DataContext = _viewModel;
             this.PageIcon = "../../../Resources/Images/Guide/personal.png";
             this.PageTitle = "REQUESTS";

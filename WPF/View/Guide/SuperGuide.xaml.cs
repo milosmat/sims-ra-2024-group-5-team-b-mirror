@@ -41,7 +41,7 @@ namespace BookingApp.WPF.View.Guide
         public SuperGuide(User user)
         {
             InitializeComponent();
-            _viewModel = new SuperGuideViewModel(user);
+            _viewModel = new SuperGuideViewModel(user, this);
             DataContext = _viewModel;
             this.PageTitle = "SUPER GUIDE";
             this.PageIcon = "../../../Resources/Images/Guide/badge.png";

@@ -12,6 +12,8 @@ using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
 using BookingApp.Commands;
 using BookingApp.WPF.View.Guide;
+using System.Diagnostics;
+using System.Windows.Controls;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -30,6 +32,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand AddStartDateCommand { get; }
         public ICommand AddImageCommand { get; }
         public ICommand FindBestCommand { get; }
+        public ICommand FocusCommand { get; }
 
         public List<Location> Locations { get; set; }
         public List<Language> Languages { get; set; }
@@ -39,12 +42,14 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         private int _tourId;
         private User user;
+        private readonly TourForm page;
 
-        public TourFormViewModel(User user)
+        public TourFormViewModel(User user, TourForm page)
         {
             InitializeServices();
 
             this.user = user;
+            this.page = page;
 
             _tourId = _tourService.NextId();
             Languages = _languageService.GetAll();
@@ -58,7 +63,28 @@ namespace BookingApp.WPF.ViewModel.Guide
             AddStartDateCommand = new RelayCommand(_ => AddStartDate());
             AddImageCommand = new RelayCommand(_ => AddImage());
             FindBestCommand = new RelayCommand(_ => FindBest());
+            FocusCommand = new RelayCommand (FocusElement);
+            
         }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = page.FindName(elementName) as UIElement;
+                if (element != null)
+                {
+                    FocusManager.SetFocusedElement(page, element);
+                    Keyboard.Focus(element);
+
+                    if (element is ComboBox comboBox)
+                    {
+                        comboBox.IsDropDownOpen = true;
+                    }
+                }
+            }
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)

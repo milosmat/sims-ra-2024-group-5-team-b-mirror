@@ -20,9 +20,9 @@
         <KeyBinding Key="F2" Command="{Binding CreateTourPageCommand}" />
         <KeyBinding Key="F3" Command="{Binding AllToursPageCommand}" />
         <KeyBinding Key="F4" Command="{Binding TodayToursPageCommand}" />
-        <KeyBinding Key="F5" Command="{Binding RequestsPageCommand}" />
-        <KeyBinding Key="F6" Command="{Binding ShowStatisticsPageCommand}" />
-        <KeyBinding Key="F7" Command="{Binding ShowSuperGuidePageCommand}" />
+        <KeyBinding Key="F6" Command="{Binding RequestsPageCommand}" />
+        <KeyBinding Key="F7" Command="{Binding ShowStatisticsPageCommand}" />
+        <KeyBinding Key="F8" Command="{Binding ShowSuperGuidePageCommand}" />
     </Window.InputBindings>
 
     <Grid>
@@ -72,19 +72,19 @@
                     <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding RequestsPageCommand}">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="../../../Resources/Images/Guide/user-avatar.png" Width="30" Height="30"/>
-                            <TextBlock Text="Requests (F5)" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Requests (F6)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding ShowStatisticsPageCommand}">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="../../../Resources/Images/Guide/pie-chart.png" Width="30" Height="30"/>
-                            <TextBlock Text="Statistics (F6)" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Statistics (F7)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource LeftMenuButtonStyle}" Command="{Binding ShowSuperGuidePageCommand}">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="../../../Resources/Images/Guide/trophy.png" Width="30" Height="30"/>
-                            <TextBlock Text="Super guide (F7)" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Super guide (F8)" Margin="5,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>

@@ -34,7 +34,7 @@ namespace BookingApp.WPF.View.Guide
         public Statistics()
         {
             InitializeComponent();
-            _viewModel = new StatisticsViewModel();
+            _viewModel = new StatisticsViewModel(this);
             DataContext = _viewModel;
             this.PageTitle = "STATISTICS";
             this.PageIcon = "../../../Resources/Images/Guide/analytics.png";

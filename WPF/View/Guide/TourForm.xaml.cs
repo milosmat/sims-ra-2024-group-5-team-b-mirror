@@ -34,7 +34,7 @@ namespace BookingApp.WPF.View.Guide
             this.user = user;
 
             InitializeComponent();
-            _viewModel = new TourFormViewModel(user);
+            _viewModel = new TourFormViewModel(user, this);
             DataContext = _viewModel;
             this.PageTitle = "CREATE TOUR";
             this.PageIcon = "../../../Resources/Images/Guide/map.png";

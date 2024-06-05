@@ -11,6 +11,12 @@
     <Page.InputBindings>
         <KeyBinding Key="F" Modifiers="Control" Command="{Binding FilterCommand}" />
         <KeyBinding Key="A" Modifiers="Control" Command="{Binding AcceptCommand}" />
+        <KeyBinding Key="L" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="LocationComboBox" />
+        <KeyBinding Key="G" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="LanguageComboBox" />
+        <KeyBinding Key="S" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="StartDatePicker" />
+        <KeyBinding Key="E" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="EndDatePicker" />
+        <KeyBinding Key="C" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="NumberOfTouristsTextBox" />
+        <KeyBinding Key="A" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="AcceptedDatePicker" />
     </Page.InputBindings>
 
     <Grid>
@@ -36,17 +42,17 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <Label Style="{StaticResource GuideLabelStyle}" Content="Location" Grid.Column="0" Grid.Row="0" Margin="5,5,5,5" Grid.ColumnSpan="2"/>
-                <Label Style="{StaticResource GuideLabelStyle}" Content="Language" Grid.Column="1" Grid.Row="0" Margin="5,5,5,5"/>
-                <Label Style="{StaticResource GuideLabelStyle}" Content="Start Date" Grid.Column="2" Grid.Row="0" Margin="5,5,5,5"/>
-                <Label Style="{StaticResource GuideLabelStyle}" Content="End Date" Grid.Column="3" Grid.Row="0" Margin="5,5,5,5"/>
-                <Label Style="{StaticResource GuideLabelStyle}" Content="No of Tourists" Grid.Column="4" Grid.Row="0" Margin="5,5,5,5"/>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Location (Alt + L)" FontSize="12" Grid.Column="0" Grid.Row="0" Margin="5,5,5,5" Grid.ColumnSpan="2"/>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Language (Alt + G)" FontSize="12" Grid.Column="1" Grid.Row="0" Margin="0,5,94,5" Width="150" Grid.ColumnSpan="2"/>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Start (Alt + S)" FontSize="12" Grid.Column="2" Grid.Row="0" Margin="0,5,10,5"/>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="End (Alt + E)" FontSize="12" Grid.Column="3" Grid.Row="0" Margin="5,5,5,5"/>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Capacity (Alt + C)" FontSize="12" Grid.Column="4" Grid.Row="0" Margin="5,5,5,5"/>
 
-                <ComboBox Style="{StaticResource GuideComboBoxStyle}" Width="100" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" Margin="5,5,5,5" Grid.ColumnSpan="2" Name="cmbLocation" IsTextSearchEnabled="True" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, UpdateSourceTrigger=PropertyChanged}"/>
-                <ComboBox Style="{StaticResource GuideComboBoxStyle}" Width="100" Grid.Column="1" Grid.Row="1" Margin="5,5,5,5" Name="cmbLanguage" IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"/>
-                <DatePicker Grid.Column="2" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedFirstDate}"/>
-                <DatePicker Grid.Column="3" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedSecondDate}"/>
-                <TextBox Style="{StaticResource GuideTextBoxStyle}" Grid.Column="4" Grid.Row="1" Margin="5,5,5,5" Name="txtCapacity" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}"/>
+                <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="100" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" Margin="5,5,5,5" Grid.ColumnSpan="2" IsTextSearchEnabled="True" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, UpdateSourceTrigger=PropertyChanged}"/>
+                <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="100" Grid.Column="1" Grid.Row="1" Margin="5,5,5,5" IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"/>
+                <DatePicker x:Name="StartDatePicker" Grid.Column="2" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedFirstDate}"/>
+                <DatePicker x:Name="EndDatePicker" Grid.Column="3" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedSecondDate}"/>
+                <TextBox Style="{StaticResource GuideTextBoxStyle}" Grid.Column="4" Grid.Row="1" Margin="5,5,5,5" x:Name="NumberOfTouristsTextBox" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button x:Name="FilterButton" Style="{StaticResource GuideButtonStyle}" Command="{Binding FilterCommand}" Content="Filter (Ctrl + F)" Grid.Column="6" Grid.Row="1" Width="110"/>
             </Grid>
 
@@ -65,11 +71,11 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedRequest.Description}" TextWrapping="Wrap" Margin="0,0,0,5" Height="100" Width="420" HorizontalAlignment="Left"/>
-                <StackPanel Orientation="Vertical" Margin="480,0,0,0" Grid.ColumnSpan="2">
-                    <Label Content="{Binding DateRange}" Margin="609,5,0,5" Grid.ColumnSpan="2"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4" Width="229">
-                        <Label Content="Accepted date" VerticalAlignment="Center" Margin="0,0,5,0" Style="{StaticResource GuideLabelStyle}"/>
-                        <DatePicker x:Name="datePicker" SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Right"
+                <StackPanel Orientation="Vertical" Margin="460,0,0,0" Grid.ColumnSpan="2">
+                    <Label Content="{Binding DateRange}" Margin="450,5,0,5" Grid.ColumnSpan="2"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4" Width="280">
+                        <Label Content="Accepted date (Alt + A)" FontSize="12" VerticalAlignment="Center" Margin="0,0,5,0" Style="{StaticResource GuideLabelStyle}"/>
+                        <DatePicker x:Name="AcceptedDatePicker" SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Right"
                                     DisplayDateStart="{Binding SelectedRequest.FromDate}"
                                     DisplayDateEnd="{Binding SelectedRequest.ToDate}"/>
                     </StackPanel>
