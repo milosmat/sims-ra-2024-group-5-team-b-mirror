@@ -6,8 +6,18 @@
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         mc:Ignorable="d"
-        Title="Add Start Date" Height="400" Width="700"
-        WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}">
+        Title="Add Start Date" Height="400" Width="600"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}"
+        Loaded="Window_Loaded">
+
+    <Window.InputBindings>
+        <KeyBinding Key="D" Modifiers="Alt" Command="{Binding FocusElementCommand}" CommandParameter="dpDate" />
+        <KeyBinding Key="T" Modifiers="Alt" Command="{Binding FocusElementCommand}" CommandParameter="tpTime" />
+        <KeyBinding Key="D" Modifiers="Control" Command="{Binding AddCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding ConfirmCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,10 +27,10 @@
 
         <StackPanel Grid.Row="0" Margin="10" Orientation="Horizontal">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Date (Alt + D):" FontWeight="Bold"/>
-            <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate}" Width="120"/>
+            <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate}" Width="120" Height="30"/>
             <Label Style="{StaticResource GuideLabelStyle}" Content="Time (Alt + T):" FontWeight="Bold" />
-            <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, Mode=TwoWay, PresentationTraceSources.TraceLevel=High}" Format="Custom" FormatString="HH:mm" Width="150"/>
-            <Button Style="{StaticResource GuideButtonStyle}" Margin="70,0,0,0" Content="Add (Ctrl + A)" Command="{Binding AddCommand}"/>
+            <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, Mode=TwoWay, PresentationTraceSources.TraceLevel=High}" Height="30" Format="Custom" FormatString="HH:mm" Width="95"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Content="Add (Ctrl + D)" Command="{Binding AddCommand}" Margin="10,0,0,0" Width="117"/>
         </StackPanel>
 
         <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding StartDates}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">

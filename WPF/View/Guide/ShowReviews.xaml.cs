@@ -22,8 +22,12 @@ namespace BookingApp.WPF.View.Guide
         public ShowReviews(TourDTO tourDTO)
         {
             InitializeComponent();
-            _viewModel = new ShowReviewsViewModel(tourDTO);
+            _viewModel = new ShowReviewsViewModel(tourDTO, this);
             DataContext = _viewModel;
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
         }
     }
 }

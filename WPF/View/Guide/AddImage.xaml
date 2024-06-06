@@ -6,7 +6,16 @@
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
         Title="Add Images" Height="400" Width="450"
-        WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}">
+        WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}"
+        Loaded="Window_Loaded">
+
+    <Window.InputBindings>
+        <KeyBinding Key="P" Modifiers="Alt" Command="{Binding FocusElementCommand}" CommandParameter="txtSource" />
+        <KeyBinding Key="D" Modifiers="Control" Command="{Binding AddCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding ConfirmCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -18,11 +27,11 @@
             <Label Style="{StaticResource GuideLabelStyle}" Content="Path (Alt + P):"/>
             <StackPanel Orientation="Horizontal">
                 <TextBox Style="{StaticResource GuideTextBoxStyle}" Name="txtSource" Text="{Binding Path=Source, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
-                <Button Style="{StaticResource GuideButtonStyle}"  Margin="80,0,0,0"  Content="Add (Ctrl + A)" Command="{Binding AddCommand}"/>
+                <Button Style="{StaticResource GuideButtonStyle}" Margin="80,0,0,0" Content="Add (Ctrl + D)" Command="{Binding AddCommand}"/>
             </StackPanel>
         </StackPanel>
 
-        <DataGrid  Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding Images}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
+        <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding Images}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*"/>
                 <DataGridTemplateColumn Header="Remove" Width="100">

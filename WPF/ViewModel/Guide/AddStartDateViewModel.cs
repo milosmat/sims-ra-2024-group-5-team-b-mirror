@@ -15,8 +15,8 @@ namespace BookingApp.WPF.ViewModel.Guide
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private TimeSpan _selectedTime;
-        public TimeSpan SelectedTime
+        private DateTime _selectedTime;
+        public DateTime SelectedTime
         {
             get { return _selectedTime; }
             set
@@ -42,6 +42,8 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public ICommand ConfirmCommand { get; }
         public ICommand AddCommand { get; }
+        public ICommand FocusElementCommand { get; }
+        public ICommand CloseCommand { get; }
 
         private readonly AddStartDate _window;
 
@@ -56,6 +58,21 @@ namespace BookingApp.WPF.ViewModel.Guide
 
             ConfirmCommand = new RelayCommand(_ => Close());
             AddCommand = new RelayCommand(_ => Add());
+            FocusElementCommand = new RelayCommand(FocusElement);
+            CloseCommand = new RelayCommand(_ => Close());
+
+        }
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = _window.FindName(elementName) as UIElement;
+                if (element != null)
+                {
+                    FocusManager.SetFocusedElement(_window, element);
+                    Keyboard.Focus(element);
+                }
+            }
         }
 
         private void Close()
@@ -67,10 +84,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             if (SelectedDate.HasValue && SelectedTime != null)
             {
-                DateTime combinedDateTime = SelectedDate.Value.Date + SelectedTime;
+                DateTime combinedDateTime = SelectedDate.Value.Date + SelectedTime.TimeOfDay;
                 TourInstance newStartDate = new TourInstance(_tourId, _capacity, combinedDateTime, _guideId);
-
-                MessageBox.Show(SelectedTime.ToString());
 
                 _startDates.Add(newStartDate);
                 StartDates.Add(newStartDate);

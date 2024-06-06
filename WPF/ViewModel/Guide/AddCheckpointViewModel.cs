@@ -25,6 +25,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         private readonly AddCheckpoint _window;
         public ICommand ConfirmCommand { get; }
         public ICommand AddCommand { get; }
+        public ICommand FocusElementCommand { get; }
+        public ICommand CloseCommand { get; }
 
         public AddCheckpointViewModel(List<Checkpoint> checkpoints, int tourId, AddCheckpoint window)
         {
@@ -35,6 +37,25 @@ namespace BookingApp.WPF.ViewModel.Guide
 
             ConfirmCommand = new RelayCommand(_ => Close());
             AddCommand = new RelayCommand(_ => AddCheckpoint());
+            FocusElementCommand = new RelayCommand(FocusElement);
+            CloseCommand = new RelayCommand(_ => CloseWindow());
+        }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = _window.FindName(elementName) as UIElement;
+                if (element != null)
+                {
+                    FocusManager.SetFocusedElement(_window, element);
+                    Keyboard.Focus(element);
+                }
+            }
+        }
+        private void CloseWindow()
+        {
+            _window.Close();
         }
 
         private void Close()

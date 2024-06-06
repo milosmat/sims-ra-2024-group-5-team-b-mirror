@@ -19,8 +19,12 @@ namespace BookingApp.WPF.View.Guide
         public Reviews(TourInstance instance)
         {
             InitializeComponent();
-            _viewModel = new ReviewsViewModel(instance);
+            _viewModel = new ReviewsViewModel(instance, this);
             DataContext = _viewModel;
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
         }
     }
 }

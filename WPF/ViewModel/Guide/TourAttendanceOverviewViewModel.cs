@@ -18,14 +18,22 @@ namespace BookingApp.WPF.ViewModel.Guide
         private readonly TourGuestService _tourGuestService;
         private int _checkpointId;
 
+        BookingApp.WPF.View.Guide.TourAttendanceOverview _window;
         public ICommand MarkAsPresentCommand { get; }
+        public ICommand CloseCommand { get; }
 
-        public TourAttendanceOverviewViewModel(int checkpointId, ObservableCollection<TourGuest> notPresentTourists)
+        public TourAttendanceOverviewViewModel(int checkpointId, ObservableCollection<TourGuest> notPresentTourists, BookingApp.WPF.View.Guide.TourAttendanceOverview window)
         {
             _checkpointId = checkpointId;
             _tourGuestService = new TourGuestService(Injector.CreateInstance<ITourGuestRepository>());
             NotPresentTourists = notPresentTourists;
             MarkAsPresentCommand = new RelayCommand(_ => MarkAsPresent());
+            CloseCommand = new RelayCommand(_ => CloseWindow());
+            _window = window;
+        }
+        private void CloseWindow()
+        {
+            _window.Close();
         }
 
         public void MarkAsPresent()

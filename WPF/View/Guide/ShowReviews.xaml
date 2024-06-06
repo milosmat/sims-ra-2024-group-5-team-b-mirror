@@ -5,7 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
-        Title="ShowReviews" Height="450" Width="400" Style="{StaticResource GuideWindowStyle}">
+        Title="ShowReviews" Height="450" Width="400" Style="{StaticResource GuideWindowStyle}"
+        Loaded="Window_Loaded">
+
+    <Window.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding ShowReviewsCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -14,9 +21,9 @@
 
         <StackPanel Grid.Row="0" Grid.Column="1">
             <DataGrid ItemsSource="{Binding TourInstances}" Style="{StaticResource GuideDataGridStyle}"
-  SelectedItem="{Binding SelectedInstance}"
-  IsReadOnly="True" SelectionMode="Single" 
-  AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" FontSize="13">
+                      SelectedItem="{Binding SelectedInstance}"
+                      IsReadOnly="True" SelectionMode="Single" 
+                      AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" FontSize="13">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Remaining Slots" Binding="{Binding RemainingSlots}" Width="120"/>
@@ -25,6 +32,6 @@
             </DataGrid>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" Content="Show Reviews" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ShowReviewsCommand}"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" Content="Show Reviews (Ctrl + S)" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ShowReviewsCommand}"/>
     </Grid>
 </Window>

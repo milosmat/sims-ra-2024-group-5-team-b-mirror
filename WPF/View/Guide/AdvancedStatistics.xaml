@@ -6,7 +6,13 @@
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         xmlns:charting="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"
         mc:Ignorable="d"
-        Title="AdvancedStatistics" Height="450" Width="400" Style="{StaticResource GuideWindowStyle}">
+        Title="AdvancedStatistics" Height="450" Width="400" Style="{StaticResource GuideWindowStyle}"
+        Loaded="Window_Loaded">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

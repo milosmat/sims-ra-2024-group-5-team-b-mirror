@@ -23,20 +23,28 @@ namespace BookingApp.WPF.ViewModel.Guide
         public TourInstance SelectedInstance { get; set; }
         private  TourInstanceService _tourInstanceService;
 
+        ShowReviews _window;
         public ICommand ShowReviewsCommand { get; }
-        public ShowReviewsViewModel(TourDTO tourDTO)
+        public ICommand CloseCommand { get; }
+        public ShowReviewsViewModel(TourDTO tourDTO, ShowReviews window)
         {
             InitializeServices();
 
             allTourInstances = _tourInstanceService.GetAllByTourId(tourDTO.Id);
             TourInstances = new ObservableCollection<TourInstance>();
 
-            foreach(var instance in allTourInstances)
+            foreach (var instance in allTourInstances)
             {
                 if (instance.IsCompleted)
                     TourInstances.Add(instance);
             }
             ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
+            CloseCommand = new RelayCommand(_ => CloseWindow());
+            _window = window;
+        }
+        private void CloseWindow()
+        {
+            _window.Close();
         }
 
         public void ShowReviews()

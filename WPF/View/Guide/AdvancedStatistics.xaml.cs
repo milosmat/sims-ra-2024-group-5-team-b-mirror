@@ -15,8 +15,12 @@ namespace BookingApp.WPF.View.Guide
         public AdvancedStatistics(TourDTO tourDTO)
         {
             InitializeComponent();
-            _viewModel = new AdvancedStatisticsViewModel(tourDTO);
+            _viewModel = new AdvancedStatisticsViewModel(tourDTO, this);
             DataContext = _viewModel;
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
         }
     }
 }

@@ -21,11 +21,20 @@ namespace BookingApp.WPF.ViewModel.Guide
         private  VoucherService _voucherService;
 
         public ICommand CancelTourCommand { get; }
-        public CancelTourViewModel(int tourId)
+        public ICommand CloseCommand { get; }
+        BookingApp.WPF.View.Guide.CancelTour _window;
+        public CancelTourViewModel(int tourId, BookingApp.WPF.View.Guide.CancelTour window)
         {
             InitializeServices();
             TourInstances = new ObservableCollection<TourInstance>(_tourInstanceService.GetAllByTourId(tourId));
             CancelTourCommand = new RelayCommand(_ => CancelTour());
+            CloseCommand = new RelayCommand(_ => CloseWindow());
+            _window = window;
+        }
+
+        private void CloseWindow()
+        {
+            _window.Close();
         }
         public void CancelTour()
         {

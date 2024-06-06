@@ -12,6 +12,9 @@ using System.Diagnostics;
 using System.Windows;
 using BookingApp.Application;
 using BookingApp.Domain.RepositoryInterfaces;
+using System.Windows.Input;
+using BookingApp.Commands;
+using BookingApp.WPF.View.Guide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -73,15 +76,23 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
 
         }
+        AdvancedStatistics _window;
+        public ICommand CloseCommand { get; }
 
-        public AdvancedStatisticsViewModel(TourDTO tour)
+        public AdvancedStatisticsViewModel(TourDTO tour, AdvancedStatistics window)
         {
             InitializeServices();
+            CloseCommand = new RelayCommand(_ => CloseWindow());
 
             AgeGroups = new ObservableCollection<KeyValuePair<string, int>>();
 
             LoadStatistics(tour);
             LoadChartData();
+            _window = window;
+        }
+        private void CloseWindow()
+        {
+            _window.Close();
         }
 
         public void LoadStatistics(TourDTO tour)

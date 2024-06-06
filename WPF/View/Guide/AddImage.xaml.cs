@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using BookingApp.Domain.Model;
 using BookingApp.WPF.ViewModel.Guide;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.View.Guide
 {
@@ -23,6 +24,11 @@ namespace BookingApp.WPF.View.Guide
             InitializeComponent();
             viewModel = new AddImageViewModel(images, entityId, imageResourceType, userId, this);
             DataContext = viewModel;
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
+            FocusManager.SetFocusedElement(this, txtSource);
         }
     }
 }

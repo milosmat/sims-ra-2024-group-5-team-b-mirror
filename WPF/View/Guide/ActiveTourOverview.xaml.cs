@@ -16,5 +16,9 @@ namespace BookingApp.WPF.View.Guide
             viewModel = new ActiveTourOverviewViewModel(tourId, tourInstanceId, this);
             DataContext = viewModel;
         }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
+        }
     }
 }

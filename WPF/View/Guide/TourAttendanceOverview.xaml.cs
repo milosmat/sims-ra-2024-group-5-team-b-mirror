@@ -12,8 +12,12 @@ namespace BookingApp.WPF.View.Guide
         public TourAttendanceOverview(int checkpointId, ObservableCollection<TourGuest> notPresentTourists)
         {
             InitializeComponent();
-            _viewModel = new TourAttendanceOverviewViewModel(checkpointId, notPresentTourists);
+            _viewModel = new TourAttendanceOverviewViewModel(checkpointId, notPresentTourists, this);
             DataContext = _viewModel;
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
         }
     }
 }

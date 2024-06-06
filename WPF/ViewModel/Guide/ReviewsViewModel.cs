@@ -42,18 +42,27 @@ namespace BookingApp.WPF.ViewModel.Guide
         }
 
         public ICommand ReportReviewCommand { get; }
-        public ReviewsViewModel(TourInstance instance)
+        public ICommand CloseCommand { get; }
+        BookingApp.WPF.View.Guide.Reviews _window;
+
+        public ReviewsViewModel(TourInstance instance, BookingApp.WPF.View.Guide.Reviews window)
         {
             _tourReviewService = new TourReviewService(Injector.CreateInstance<ITourReviewRepository>());
             var reviewsList = _tourReviewService.GetAllByTourInstanceId(instance.Id);
             Reviews = new ObservableCollection<TourReviewDTO>();
+            _window = window;
 
             ReportReviewCommand = new RelayCommand(_ => ReportReview());
+            CloseCommand = new RelayCommand(_ => CloseWindow());
 
-            foreach(var review in reviewsList)
+            foreach (var review in reviewsList)
             {
                 Reviews.Add(new TourReviewDTO(review));
             }
+        }
+        private void CloseWindow()
+        {
+            _window.Close();
         }
         public void ReportReview()
         {

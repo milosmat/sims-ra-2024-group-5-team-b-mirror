@@ -15,8 +15,12 @@ namespace BookingApp.WPF.View.Guide
         public CancelTour(int tourId)
         {
             InitializeComponent();
-            _viewModel = new CancelTourViewModel(tourId);
+            _viewModel = new CancelTourViewModel(tourId, this);
             DataContext = _viewModel;
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Focus();
         }
     }
 }

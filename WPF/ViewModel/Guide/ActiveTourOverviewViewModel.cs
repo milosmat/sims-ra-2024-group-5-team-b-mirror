@@ -9,6 +9,7 @@ using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Guide;
 using BookingApp.Commands;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -26,9 +27,12 @@ namespace BookingApp.WPF.ViewModel.Guide
         private CheckpointService _checkpointService;
 
         private readonly ActiveTourOverview _window;
+        private readonly TabControl _tabControl;
 
         public ICommand EndCommand { get; }
         public ICommand MarkAsVisitedCommand { get; }
+        public ICommand SwitchTabCommand { get; }
+        public ICommand CloseCommand { get; }
 
         public ActiveTourOverviewViewModel(int tourId,int tourInstanceId, ActiveTourOverview window)
         {
@@ -37,9 +41,24 @@ namespace BookingApp.WPF.ViewModel.Guide
             LoadData(tourId);
             ShowTourAttendanceOverview();
             _window = window;
+            _tabControl = ((ActiveTourOverview)window).MainTabControl;
 
             EndCommand = new RelayCommand(_ => EndTour());
             MarkAsVisitedCommand = new RelayCommand(_ => MarkAsVisited());
+            SwitchTabCommand = new RelayCommand(SwitchTab);
+            CloseCommand = new RelayCommand(_ => CloseWindow());
+        }
+        private void SwitchTab(object parameter)
+        {
+            if (parameter is string tabIndex && int.TryParse(tabIndex, out int index))
+            {
+                _tabControl.SelectedIndex = index;
+            }
+        }
+
+        private void CloseWindow()
+        {
+            _window.Close();
         }
 
         private void LoadData(int tourId)

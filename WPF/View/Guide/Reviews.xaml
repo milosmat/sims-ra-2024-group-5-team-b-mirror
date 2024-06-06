@@ -5,7 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
-        Title="Reviews" Height="450" Width="600" Style="{StaticResource GuideWindowStyle}">
+        Title="Reviews" Height="450" Width="600" Style="{StaticResource GuideWindowStyle}"
+        Loaded="Window_Loaded">
+
+    <Window.InputBindings>
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding ReportReviewCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -15,23 +22,23 @@
 
         <StackPanel Grid.Row="0" Grid.Column="1">
             <DataGrid ItemsSource="{Binding Reviews}" Style="{StaticResource GuideDataGridStyle}"
-          SelectedItem="{Binding SelectedReview}"
-          IsReadOnly="True" SelectionMode="Single" 
-          AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="600">
+                      SelectedItem="{Binding SelectedReview}"
+                      IsReadOnly="True" SelectionMode="Single" 
+                      AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="600">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Tour Guest" Binding="{Binding TourGuest}" Width="*"/>
-                    <DataGridTextColumn Header="Joind at" Binding="{Binding Checkpoint}" Width="*"/>
+                    <DataGridTextColumn Header="Joined at" Binding="{Binding Checkpoint}" Width="*"/>
                     <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
         </StackPanel>
 
         <StackPanel Grid.Row="1" Orientation="Vertical" Margin="5">
-            <Label Style="{StaticResource GuideLabelStyle}" Content="Review commnet:" FontWeight="Bold"/>
+            <Label Style="{StaticResource GuideLabelStyle}" Content="Review comment:" FontWeight="Bold"/>
             <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedReview.Comment}" TextWrapping="Wrap" Margin="5"/>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="3" Width="150" Content="Report review" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ReportReviewCommand}"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="3" Width="150" Content="Report review (Ctrl + R)" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ReportReviewCommand}"/>
     </Grid>
 </Window>
