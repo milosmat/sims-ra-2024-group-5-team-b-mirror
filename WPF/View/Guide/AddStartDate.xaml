@@ -30,7 +30,12 @@
             <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate}" Width="120" Height="30"/>
             <Label Style="{StaticResource GuideLabelStyle}" Content="Time (Alt + T):" FontWeight="Bold" />
             <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, Mode=TwoWay, PresentationTraceSources.TraceLevel=High}" Height="30" Format="Custom" FormatString="HH:mm" Width="95"/>
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Add (Ctrl + D)" Command="{Binding AddCommand}" Margin="10,0,0,0" Width="117"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddCommand}" Width="126">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="../../../Resources/Images/Guide/buttons/plus.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="Add (Ctrl + D)"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
 
         <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding StartDates}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
@@ -48,7 +53,14 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Save (Ctrl + S)" Command="{Binding ConfirmCommand}" Width="100" Margin="0,0,10,0"/>
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding ConfirmCommand}" Width="162" Margin="0,0,10,0">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="../../../Resources/Images/Guide/buttons/attachment.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Save (Ctrl + S)"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>

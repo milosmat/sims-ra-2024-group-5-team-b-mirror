@@ -33,6 +33,11 @@
             </DataGrid>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" Content="Cancel (Ctrl + C)" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding CancelTourCommand}"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding CancelTourCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../../../Resources/Images/Guide/buttons/cancel.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Cancel (Ctrl + C)"/>
+            </StackPanel>
+        </Button>
     </Grid>
 </Window>

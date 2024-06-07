@@ -38,6 +38,13 @@
             </DataGrid>
         </StackPanel>
 
-        <Button x:Name="StartTourButton" Command="{Binding StartTourCommand}" Style="{StaticResource GuideButtonStyle}" HorizontalAlignment="Right" Content="Start Tour (Ctrl + S)" Grid.Column="2" Grid.Row="1" Grid.ColumnSpan="2"></Button>
+        <Button x:Name="StartTourButton" Command="{Binding StartTourCommand}" Style="{StaticResource GuideButtonStyle}" HorizontalAlignment="Right" Grid.Column="2" Grid.Row="1" Grid.ColumnSpan="2">
+            <Button.Content>
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="../../../Resources/Images/Guide/buttons/race-flag.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="Start Tour (Ctrl + S)"/>
+                </StackPanel>
+            </Button.Content>
+        </Button>
     </Grid>
 </Page>

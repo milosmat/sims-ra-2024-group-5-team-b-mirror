@@ -35,8 +35,18 @@
 
             <StackPanel Margin="0,0,0,10">
                 <TextBlock Text="PROFILE:" FontWeight="Bold" />
-                <Button x:Name="SignOutButton" Content="SIGN OUT (Ctrl + O)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding SignOutCommand}"/>
-                <Button x:Name="QuitJobButton" Content="QUIT JOB (Ctrl + Q)" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding QuitJobCommand}"/>
+                <Button Style="{StaticResource GuideButtonStyle}"  x:Name="SignOutButton" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding SignOutCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="../../../Resources/Images/Guide/buttons/log-in.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="SIGN OUT (Ctrl + O)"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource GuideButtonStyle}" x:Name="QuitJobButton" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding QuitJobCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="../../../Resources/Images/Guide/buttons/warning.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="QUIT JOB (Ctrl + Q)"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </StackPanel>
 

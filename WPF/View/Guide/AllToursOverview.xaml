@@ -52,8 +52,23 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button x:Name="CancelTourButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="180" Content="Cancel Tour (Ctrl + X)" HorizontalAlignment="Left" Margin="560,0,0,0" Command="{Binding CancelTourCommand}"/>
-        <Button x:Name="AdvancedStatisticsButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="190" Content="Advanced Statistics (Ctrl + S)" HorizontalAlignment="Left" Margin="10,0,0,0" Command="{Binding AdvancedStatisticsCommand}"/>
-        <Button x:Name="ShowReviewsButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="180" Content="Show Reviews (Ctrl + R)" Command="{Binding ShowReviewsCommand}"/>
+        <Button x:Name="CancelTourButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="197" HorizontalAlignment="Left" Margin="543,0,0,0" Command="{Binding CancelTourCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../../../Resources/Images/Guide/buttons/cancel.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Cancel Tour (Ctrl + X)"/>
+            </StackPanel>
+        </Button>
+        <Button x:Name="AdvancedStatisticsButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="211" HorizontalAlignment="Left" Margin="10,0,0,0" Command="{Binding AdvancedStatisticsCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../../../Resources/Images/Guide/buttons/pie-chart.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Advanced Statistics (Ctrl + S)"/>
+            </StackPanel>
+        </Button>
+        <Button x:Name="ShowReviewsButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="189"  Command="{Binding ShowReviewsCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../../../Resources/Images/Guide/buttons/comment.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Show Reviews (Ctrl + R)"/>
+            </StackPanel>
+        </Button>
     </Grid>
 </Page>

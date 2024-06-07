@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
-        Title="Reviews" Height="450" Width="600" Style="{StaticResource GuideWindowStyle}"
+        Title="Reviews" Height="450" Width="630" Style="{StaticResource GuideWindowStyle}"
         Loaded="Window_Loaded">
 
     <Window.InputBindings>
@@ -39,6 +39,11 @@
             <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedReview.Comment}" TextWrapping="Wrap" Margin="5"/>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="3" Width="150" Content="Report review (Ctrl + R)" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding ReportReviewCommand}"/>
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="2" Width="181"  HorizontalAlignment="Left" Margin="409,0,0,0" Command="{Binding ReportReviewCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../../../Resources/Images/Guide/buttons/warning.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Report review (Ctrl + R)"/>
+            </StackPanel>
+        </Button>
     </Grid>
 </Window>

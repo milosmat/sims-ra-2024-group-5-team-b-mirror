@@ -157,9 +157,11 @@ namespace BookingApp.DTO
             _checkpointService = new CheckpointService();
 
             TourGuest guest = _tourGuestService.GetById(TourGuestId);
-            TourGuest = guest.Name;
-
-            Checkpoint = _checkpointService.GetById(guest.CheckpointId).Name;
+            if (guest != null)
+            {
+                TourGuest = guest.Name;
+                Checkpoint = _checkpointService.GetById(guest.CheckpointId).Name;
+            }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

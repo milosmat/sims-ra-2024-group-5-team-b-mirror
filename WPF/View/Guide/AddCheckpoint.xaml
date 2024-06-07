@@ -32,7 +32,12 @@
 
             <Label Style="{StaticResource GuideLabelStyle}" Content="Checkpoint (Alt + C)" Grid.Column="0"/>
             <TextBox Style="{StaticResource GuideTextBoxStyle}" Name="txtName" Text="{Binding Path=CheckpointName, UpdateSourceTrigger=PropertyChanged}" Margin="154,5,10,5" Grid.ColumnSpan="2"/>
-            <Button Style="{StaticResource GuideButtonStyle}" Content="Add (Ctrl + D)" Width="119" Grid.Column="2" Command="{Binding AddCommand}"/>
+            <Button Style="{StaticResource GuideButtonStyle}"  Width="139" Grid.Column="2" Command="{Binding AddCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="../../../Resources/Images/Guide/buttons/plus.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="Add (Ctrl + D)"/>
+                </StackPanel>
+            </Button>
         </Grid>
 
         <DataGrid  Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding Checkpoints}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
@@ -49,7 +54,14 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}" Name="btnConfirm" Content="Save (Ctrl + S)" Margin="0,0,10,0" Command="{Binding ConfirmCommand}" />
+            <Button Style="{StaticResource GuideButtonStyle}" Name="btnConfirm"  Margin="0,0,10,0" Command="{Binding ConfirmCommand}" >
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="../../../Resources/Images/Guide/buttons/attachment.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Save (Ctrl + S)"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>
