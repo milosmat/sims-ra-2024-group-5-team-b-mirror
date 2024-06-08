@@ -1,15 +1,15 @@
-﻿using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
-using BookingApp.Application;
 using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
-using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Guide;
 using BookingApp.Commands;
 using System.Windows.Input;
 using System.Windows.Controls;
+using System.Windows.Media;
+using BookingApp.Application;
+using BookingApp.Domain.RepositoryInterfaces;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -33,8 +33,10 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand MarkAsVisitedCommand { get; }
         public ICommand SwitchTabCommand { get; }
         public ICommand CloseCommand { get; }
+        public ICommand FocusCurrentGridCommand { get; }
 
-        public ActiveTourOverviewViewModel(int tourId,int tourInstanceId, ActiveTourOverview window)
+
+        public ActiveTourOverviewViewModel(int tourId, int tourInstanceId, ActiveTourOverview window)
         {
             _tourInstaceId = tourInstanceId;
             InitializeServices();
@@ -47,7 +49,46 @@ namespace BookingApp.WPF.ViewModel.Guide
             MarkAsVisitedCommand = new RelayCommand(_ => MarkAsVisited());
             SwitchTabCommand = new RelayCommand(SwitchTab);
             CloseCommand = new RelayCommand(_ => CloseWindow());
+            FocusCurrentGridCommand = new RelayCommand(FocusCurrentGrid);
         }
+
+        private void FocusCurrentGrid(object obj)
+        {
+            var selectedTab = _tabControl.SelectedItem as TabItem;
+            if (selectedTab != null)
+            {
+                DataGrid dataGrid = null;
+
+                if (selectedTab.Header.ToString() == "Visited Checkpoints (Alt + V)")
+                {
+                    dataGrid = _window.FindName("VisitedCheckpointsDataGrid") as DataGrid;
+                }
+                else if (selectedTab.Header.ToString() == "Not Visited Checkpoints (Alt + N)")
+                {
+                    dataGrid = _window.FindName("NotVisitedCheckpointsDataGrid") as DataGrid;
+                }
+
+                if (dataGrid != null && dataGrid.Items.Count > 0)
+                {
+                    dataGrid.SelectedIndex = 0;
+                    dataGrid.ScrollIntoView(dataGrid.SelectedItem);
+
+                    System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        var firstRow = dataGrid.ItemContainerGenerator.ContainerFromIndex(0) as DataGridRow;
+                        if (firstRow != null)
+                        {
+                            var firstCell = dataGrid.Columns[0].GetCellContent(firstRow)?.Parent as DataGridCell;
+                            if (firstCell != null)
+                            {
+                                firstCell.Focus();
+                            }
+                        }
+                    }, System.Windows.Threading.DispatcherPriority.Input);
+                }
+            }
+        }
+
         private void SwitchTab(object parameter)
         {
             if (parameter is string tabIndex && int.TryParse(tabIndex, out int index))
@@ -69,6 +110,7 @@ namespace BookingApp.WPF.ViewModel.Guide
 
             NotPresentTourists = _tourGuestService.InitializeTourGuests(_tourInstaceId);
         }
+
         private void ShowTourAttendanceOverview()
         {
             var firstCheckpointId = VisitedCheckpoints.First().Id;

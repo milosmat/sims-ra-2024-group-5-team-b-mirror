@@ -17,6 +17,7 @@
         <KeyBinding Key="E" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="EndDatePicker" />
         <KeyBinding Key="C" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="NumberOfTouristsTextBox" />
         <KeyBinding Key="A" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="AcceptedDatePicker" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="TourRequestsDataGrid" />
     </Page.InputBindings>
 
     <Grid>
@@ -63,7 +64,7 @@
                 </Button>
             </Grid>
 
-            <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" AutoGenerateColumns="False" Height="180" Margin="0,0,0,10" IsReadOnly="True"
+            <DataGrid x:Name="TourRequestsDataGrid" Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" AutoGenerateColumns="False" Height="180" Margin="0,0,0,10" IsReadOnly="True"
                       ItemsSource="{Binding TourRequests}"
                       SelectedItem="{Binding SelectedRequest}">
                 <DataGrid.Columns>

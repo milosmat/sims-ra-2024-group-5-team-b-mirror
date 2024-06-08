@@ -11,6 +11,7 @@
     <Window.InputBindings>
         <KeyBinding Key="P" Modifiers="Control" Command="{Binding MarkAsPresentCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="TouristsDataGrid" />
     </Window.InputBindings>
 
     <Grid>

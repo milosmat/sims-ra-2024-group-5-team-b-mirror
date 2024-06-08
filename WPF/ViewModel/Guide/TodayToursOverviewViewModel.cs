@@ -9,6 +9,7 @@ using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Guide;
 using BookingApp.Commands;
+using System.Windows.Controls;
 
 
 namespace BookingApp.WPF.ViewModel.Guide
@@ -19,15 +20,49 @@ namespace BookingApp.WPF.ViewModel.Guide
         public Tour SelectedTour { get; set; }
 
         private  TourService _tourService;
-        private  TourInstanceService _tourInstanceService;
+        private TourInstanceService _tourInstanceService;
+
+        private readonly TodayToursOverview page;
 
         public ICommand StartTourCommand { get; }
+        public ICommand FocusCommand { get; }
 
-        public TodayToursOverviewViewModel()
+        public TodayToursOverviewViewModel(TodayToursOverview page)
         {
             InitializeServices();
             LoadTodayTours();
             StartTourCommand = new RelayCommand(_ => StartTour());
+            FocusCommand = new RelayCommand(FocusElement);
+            this.page = page;
+        }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = page.FindName(elementName) as UIElement;
+                if (element != null && element is DataGrid dataGrid)
+                {
+                    if (dataGrid.Items.Count > 0)
+                    {
+                        dataGrid.SelectedIndex = 0;
+                        dataGrid.ScrollIntoView(dataGrid.SelectedItem);
+
+                        System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            var firstRow = dataGrid.ItemContainerGenerator.ContainerFromIndex(0) as DataGridRow;
+                            if (firstRow != null)
+                            {
+                                var firstCell = dataGrid.Columns[0].GetCellContent(firstRow)?.Parent as DataGridCell;
+                                if (firstCell != null)
+                                {
+                                    firstCell.Focus();
+                                }
+                            }
+                        }, System.Windows.Threading.DispatcherPriority.Input);
+                    }
+                }
+            }
         }
 
         private void LoadTodayTours()

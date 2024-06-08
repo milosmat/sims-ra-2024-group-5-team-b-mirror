@@ -12,6 +12,7 @@
         <KeyBinding Key="X" Modifiers="Control" Command="{Binding CancelTourCommand}" />
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding AdvancedStatisticsCommand}" />
         <KeyBinding Key="R" Modifiers="Control" Command="{Binding ShowReviewsCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="AllToursDataGrid" />
     </Page.InputBindings>
 
     <Grid>
@@ -27,7 +28,7 @@
 
         <StackPanel Grid.Row="0">
             <DataGrid ItemsSource="{Binding AllTours}" Style="{StaticResource GuideDataGridStyle}"
-                      SelectedItem="{Binding SelectedTour}"
+                      SelectedItem="{Binding SelectedTour}" x:Name="AllToursDataGrid"
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="750" Background="#F5EFE6">
                 <DataGrid.Columns>

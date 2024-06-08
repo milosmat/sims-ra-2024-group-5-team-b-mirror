@@ -31,7 +31,7 @@ namespace BookingApp.WPF.View.Guide
         public AllToursOverview()
         {
             InitializeComponent();
-            _viewModel = new AllToursOverviewViewModel();
+            _viewModel = new AllToursOverviewViewModel(this);
             DataContext = _viewModel;
             this.PageTitle = "ALL TOURS";
             this.PageIcon = "../../../Resources/Images/Guide/planet-earth.png";

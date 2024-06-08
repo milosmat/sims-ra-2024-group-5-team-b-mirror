@@ -10,6 +10,7 @@
 
     <Page.InputBindings>
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding StartTourCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="TodayToursDataGrid" />
     </Page.InputBindings>
 
     <Grid>
@@ -25,7 +26,7 @@
             <DataGrid ItemsSource="{Binding TodayTours}" Style="{StaticResource GuideDataGridStyle}"
                       SelectedItem="{Binding SelectedTour}"
                       IsReadOnly="True" SelectionMode="Single" 
-                      AutoGenerateColumns="False" Height="400" HeadersVisibility="Column">
+                      AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" x:Name="TodayToursDataGrid" >
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>

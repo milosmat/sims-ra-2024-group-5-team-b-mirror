@@ -10,6 +10,8 @@ using BookingApp.Domain.RepositoryInterfaces;
 using System.Windows.Input;
 using BookingApp.Commands;
 using BookingApp.WPF.View.Guide;
+using System.Windows.Controls;
+using System.Windows;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -58,10 +60,14 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand CancelTourCommand { get; }
         public ICommand AdvancedStatisticsCommand { get; }
         public ICommand ShowReviewsCommand { get; }
+        public ICommand FocusCommand { get; }
 
-        public AllToursOverviewViewModel() 
+        private readonly AllToursOverview page;
+
+        public AllToursOverviewViewModel(AllToursOverview page) 
         {
             InitializeServices();
+            this.page = page;
 
             AllTours = new ObservableCollection<TourDTO>();
             SelectedTourCheckpoints = new ObservableCollection<Checkpoint>();
@@ -69,9 +75,40 @@ namespace BookingApp.WPF.ViewModel.Guide
             CancelTourCommand = new RelayCommand(_ => CancelTour());
             AdvancedStatisticsCommand = new RelayCommand(_ => AdvancedStatistics());
             ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
+            FocusCommand = new RelayCommand(FocusElement);
 
             LoadTours();
         }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = page.FindName(elementName) as UIElement;
+                if (element != null && element is DataGrid dataGrid)
+                {
+                    if (dataGrid.Items.Count > 0)
+                    {
+                        dataGrid.SelectedIndex = 0;
+                        dataGrid.ScrollIntoView(dataGrid.SelectedItem);
+
+                        System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            var firstRow = dataGrid.ItemContainerGenerator.ContainerFromIndex(0) as DataGridRow;
+                            if (firstRow != null)
+                            {
+                                var firstCell = dataGrid.Columns[0].GetCellContent(firstRow)?.Parent as DataGridCell;
+                                if (firstCell != null)
+                                {
+                                    firstCell.Focus();
+                                }
+                            }
+                        }, System.Windows.Threading.DispatcherPriority.Input);
+                    }
+                }
+            }
+        }
+
 
         private void CancelTour()
         {

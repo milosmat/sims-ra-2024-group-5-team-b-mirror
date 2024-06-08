@@ -22,11 +22,12 @@ namespace BookingApp.WPF.ViewModel.Guide
         }
 
         public ObservableCollection<Domain.Model.Image> Images { get; set; }
+        public Domain.Model.Image SelectedImage { get; set; }
+
         private List<Domain.Model.Image> _images;
         private int _entityId;
         private int _userId;
         private ImageResourceType _imageResourceType;
-        private ImageService _imageService;
         private readonly BookingApp.WPF.View.Guide.AddImage _window;
 
         private string _source;
@@ -48,6 +49,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand FocusElementCommand { get; }
         public ICommand CloseCommand { get; }
 
+        public ICommand RemoveCommand { get; }
+        public ICommand FocusCommand { get; }
 
         public AddImageViewModel(List<Domain.Model.Image> images, int entityId, ImageResourceType imageResourceType, int userId, BookingApp.WPF.View.Guide.AddImage window)
         {
@@ -56,14 +59,28 @@ namespace BookingApp.WPF.ViewModel.Guide
             _entityId = entityId;
             _imageResourceType = imageResourceType;
             _userId = userId;
-            _imageService = new ImageService(Injector.CreateInstance<IImageRepository>());
             _window = window;
 
             ConfirmCommand = new RelayCommand(_ => Close());
             AddCommand = new RelayCommand(_ => AddImage());
             FocusElementCommand = new RelayCommand(FocusElement);
             CloseCommand = new RelayCommand(_ => Close());
+            RemoveCommand = new RelayCommand(_ => Remove());
+            FocusCommand = new RelayCommand(FocusElement);
 
+        }
+
+        private void Remove()
+        {
+            if (SelectedImage != null)
+            {
+                Images.Remove(SelectedImage);
+                _images.Clear();
+                foreach(var im in Images)
+                {
+                    _images.Add(im);
+                }
+            }
         }
 
         private void FocusElement(object parameter)
@@ -73,11 +90,36 @@ namespace BookingApp.WPF.ViewModel.Guide
                 var element = _window.FindName(elementName) as UIElement;
                 if (element != null)
                 {
-                    FocusManager.SetFocusedElement(_window, element);
-                    Keyboard.Focus(element);
+                    if (element is System.Windows.Controls.DataGrid dataGrid)
+                    {
+                        if (dataGrid.Items.Count > 0)
+                        {
+                            dataGrid.SelectedIndex = 0;
+                            dataGrid.ScrollIntoView(dataGrid.SelectedItem);
+
+                            System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                            {
+                                var firstRow = dataGrid.ItemContainerGenerator.ContainerFromIndex(0) as System.Windows.Controls.DataGridRow;
+                                if (firstRow != null)
+                                {
+                                    var firstCell = dataGrid.Columns[0].GetCellContent(firstRow)?.Parent as System.Windows.Controls.DataGridCell;
+                                    if (firstCell != null)
+                                    {
+                                        firstCell.Focus();
+                                    }
+                                }
+                            }, System.Windows.Threading.DispatcherPriority.Input);
+                        }
+                    }
+                    else
+                    {
+                        FocusManager.SetFocusedElement(_window, element);
+                        Keyboard.Focus(element);
+                    }
                 }
             }
         }
+
 
         private void Close()
         {
@@ -91,10 +133,6 @@ namespace BookingApp.WPF.ViewModel.Guide
                 Domain.Model.Image newImage = new Domain.Model.Image(_source, _entityId, _imageResourceType, _userId);
                 Images.Add(newImage);
                 _images.Add(newImage);
-                if (_imageService.GetAll().Find(i => i.Path == newImage.Path)==null)
-                {
-                    _imageService.Save(newImage);
-                }
             }
         }
     }

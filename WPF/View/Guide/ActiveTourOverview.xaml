@@ -13,6 +13,7 @@
         <KeyBinding Key="N" Modifiers="Alt" Command="{Binding SwitchTabCommand}" CommandParameter="1" />
         <KeyBinding Key="E" Modifiers="Control" Command="{Binding EndCommand}" />
         <KeyBinding Key="V" Modifiers="Control" Command="{Binding MarkAsVisitedCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCurrentGridCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
     </Window.InputBindings>
 

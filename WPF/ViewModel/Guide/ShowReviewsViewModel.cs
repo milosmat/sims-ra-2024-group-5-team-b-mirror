@@ -12,6 +12,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using BookingApp.Commands;
+using System.Windows.Controls;
+using System.Windows;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -26,6 +28,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         ShowReviews _window;
         public ICommand ShowReviewsCommand { get; }
         public ICommand CloseCommand { get; }
+
+        public ICommand FocusCommand { get; }
         public ShowReviewsViewModel(TourDTO tourDTO, ShowReviews window)
         {
             InitializeServices();
@@ -40,8 +44,39 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
             ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
             CloseCommand = new RelayCommand(_ => CloseWindow());
+            FocusCommand = new RelayCommand(FocusElement);
             _window = window;
         }
+
+        private void FocusElement(object parameter)
+        {
+            if (parameter is string elementName)
+            {
+                var element = _window.FindName(elementName) as UIElement;
+                if (element != null && element is DataGrid dataGrid)
+                {
+                    if (dataGrid.Items.Count > 0)
+                    {
+                        dataGrid.SelectedIndex = 0;
+                        dataGrid.ScrollIntoView(dataGrid.SelectedItem);
+
+                        System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            var firstRow = dataGrid.ItemContainerGenerator.ContainerFromIndex(0) as DataGridRow;
+                            if (firstRow != null)
+                            {
+                                var firstCell = dataGrid.Columns[0].GetCellContent(firstRow)?.Parent as DataGridCell;
+                                if (firstCell != null)
+                                {
+                                    firstCell.Focus();
+                                }
+                            }
+                        }, System.Windows.Threading.DispatcherPriority.Input);
+                    }
+                }
+            }
+        }
+
         private void CloseWindow()
         {
             _window.Close();

@@ -5,12 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
-        Title="CancelTour" Height="450" Width="400" Style="{StaticResource GuideWindowStyle}"
+        Title="CancelTour" Height="450" Width="450" Style="{StaticResource GuideWindowStyle}"
         Loaded="Window_Loaded">
 
     <Window.InputBindings>
-        <KeyBinding Key="C" Modifiers="Control" Command="{Binding CancelTourCommand}" />
+        <KeyBinding Key="X" Modifiers="Control" Command="{Binding CancelTourCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="ToursDataGrid" />
     </Window.InputBindings>
 
     <Grid>
@@ -23,7 +24,7 @@
             <DataGrid ItemsSource="{Binding TourInstances}" Style="{StaticResource GuideDataGridStyle}"
                       SelectedItem="{Binding SelectedInstance}"
                       IsReadOnly="True" SelectionMode="Single" 
-                      AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" FontSize="13">
+                      AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" FontSize="13" x:Name="ToursDataGrid" >
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Remaining Slots" Binding="{Binding RemainingSlots}" Width="120"/>
@@ -36,7 +37,7 @@
         <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="1" Width="150" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Command="{Binding CancelTourCommand}">
             <StackPanel Orientation="Horizontal">
                 <Image Source="../../../Resources/Images/Guide/buttons/cancel.png" Width="16" Height="16" Margin="0,0,5,0"/>
-                <TextBlock Text="Cancel (Ctrl + C)"/>
+                <TextBlock Text="Cancel (Ctrl + X)"/>
             </StackPanel>
         </Button>
     </Grid>

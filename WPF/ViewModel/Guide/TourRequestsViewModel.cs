@@ -14,6 +14,7 @@ using BookingApp.DTO.Factories;
 using System.Windows.Input;
 using BookingApp.Commands;
 using System.Windows.Controls;
+using System.Reflection;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -185,21 +186,46 @@ namespace BookingApp.WPF.ViewModel.Guide
                 var element = page.FindName(elementName) as UIElement;
                 if (element != null)
                 {
-                    FocusManager.SetFocusedElement(page, element);
-                    Keyboard.Focus(element);
+                    if (element is DataGrid dataGrid)
+                    {
+                        if (dataGrid.Items.Count > 0)
+                        {
+                            dataGrid.SelectedIndex = 0;
+                            dataGrid.ScrollIntoView(dataGrid.SelectedItem); 
 
-                    if (element is ComboBox comboBox)
-                    {
-                        comboBox.IsDropDownOpen = true;
+                            System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                            {
+                                var firstRow = dataGrid.ItemContainerGenerator.ContainerFromIndex(0) as DataGridRow;
+                                if (firstRow != null)
+                                {
+                                    var firstCell = dataGrid.Columns[0].GetCellContent(firstRow)?.Parent as DataGridCell;
+                                    if (firstCell != null)
+                                    {
+                                        firstCell.Focus();
+                                    }
+                                }
+                            }, System.Windows.Threading.DispatcherPriority.Input);
+                        }
                     }
-                    else if(element is DatePicker datePicker)
+                    else
                     {
-                        datePicker.IsDropDownOpen = true;
-                        datePicker.LostFocus += DatePicker_LostFocus;
+                        FocusManager.SetFocusedElement(page, element);
+                        Keyboard.Focus(element);
+
+                        if (element is ComboBox comboBox)
+                        {
+                            comboBox.IsDropDownOpen = true;
+                        }
+                        else if (element is DatePicker datePicker)
+                        {
+                            datePicker.IsDropDownOpen = true;
+                            datePicker.LostFocus += DatePicker_LostFocus;
+                        }
                     }
                 }
             }
         }
+
 
         private void DatePicker_LostFocus(object sender, RoutedEventArgs e)
         {

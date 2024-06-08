@@ -31,7 +31,7 @@ namespace BookingApp.WPF.View.Guide
         public TodayToursOverview()
         {
             InitializeComponent();
-            _viewModel = new TodayToursOverviewViewModel();
+            _viewModel = new TodayToursOverviewViewModel(this);
             DataContext = _viewModel;
             this.PageTitle = "TODAY TOURS";
             this.PageIcon = "../../../Resources/Images/Guide/tour-guide.png";

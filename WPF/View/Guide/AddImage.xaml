@@ -13,7 +13,9 @@
         <KeyBinding Key="P" Modifiers="Alt" Command="{Binding FocusElementCommand}" CommandParameter="txtSource" />
         <KeyBinding Key="D" Modifiers="Control" Command="{Binding AddCommand}" />
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding ConfirmCommand}" />
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding RemoveCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="ImagesDataGrid" />
     </Window.InputBindings>
 
     <Grid>
@@ -36,21 +38,23 @@
             </StackPanel>
         </StackPanel>
 
-        <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding Images}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
+        <DataGrid Style="{StaticResource GuideDataGridStyle}" x:Name="ImagesDataGrid" Grid.Row="1" ItemsSource="{Binding Images}" SelectedItem="{Binding SelectedImage}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*"/>
-                <DataGridTemplateColumn Header="Remove" Width="100">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="Remove"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+
             </DataGrid.Columns>
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}"  Command="{Binding ConfirmCommand}" Width="128" Margin="0,0,10,0">
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding RemoveCommand}" Margin="0,0,130,0">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="../../../Resources/Images/Guide/buttons/bin.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Remove (Ctrl + R)"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding ConfirmCommand}" Width="128" Margin="0,0,10,0">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/attachment.png" Width="16" Height="16" Margin="0,0,5,0"/>

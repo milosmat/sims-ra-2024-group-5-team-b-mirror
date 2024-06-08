@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         mc:Ignorable="d"
-        Title="Add Start Date" Height="400" Width="600"
+        Title="Add Start Date" Height="400" Width="630"
         WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}"
         Loaded="Window_Loaded">
 
@@ -14,6 +14,8 @@
         <KeyBinding Key="D" Modifiers="Alt" Command="{Binding FocusElementCommand}" CommandParameter="dpDate" />
         <KeyBinding Key="T" Modifiers="Alt" Command="{Binding FocusElementCommand}" CommandParameter="tpTime" />
         <KeyBinding Key="D" Modifiers="Control" Command="{Binding AddCommand}" />
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding RemoveCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="StartDataGrid"/>
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding ConfirmCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
     </Window.InputBindings>
@@ -38,21 +40,22 @@
             </Button>
         </StackPanel>
 
-        <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="1" ItemsSource="{Binding StartDates}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
+        <DataGrid Style="{StaticResource GuideDataGridStyle}" SelectedItem="{Binding SelectedStartDate}" x:Name="StartDataGrid" Grid.Row="1" ItemsSource="{Binding StartDates}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Date" Binding="{Binding StartTime.Date, StringFormat=\{0:dd/MM/yyyy\}}" Width="*"/>
                 <DataGridTextColumn Header="Time" Binding="{Binding StartTime.TimeOfDay}" Width="100"/>
-                <DataGridTemplateColumn Header="Remove" Width="80">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="Remove"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <Button Style="{StaticResource GuideButtonStyle}" Name="btnRemove" Margin="0,0,250,0" Command="{Binding RemoveCommand}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="../../../Resources/Images/Guide/buttons/bin.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Remove (Ctrl + R)"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
             <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding ConfirmCommand}" Width="162" Margin="0,0,10,0">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">

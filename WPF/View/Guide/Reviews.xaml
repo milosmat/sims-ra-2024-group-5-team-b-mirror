@@ -11,6 +11,7 @@
     <Window.InputBindings>
         <KeyBinding Key="R" Modifiers="Control" Command="{Binding ReportReviewCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding FocusCommand}" CommandParameter="ReviewsDataGrid" />
     </Window.InputBindings>
 
     <Grid>
@@ -24,7 +25,7 @@
             <DataGrid ItemsSource="{Binding Reviews}" Style="{StaticResource GuideDataGridStyle}"
                       SelectedItem="{Binding SelectedReview}"
                       IsReadOnly="True" SelectionMode="Single" 
-                      AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="600">
+                      AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="600" x:Name="ReviewsDataGrid" >
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Tour Guest" Binding="{Binding TourGuest}" Width="*"/>
