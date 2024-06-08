@@ -5,7 +5,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
       mc:Ignorable="d"
-      Title="TodayToursOverview" Height="450" Width="750"
+      Title="TodayToursOverview" Height="450" Width="750" Style="{StaticResource GuidePageStyle}"
       Loaded="Page_Loaded">
 
     <Page.InputBindings>
@@ -14,38 +14,48 @@
     </Page.InputBindings>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="60"/>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="35"/>
+            <RowDefinition Height="12.9"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="190"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="2">
+        <StackPanel Grid.Row="0">
             <DataGrid ItemsSource="{Binding TodayTours}" Style="{StaticResource GuideDataGridStyle}"
-                      SelectedItem="{Binding SelectedTour}"
+                      SelectedItem="{Binding SelectedTour}" x:Name="TodayToursDataGrid"
                       IsReadOnly="True" SelectionMode="Single" 
-                      AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" x:Name="TodayToursDataGrid" >
+                      AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="750" Background="#F5EFE6">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
-                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
-                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
-                    <DataGridTextColumn Header="Location ID" Binding="{Binding LocationId}" Width="100"/>
-                    <DataGridTextColumn Header="Language ID" Binding="{Binding LanguageId}" Width="100"/>
-                    <DataGridTextColumn Header="Capacity" Binding="{Binding MaximumCapacity}" Width="100"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="150"/>
+                    <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="150"/>
+                    <DataGridTextColumn Header="Capacity" Binding="{Binding MaximumCapacity}" Width="*"/>
                     <DataGridTextColumn Header="Duration (Hours)" Binding="{Binding DurationHours}" Width="120"/>
                 </DataGrid.Columns>
             </DataGrid>
         </StackPanel>
 
-        <Button x:Name="StartTourButton" Command="{Binding StartTourCommand}" Style="{StaticResource GuideButtonStyle}" HorizontalAlignment="Right" Grid.Column="2" Grid.Row="1" Grid.ColumnSpan="2">
-            <Button.Content>
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="../../../Resources/Images/Guide/buttons/race-flag.png" Width="16" Height="16" Margin="0,0,5,0"/>
-                    <TextBlock Text="Start Tour (Ctrl + S)"/>
-                </StackPanel>
-            </Button.Content>
+        <StackPanel Grid.Row="1" Orientation="Vertical" Margin="5,5,5,145" Height="100" Grid.RowSpan="5">
+            <Label Style="{StaticResource GuideLabelStyle}" Content="Description:" FontWeight="Bold"/>
+            <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedTour.Description}" TextWrapping="Wrap" Height="54"/>
+        </StackPanel>
+
+        <DataGrid Style="{StaticResource GuideDataGridStyle}" Grid.Row="5" ItemsSource="{Binding SelectedTourCheckpoints}" Background="#F5EFE6" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeColumns="True" CanUserResizeRows="False" CanUserSortColumns="True" IsReadOnly="True" Margin="0,63,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Checkpoints" Binding="{Binding Name}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button x:Name="StartTourButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="197" HorizontalAlignment="Left" Margin="543,0,0,0" Command="{Binding StartTourCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../../../Resources/Images/Guide/buttons/race-flag.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Start Tour (Ctrl + S)"/>
+            </StackPanel>
         </Button>
     </Grid>
 </Page>
