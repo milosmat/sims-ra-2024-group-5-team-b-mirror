@@ -19,6 +19,10 @@ namespace BookingApp.WPF.ViewModel.Guide
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedTour))
+            {
+                ((RelayCommand)StartTourCommand).RaiseCanExecuteChanged();
+            }
         }
 
         public ObservableCollection<TourDTO> TodayTours { get; set; }
@@ -74,15 +78,23 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand StartTourCommand { get; }
         public ICommand FocusCommand { get; }
 
-        public TodayToursOverviewViewModel(TodayToursOverview page)
+        private int userId { get; set; }
+
+        public TodayToursOverviewViewModel(TodayToursOverview page, int userId)
         {
             InitializeServices();
+            this.userId = userId;
             TodayTours = new ObservableCollection<TourDTO>();
             SelectedTourCheckpoints = new ObservableCollection<Checkpoint>();
             LoadTodayTours();
-            StartTourCommand = new RelayCommand(_ => StartTour());
+            StartTourCommand = new RelayCommand(_ => StartTour(), _ => CanStartTour());
             FocusCommand = new RelayCommand(FocusElement);
             this.page = page;
+        }
+
+        private bool CanStartTour()
+        {
+            return SelectedTour != null;
         }
 
         private void FocusElement(object parameter)
@@ -119,7 +131,8 @@ namespace BookingApp.WPF.ViewModel.Guide
             var todayTours = _tourService.LoadTodayTours();
             foreach (var tour in todayTours)
             {
-                TodayTours.Add(new TourDTO(tour));
+                if (tour.GuideId == userId)
+                    TodayTours.Add(new TourDTO(tour));
             }
         }
 

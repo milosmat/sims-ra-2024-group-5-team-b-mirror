@@ -14,26 +14,48 @@ using System.Windows.Input;
 using BookingApp.Commands;
 using System.Windows.Controls;
 using System.Windows;
+using System.ComponentModel;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-
-    internal class ShowReviewsViewModel
+    internal class ShowReviewsViewModel : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedInstance))
+            {
+                ((RelayCommand)ShowReviewsCommand).RaiseCanExecuteChanged();
+            }
+        }
+
         public ObservableCollection<TourInstance> TourInstances { get; set; }
         private List<TourInstance> allTourInstances;
-        public TourInstance SelectedInstance { get; set; }
-        private  TourInstanceService _tourInstanceService;
 
+        private TourInstance _selectedInstance;
+        public TourInstance SelectedInstance
+        {
+            get => _selectedInstance;
+            set
+            {
+                if (_selectedInstance != value)
+                {
+                    _selectedInstance = value;
+                    OnPropertyChanged(nameof(SelectedInstance));
+                }
+            }
+        }
+
+        private TourInstanceService _tourInstanceService;
         ShowReviews _window;
         public ICommand ShowReviewsCommand { get; }
         public ICommand CloseCommand { get; }
-
         public ICommand FocusCommand { get; }
+
         public ShowReviewsViewModel(TourDTO tourDTO, ShowReviews window)
         {
             InitializeServices();
-
             allTourInstances = _tourInstanceService.GetAllByTourId(tourDTO.Id);
             TourInstances = new ObservableCollection<TourInstance>();
 
@@ -42,10 +64,15 @@ namespace BookingApp.WPF.ViewModel.Guide
                 if (instance.IsCompleted)
                     TourInstances.Add(instance);
             }
-            ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
+            ShowReviewsCommand = new RelayCommand(_ => ShowReviews(), _ => CanShowReviews());
             CloseCommand = new RelayCommand(_ => CloseWindow());
             FocusCommand = new RelayCommand(FocusElement);
             _window = window;
+        }
+
+        private bool CanShowReviews()
+        {
+            return SelectedInstance != null;
         }
 
         private void FocusElement(object parameter)

@@ -34,12 +34,26 @@ namespace BookingApp.WPF.ViewModel.Guide
             if (propertyName == nameof(SelectedDate) || propertyName == nameof(SelectedTime))
             {
                 ((RelayCommand)AddCommand).RaiseCanExecuteChanged();
+                ((RelayCommand)RemoveCommand).RaiseCanExecuteChanged();
             }
         }
 
         private List<TourInstance> _startDates;
         public ObservableCollection<TourInstance> StartDates { get; set; }
-        public TourInstance SelectedStartDate { get; set; }
+        private TourInstance _selectedStartDate;
+        public TourInstance SelectedStartDate
+        {
+            get => _selectedStartDate;
+            set
+            {
+                if (_selectedStartDate != value)
+                {
+                    _selectedStartDate = value;
+                    OnPropertyChanged(nameof(SelectedStartDate));
+                    ((RelayCommand)RemoveCommand).RaiseCanExecuteChanged();
+                }
+            }
+        }
         private int _tourId;
         private int _capacity;
         private int _guideId;
@@ -67,7 +81,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             AddCommand = new RelayCommand(_ => Add(), _ => CanAdd());
             FocusElementCommand = new RelayCommand(FocusElement);
             CloseCommand = new RelayCommand(_ => Close());
-            RemoveCommand = new RelayCommand(_ => Remove());
+            RemoveCommand = new RelayCommand(_ => Remove(), _ => CanRemove());
             FocusCommand = new RelayCommand(FocusElement);
         }
 
@@ -82,6 +96,11 @@ namespace BookingApp.WPF.ViewModel.Guide
                     _startDates.Add(d);
                 }
             }
+        }
+
+        private bool CanRemove()
+        {
+            return SelectedStartDate != null;
         }
 
         private void FocusElement(object parameter)

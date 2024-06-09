@@ -20,13 +20,19 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ObservableCollection<TourDTO> AllTours { get; set; }
         public ObservableCollection<Checkpoint> SelectedTourCheckpoints { get; set; }
 
-        private  TourService _tourService;
-        private  CheckpointService _checkpointService;
+        private TourService _tourService;
+        private CheckpointService _checkpointService;
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedTour))
+            {
+                ((RelayCommand)CancelTourCommand).RaiseCanExecuteChanged();
+                ((RelayCommand)AdvancedStatisticsCommand).RaiseCanExecuteChanged();
+                ((RelayCommand)ShowReviewsCommand).RaiseCanExecuteChanged();
+            }
         }
 
         private TourDTO _selectedTour;
@@ -64,20 +70,28 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         private readonly AllToursOverview page;
 
-        public AllToursOverviewViewModel(AllToursOverview page) 
+        private int userId { get; set; }
+
+        public AllToursOverviewViewModel(AllToursOverview page, int userId)
         {
             InitializeServices();
             this.page = page;
+            this.userId = userId;
 
             AllTours = new ObservableCollection<TourDTO>();
             SelectedTourCheckpoints = new ObservableCollection<Checkpoint>();
 
-            CancelTourCommand = new RelayCommand(_ => CancelTour());
-            AdvancedStatisticsCommand = new RelayCommand(_ => AdvancedStatistics());
-            ShowReviewsCommand = new RelayCommand(_ => ShowReviews());
+            CancelTourCommand = new RelayCommand(_ => CancelTour(), _ => CanExecuteCommand());
+            AdvancedStatisticsCommand = new RelayCommand(_ => AdvancedStatistics(), _ => CanExecuteCommand());
+            ShowReviewsCommand = new RelayCommand(_ => ShowReviews(), _ => CanExecuteCommand());
             FocusCommand = new RelayCommand(FocusElement);
 
             LoadTours();
+        }
+
+        private bool CanExecuteCommand()
+        {
+            return SelectedTour != null;
         }
 
         private void FocusElement(object parameter)
@@ -109,7 +123,6 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
-
         private void CancelTour()
         {
             CancelTour cancelTourWindow = new CancelTour(SelectedTour.Id);
@@ -132,10 +145,13 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             var tours = _tourService.GetAll();
 
-            foreach(var tour in tours)
+            foreach (var tour in tours)
             {
-                TourDTO tourDTO = new TourDTO(tour);
-                AllTours.Add(tourDTO);
+                if (tour.GuideId == userId)
+                {
+                    TourDTO tourDTO = new TourDTO(tour);
+                    AllTours.Add(tourDTO);
+                }
             }
         }
 

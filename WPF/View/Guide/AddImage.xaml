@@ -46,7 +46,7 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding RemoveCommand}" Margin="0,0,130,0">
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding RemoveCommand}" Margin="0,0,130,0" IsEnabled="{Binding Path=RemoveCommand.CanExecute, RelativeSource={RelativeSource Self}}">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/bin.png" Width="16" Height="16" Margin="0,0,5,0"/>

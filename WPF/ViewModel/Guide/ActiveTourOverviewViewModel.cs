@@ -10,15 +10,39 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using BookingApp.Application;
 using BookingApp.Domain.RepositoryInterfaces;
+using System.ComponentModel;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class ActiveTourOverviewViewModel
+    public class ActiveTourOverviewViewModel : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedCheckpoint))
+            {
+                ((RelayCommand)MarkAsVisitedCommand).RaiseCanExecuteChanged();
+            }
+        }
+
         public ObservableCollection<Checkpoint> NotVisitedCheckpoints { get; set; }
         public ObservableCollection<Checkpoint> VisitedCheckpoints { get; set; }
         public ObservableCollection<TourGuest> NotPresentTourists { get; set; }
-        public Checkpoint SelectedCheckpoint { get; set; }
+
+        private Checkpoint _selectedCheckpoint;
+        public Checkpoint SelectedCheckpoint
+        {
+            get => _selectedCheckpoint;
+            set
+            {
+                if (_selectedCheckpoint != value)
+                {
+                    _selectedCheckpoint = value;
+                    OnPropertyChanged(nameof(SelectedCheckpoint));
+                }
+            }
+        }
 
         private int _tourInstaceId;
 
@@ -46,7 +70,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             _tabControl = ((ActiveTourOverview)window).MainTabControl;
 
             EndCommand = new RelayCommand(_ => EndTour());
-            MarkAsVisitedCommand = new RelayCommand(_ => MarkAsVisited());
+            MarkAsVisitedCommand = new RelayCommand(_ => MarkAsVisited(), _ => CanMarkAsVisited());
             SwitchTabCommand = new RelayCommand(SwitchTab);
             CloseCommand = new RelayCommand(_ => CloseWindow());
             FocusCurrentGridCommand = new RelayCommand(FocusCurrentGrid);
@@ -142,6 +166,11 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             _tourInstanceService.FinishTour(_tourInstaceId);
             _window.Close();
+        }
+
+        private bool CanMarkAsVisited()
+        {
+            return SelectedCheckpoint != null;
         }
 
         private void InitializeServices()

@@ -9,30 +9,61 @@ using System.Windows;
 using System.Windows.Input;
 using BookingApp.Commands;
 using System.Windows.Controls;
+using System.ComponentModel;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    internal class CancelTourViewModel
+    internal class CancelTourViewModel : INotifyPropertyChanged
     {
-        public ObservableCollection<TourInstance> TourInstances { get; set; }
-        public TourInstance SelectedInstance { get; set; }
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedInstance))
+            {
+                ((RelayCommand)CancelTourCommand).RaiseCanExecuteChanged();
+            }
+        }
 
-        private  TourInstanceService _tourInstanceService;
-        private  TourReservationService _tourReservationService;
-        private  VoucherService _voucherService;
+        public ObservableCollection<TourInstance> TourInstances { get; set; }
+
+        private TourInstance _selectedInstance;
+        public TourInstance SelectedInstance
+        {
+            get => _selectedInstance;
+            set
+            {
+                if (_selectedInstance != value)
+                {
+                    _selectedInstance = value;
+                    OnPropertyChanged(nameof(SelectedInstance));
+                }
+            }
+        }
+
+        private TourInstanceService _tourInstanceService;
+        private TourReservationService _tourReservationService;
+        private VoucherService _voucherService;
 
         public ICommand CancelTourCommand { get; }
         public ICommand FocusCommand { get; }
         public ICommand CloseCommand { get; }
-        BookingApp.WPF.View.Guide.CancelTour _window;
+
+        private readonly BookingApp.WPF.View.Guide.CancelTour _window;
+
         public CancelTourViewModel(int tourId, BookingApp.WPF.View.Guide.CancelTour window)
         {
             InitializeServices();
             TourInstances = new ObservableCollection<TourInstance>(_tourInstanceService.GetAllByTourId(tourId));
-            CancelTourCommand = new RelayCommand(_ => CancelTour());
+            CancelTourCommand = new RelayCommand(_ => CancelTour(), _ => CanCancelTour());
             CloseCommand = new RelayCommand(_ => CloseWindow());
             FocusCommand = new RelayCommand(FocusElement);
             _window = window;
+        }
+
+        private bool CanCancelTour()
+        {
+            return SelectedInstance != null && !SelectedInstance.IsCompleted;
         }
 
         private void FocusElement(object parameter)
@@ -68,6 +99,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             _window.Close();
         }
+
         public void CancelTour()
         {
             if (SelectedInstance == null || SelectedInstance.IsCompleted)
@@ -85,6 +117,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 MessageBox.Show("You can cancel tour at least 48 hours before start time!");
             }
         }
+
         private bool IsCancellationAllowed()
         {
             return SelectedInstance.StartTime > DateTime.Now.AddHours(48);

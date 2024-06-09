@@ -57,12 +57,12 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         private void AllToursPage()
         {
-            _contentFrame.Navigate(new AllToursOverview());
+            _contentFrame.Navigate(new AllToursOverview(user));
         }
 
         private void TodayToursPage()
         {
-            _contentFrame.Navigate(new TodayToursOverview());
+            _contentFrame.Navigate(new TodayToursOverview(user));
         }
 
         private void RequestsPage()

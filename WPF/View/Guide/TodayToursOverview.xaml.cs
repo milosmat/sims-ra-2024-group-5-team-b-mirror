@@ -28,10 +28,10 @@ namespace BookingApp.WPF.View.Guide
             get { return (string)GetValue(PageIconProperty); }
             set { SetValue(PageIconProperty, value); }
         }
-        public TodayToursOverview()
+        public TodayToursOverview(User user)
         {
             InitializeComponent();
-            _viewModel = new TodayToursOverviewViewModel(this);
+            _viewModel = new TodayToursOverviewViewModel(this, user.Id);
             DataContext = _viewModel;
             this.PageTitle = "TODAY TOURS";
             this.PageIcon = "../../../Resources/Images/Guide/tour-guide.png";
@@ -40,7 +40,7 @@ namespace BookingApp.WPF.View.Guide
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            FocusManager.SetFocusedElement(this, StartTourButton);
+            FocusManager.SetFocusedElement(this, TodayToursDataGrid);
         }
     }
 }

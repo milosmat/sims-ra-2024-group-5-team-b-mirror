@@ -1,14 +1,15 @@
-﻿using BookingApp.Domain.Model;
+﻿using BookingApp.Application;
+using BookingApp.Application.UseCases;
+using BookingApp.Domain.RepositoryInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using BookingApp.Commands;
 using System.Windows.Input;
-using BookingApp.WPF.View.Guide;
-using System.Linq;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -18,37 +19,66 @@ namespace BookingApp.WPF.ViewModel.Guide
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-            if (propertyName == nameof(CheckpointName))
+            if (propertyName == nameof(CheckpointName) || propertyName == nameof(SelectedCheckpoint))
             {
                 ((RelayCommand)AddCommand).RaiseCanExecuteChanged();
+                ((RelayCommand)RemoveCommand).RaiseCanExecuteChanged();
             }
         }
 
-        private List<Checkpoint> _checkpoints;
-        public ObservableCollection<Checkpoint> Checkpoints { get; set; }
-        private int _tourId;
-        private readonly AddCheckpoint _window;
+        public ObservableCollection<Domain.Model.Checkpoint> Checkpoints { get; set; }
+        private Domain.Model.Checkpoint _selectedCheckpoint;
+        public Domain.Model.Checkpoint SelectedCheckpoint
+        {
+            get => _selectedCheckpoint;
+            set
+            {
+                if (_selectedCheckpoint != value)
+                {
+                    _selectedCheckpoint = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
-        public Checkpoint SelectedCheckpoint { get; set; }
+        private List<Domain.Model.Checkpoint> _checkpoints;
+        private int _tourId;
+        private readonly BookingApp.WPF.View.Guide.AddCheckpoint _window;
+
+        private string _checkpointName;
+        public string CheckpointName
+        {
+            get => _checkpointName;
+            set
+            {
+                if (value != _checkpointName)
+                {
+                    _checkpointName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public ICommand ConfirmCommand { get; }
         public ICommand AddCommand { get; }
         public ICommand FocusElementCommand { get; }
         public ICommand CloseCommand { get; }
+
         public ICommand RemoveCommand { get; }
         public ICommand FocusCommand { get; }
 
-        public AddCheckpointViewModel(List<Checkpoint> checkpoints, int tourId, AddCheckpoint window)
+        public AddCheckpointViewModel(List<Domain.Model.Checkpoint> checkpoints, int tourId, BookingApp.WPF.View.Guide.AddCheckpoint window)
         {
+            Checkpoints = new ObservableCollection<Domain.Model.Checkpoint>(checkpoints);
             _checkpoints = checkpoints;
-            Checkpoints = new ObservableCollection<Checkpoint>(checkpoints);
             _tourId = tourId;
             _window = window;
 
             ConfirmCommand = new RelayCommand(_ => Close());
             AddCommand = new RelayCommand(_ => AddCheckpoint(), _ => CanAddCheckpoint());
             FocusElementCommand = new RelayCommand(FocusElement);
-            CloseCommand = new RelayCommand(_ => CloseWindow());
-            RemoveCommand = new RelayCommand(_ => Remove());
+            CloseCommand = new RelayCommand(_ => Close());
+            RemoveCommand = new RelayCommand(_ => Remove(), _ => CanRemove());
             FocusCommand = new RelayCommand(FocusElement);
         }
 
@@ -63,6 +93,11 @@ namespace BookingApp.WPF.ViewModel.Guide
                     _checkpoints.Add(cp);
                 }
             }
+        }
+
+        private bool CanRemove()
+        {
+            return SelectedCheckpoint != null;
         }
 
         private void FocusElement(object parameter)
@@ -101,37 +136,20 @@ namespace BookingApp.WPF.ViewModel.Guide
                 }
             }
         }
-        private void CloseWindow()
-        {
-            _window.Close();
-        }
+
 
         private void Close()
         {
             _window.Close();
         }
 
-        private string _name;
-        public string CheckpointName
-        {
-            get => _name;
-            set
-            {
-                if (value != _name)
-                {
-                    _name = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
         public void AddCheckpoint()
         {
             if (!string.IsNullOrEmpty(CheckpointName))
             {
-                Checkpoint newCheckpoint = new Checkpoint(_name, _tourId);
-                _checkpoints.Add(newCheckpoint);
+                Domain.Model.Checkpoint newCheckpoint = new Domain.Model.Checkpoint(_checkpointName, _tourId);
                 Checkpoints.Add(newCheckpoint);
+                _checkpoints.Add(newCheckpoint);
                 CheckpointName = string.Empty; // Reset the input field
             }
         }

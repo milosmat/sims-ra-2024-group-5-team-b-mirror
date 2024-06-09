@@ -50,7 +50,7 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button x:Name="StartTourButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="197" HorizontalAlignment="Left" Margin="543,0,0,0" Command="{Binding StartTourCommand}">
+        <Button x:Name="StartTourButton" Style="{StaticResource GuideButtonStyle}" Grid.Row="6" Width="197" HorizontalAlignment="Left" Margin="543,0,0,0" Command="{Binding StartTourCommand}" IsEnabled="{Binding Path=StartTourCommand.CanExecute, RelativeSource={RelativeSource Self}}">
             <StackPanel Orientation="Horizontal">
                 <Image Source="../../../Resources/Images/Guide/buttons/race-flag.png" Width="16" Height="16" Margin="0,0,5,0"/>
                 <TextBlock Text="Start Tour (Ctrl + S)"/>

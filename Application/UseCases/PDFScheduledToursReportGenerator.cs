@@ -25,11 +25,16 @@ namespace BookingApp.Application.UseCases
             // Get an XGraphics object for drawing
             XGraphics gfx = XGraphics.FromPdfPage(page);
 
-            // Draw the logo image in the upper left corner
+            // Draw the background image
+            string backgroundPath = @"C:\Users\Korisnik\Desktop\III_godina\6. semestar\SIMS\project\sims-ra-2024-group-5-team-b\Resources\Images\Guide\background.png";
+            XImage background = XImage.FromFile(backgroundPath);
+            gfx.DrawImage(background, 0, 0, page.Width, page.Height);
+
+            // Draw the logo image slightly lower
             if (File.Exists(logoPath))
             {
                 XImage logo = XImage.FromFile(logoPath);
-                gfx.DrawImage(logo, 10, 10, 70, 70);
+                gfx.DrawImage(logo, 10, page.Height * 0.15 - 35, 70, 70);
             }
 
             // Create fonts
@@ -37,31 +42,33 @@ namespace BookingApp.Application.UseCases
             XFont regularFont = new XFont("Times New Roman", 12, XFontStyleEx.Regular);
             XFont boldFont = new XFont("Times New Roman", 12, XFontStyleEx.Bold);
 
-            // Draw the title text centered
+            // Draw the title text centered, below the header area
             gfx.DrawString("Izveštaj o zakazanim turama", titleFont, XBrushes.Black,
-                new XRect(0, 80, page.Width, 40),
+                new XRect(0, page.Height * 0.15, page.Width, 40),
                 XStringFormats.Center);
 
-            // Draw the period
+            // Draw the period, below the header area
             gfx.DrawString("Vremenski period:", boldFont, XBrushes.Black,
-                new XPoint(10, 130), XStringFormats.TopLeft);
+                new XPoint(10, page.Height * 0.15 + 50), XStringFormats.TopLeft);
             gfx.DrawString(period, regularFont, XBrushes.Black,
-                new XPoint(150, 130), XStringFormats.TopLeft);
+                new XPoint(150, page.Height * 0.15 + 50), XStringFormats.TopLeft);
 
             // Draw a horizontal line
-            gfx.DrawLine(new XPen(XColors.Black, 4), new XPoint(10, 150), new XPoint(page.Width - 10, 150));
+            gfx.DrawLine(new XPen(XColors.Black, 4), new XPoint(10, page.Height * 0.15 + 70), new XPoint(page.Width - 10, page.Height * 0.15 + 70));
 
-            // Set initial yOffset for tour details
-            int yOffset = 160;
+            // Set initial yOffset for tour details, below the header area
+            int yOffset = (int)(page.Height * 0.15 + 80);
 
             // Iterate through tours
             foreach (var tour in tours)
             {
-                if (yOffset + 200 > page.Height) // Check if there is enough space on the current page
+                if (yOffset + 200 > page.Height * 0.85) // Check if there is enough space on the current page
                 {
                     page = document.AddPage();
                     gfx = XGraphics.FromPdfPage(page);
-                    yOffset = 20;
+                    yOffset = (int)(page.Height * 0.15 + 20);
+
+                    gfx.DrawImage(background, 0, 0, page.Width, page.Height);
                 }
 
                 gfx.DrawString($"Naziv ture: {tour.Name}", boldFont, XBrushes.Black,

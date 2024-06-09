@@ -28,7 +28,7 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button Style="{StaticResource GuideButtonStyle}" x:Name="btnMarkAsPresent" Grid.Row="1" HorizontalAlignment="Right" Margin="10" Padding="10,5" Command="{Binding MarkAsPresentCommand}">
+        <Button Style="{StaticResource GuideButtonStyle}" x:Name="btnMarkAsPresent" Grid.Row="1" HorizontalAlignment="Right" Margin="10" Padding="10,5" Command="{Binding MarkAsPresentCommand}" IsEnabled="{Binding Path=MarkAsPresentCommand.CanExecute, RelativeSource={RelativeSource Self}}">
             <Button.Content>
                 <StackPanel Orientation="Horizontal">
                     <Image Source="../../../Resources/Images/Guide/buttons/tick.png" Width="16" Height="16" Margin="0,0,5,0"/>

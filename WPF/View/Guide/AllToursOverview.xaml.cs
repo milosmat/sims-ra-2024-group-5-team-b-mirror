@@ -28,10 +28,10 @@ namespace BookingApp.WPF.View.Guide
             get { return (string)GetValue(PageIconProperty); }
             set { SetValue(PageIconProperty, value); }
         }
-        public AllToursOverview()
+        public AllToursOverview(User user)
         {
             InitializeComponent();
-            _viewModel = new AllToursOverviewViewModel(this);
+            _viewModel = new AllToursOverviewViewModel(this, user.Id);
             DataContext = _viewModel;
             this.PageTitle = "ALL TOURS";
             this.PageIcon = "../../../Resources/Images/Guide/planet-earth.png";
@@ -39,7 +39,7 @@ namespace BookingApp.WPF.View.Guide
         }
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            FocusManager.SetFocusedElement(this, CancelTourButton);
+            FocusManager.SetFocusedElement(this, AllToursDataGrid);
         }
     }
 }

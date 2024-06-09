@@ -39,7 +39,7 @@
             <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedReview.Comment}" TextWrapping="Wrap" Margin="5"/>
         </StackPanel>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="2" Width="181"  HorizontalAlignment="Left" Margin="409,0,0,0" Command="{Binding ReportReviewCommand}">
+        <Button Style="{StaticResource GuideButtonStyle}" Grid.Row="2" Width="181" HorizontalAlignment="Left" Margin="409,0,0,0" Command="{Binding ReportReviewCommand}" IsEnabled="{Binding Path=ReportReviewCommand.CanExecute, RelativeSource={RelativeSource Self}}">
             <StackPanel Orientation="Horizontal">
                 <Image Source="../../../Resources/Images/Guide/buttons/warning.png" Width="16" Height="16" Margin="0,0,5,0"/>
                 <TextBlock Text="Report review (Ctrl + R)"/>

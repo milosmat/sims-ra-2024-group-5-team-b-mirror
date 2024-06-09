@@ -19,14 +19,27 @@ namespace BookingApp.WPF.ViewModel.Guide
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-            if (propertyName == nameof(Source))
+            if (propertyName == nameof(Source) || propertyName == nameof(SelectedImage))
             {
                 ((RelayCommand)AddCommand).RaiseCanExecuteChanged();
+                ((RelayCommand)RemoveCommand).RaiseCanExecuteChanged();
             }
         }
 
         public ObservableCollection<Domain.Model.Image> Images { get; set; }
-        public Domain.Model.Image SelectedImage { get; set; }
+        private Domain.Model.Image _selectedImage;
+        public Domain.Model.Image SelectedImage
+        {
+            get => _selectedImage;
+            set
+            {
+                if (_selectedImage != value)
+                {
+                    _selectedImage = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         private List<Domain.Model.Image> _images;
         private int _entityId;
@@ -69,7 +82,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             AddCommand = new RelayCommand(_ => AddImage(), _ => CanAddImage());
             FocusElementCommand = new RelayCommand(FocusElement);
             CloseCommand = new RelayCommand(_ => Close());
-            RemoveCommand = new RelayCommand(_ => Remove());
+            RemoveCommand = new RelayCommand(_ => Remove(), _ => CanRemove());
             FocusCommand = new RelayCommand(FocusElement);
 
         }
@@ -85,6 +98,11 @@ namespace BookingApp.WPF.ViewModel.Guide
                     _images.Add(im);
                 }
             }
+        }
+
+        private bool CanRemove()
+        {
+            return SelectedImage != null;
         }
 
         private void FocusElement(object parameter)

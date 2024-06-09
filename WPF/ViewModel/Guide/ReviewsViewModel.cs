@@ -26,6 +26,10 @@ namespace BookingApp.WPF.ViewModel.Guide
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedReview))
+            {
+                ((RelayCommand)ReportReviewCommand).RaiseCanExecuteChanged();
+            }
         }
 
         private TourReviewDTO _selectedReview;
@@ -34,7 +38,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             get => _selectedReview;
             set
             {
-                if(_selectedReview != value)
+                if (_selectedReview != value)
                 {
                     _selectedReview = value;
                     OnPropertyChanged(nameof(SelectedReview));
@@ -44,10 +48,9 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public ICommand ReportReviewCommand { get; }
         public ICommand CloseCommand { get; }
-
         public ICommand FocusCommand { get; }
 
-        BookingApp.WPF.View.Guide.Reviews _window;
+        private readonly BookingApp.WPF.View.Guide.Reviews _window;
 
         public ReviewsViewModel(TourInstance instance, BookingApp.WPF.View.Guide.Reviews window)
         {
@@ -56,7 +59,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             Reviews = new ObservableCollection<TourReviewDTO>();
             _window = window;
 
-            ReportReviewCommand = new RelayCommand(_ => ReportReview());
+            ReportReviewCommand = new RelayCommand(_ => ReportReview(), _ => CanReportReview());
             CloseCommand = new RelayCommand(_ => CloseWindow());
             FocusCommand = new RelayCommand(FocusElement);
 
@@ -65,6 +68,12 @@ namespace BookingApp.WPF.ViewModel.Guide
                 Reviews.Add(new TourReviewDTO(review));
             }
         }
+
+        private bool CanReportReview()
+        {
+            return SelectedReview != null;
+        }
+
         private void FocusElement(object parameter)
         {
             if (parameter is string elementName)
@@ -98,9 +107,10 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             _window.Close();
         }
+
         public void ReportReview()
         {
-            if(SelectedReview != null)
+            if (SelectedReview != null)
             {
                 _tourReviewService.ReportReview(SelectedReview.Id);
                 MessageBox.Show("Succesfully reported!");

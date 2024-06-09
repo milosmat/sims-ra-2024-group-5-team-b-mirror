@@ -8,13 +8,27 @@ using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Commands;
 using System.Windows.Controls;
+using System.ComponentModel;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class TourAttendanceOverviewViewModel
+    public class TourAttendanceOverviewViewModel : INotifyPropertyChanged
     {
         public ObservableCollection<TourGuest> NotPresentTourists { get; set; }
-        public TourGuest SelectedTourist { get; set; }
+        private TourGuest _selectedTourist;
+        public TourGuest SelectedTourist
+        {
+            get => _selectedTourist;
+            set
+            {
+                if (_selectedTourist != value)
+                {
+                    _selectedTourist = value;
+                    OnPropertyChanged(nameof(SelectedTourist));
+                    ((RelayCommand)MarkAsPresentCommand).RaiseCanExecuteChanged();
+                }
+            }
+        }
 
         private readonly TourGuestService _tourGuestService;
         private int _checkpointId;
@@ -24,16 +38,29 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand CloseCommand { get; }
         public ICommand FocusCommand { get; }
 
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
         public TourAttendanceOverviewViewModel(int checkpointId, ObservableCollection<TourGuest> notPresentTourists, BookingApp.WPF.View.Guide.TourAttendanceOverview window)
         {
             _checkpointId = checkpointId;
             _tourGuestService = new TourGuestService(Injector.CreateInstance<ITourGuestRepository>());
             NotPresentTourists = notPresentTourists;
-            MarkAsPresentCommand = new RelayCommand(_ => MarkAsPresent());
+            MarkAsPresentCommand = new RelayCommand(_ => MarkAsPresent(), _ => CanMarkAsPresent());
             CloseCommand = new RelayCommand(_ => CloseWindow());
             FocusCommand = new RelayCommand(FocusElement);
             _window = window;
         }
+
+        private bool CanMarkAsPresent()
+        {
+            return SelectedTourist != null;
+        }
+
         private void FocusElement(object parameter)
         {
             if (parameter is string elementName)
@@ -70,11 +97,7 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public void MarkAsPresent()
         {
-            if (SelectedTourist == null)
-            {
-                MessageBox.Show("Select tourist!");
-            }
-            else
+            if (SelectedTourist != null)
             {
                 SelectedTourist.CheckpointId = _checkpointId;
                 _tourGuestService.Update(SelectedTourist);
