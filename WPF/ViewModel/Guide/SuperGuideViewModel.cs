@@ -176,7 +176,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             NumberOfGuidedTours = _tourService.GetTotalGuidedTours(user.Id, SelectedLanguage.Id);
             List<int> instanceIds = _tourService.GetInstances(user.Id, SelectedLanguage.Id);
-            AverageGrade = _tourReviewService.GetAverageGrade(instanceIds);
+            AverageGrade = Math.Round(_tourReviewService.GetAverageGrade(instanceIds), 2);
             CheckStatus();
         }
 

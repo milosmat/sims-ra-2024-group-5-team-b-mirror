@@ -61,13 +61,13 @@
                 <RowDefinition Height="60"></RowDefinition>
             </Grid.RowDefinitions>
 
-            <Label Content="Status valid to:" FontSize="12" FontWeight="Bold" Style="{StaticResource GuideLabelStyle}"/>
+            <Label Content="Status valid to:" FontSize="12" Margin="0, 12, 0, 0"  FontWeight="Bold" Style="{StaticResource GuideLabelStyle}"/>
             <Label Content="{Binding ValidTo}" FontSize="24" FontWeight="Bold" Grid.Column="1" Grid.Row="0" Style="{StaticResource GuideLabelStyle}"/>
 
-            <Label Content="Number of guided tours:" FontSize="12" FontWeight="Bold" Grid.Row="1" Style="{StaticResource GuideLabelStyle}"/>
+            <Label Content="Number of guided tours:" Margin="0, 12, 0, 0" FontSize="12" FontWeight="Bold" Grid.Row="1" Style="{StaticResource GuideLabelStyle}"/>
             <Label Content="{Binding NumberOfGuidedTours}" FontSize="24" FontWeight="Bold" Name="GuidedToursCount" Grid.Column="1" Grid.Row="1" Style="{StaticResource GuideLabelStyle}"/>
 
-            <Label Content="Average grade:" FontSize="12" FontWeight="Bold" Margin="10,0,0,0" Grid.Row="2" Style="{StaticResource GuideLabelStyle}"/>
+            <Label Content="Average grade:" FontSize="12" Margin="0, 12, 0, 0" FontWeight="Bold" Grid.Row="2" Style="{StaticResource GuideLabelStyle}"/>
             <Label Content="{Binding AverageGrade, StringFormat={}{0:F2}}" FontSize="24" FontWeight="Bold" Name="AverageGrade" Grid.Column="1" Grid.Row="2" Style="{StaticResource GuideLabelStyle}"/>
 
         </Grid>

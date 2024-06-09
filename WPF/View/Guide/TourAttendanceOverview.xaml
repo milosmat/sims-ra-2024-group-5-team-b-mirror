@@ -23,8 +23,6 @@
         <DataGrid Style="{StaticResource GuideDataGridStyle}" x:Name="TouristsDataGrid" ItemsSource="{Binding NotPresentTourists}" SelectedItem="{Binding SelectedTourist}" Grid.Row="0" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
-                <DataGridTextColumn Header="TouristId" Binding="{Binding TouristId}" Width="70"/>
-                <DataGridTextColumn Header="TourReservationId" Binding="{Binding TourReservationId}" Width="120"/>
             </DataGrid.Columns>
         </DataGrid>
 
