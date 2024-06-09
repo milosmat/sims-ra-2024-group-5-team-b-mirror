@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
         mc:Ignorable="d"
-        Title="GuestMainWindow" Width="1000" Height="540">
+        Title="GuestMainWindow" Width="1000" Height="540"
+        Background="{StaticResource SeasaltBrush}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -25,19 +26,19 @@
         </Button>
 
         <!-- Gornji meni sa linkovima -->
-        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Background="#E0E0E0">
-            <Button Name="btnShowAccommodations" Content="Prikaz smeštaja" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Click="ShowAccommodations"/>
-            <Button Name="btnShowReservations" Content="Moje rezervacije" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Click="ShowReservations"/>
-            <Button Name="btnShowRatings" Content="Ocene i Preporuke" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Click="RateAndRenovate"/>
-            <Button Name="btnShowLocations" Content="Bio gde/bilo kada" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Click="ShowLocations"/>
-            <Button Name="btnShowForum" Content="Forum" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Click="ShowForum"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Background="{StaticResource SteelBlueBrush}">
+            <Button Name="btnShowAccommodations" Content="Prikaz smeštaja" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowAccommodations"/>
+            <Button Name="btnShowReservations" Content="Moje rezervacije" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowMyReservations"/>
+            <Button Name="btnShowRatings" Content="Ocene i Preporuke" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowRatingsAndReccommendations"/>
+            <Button Name="btnShowLocations" Content="Bio gde/bilo kada" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowLocations"/>
+            <Button Name="btnShowForum" Content="Forum" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowForum"/>
         </StackPanel>
 
         <!-- Desna ikonica -->
         <Button Grid.Column="2" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" PreviewMouseLeftButtonDown="ShowContextMenu">
             <Image Source="C:\Users\shomi\Downloads\avatar-icon.png" Width="30" Height="30"/>
             <Button.ContextMenu>
-                <ContextMenu>
+                <ContextMenu Background="{StaticResource AshGrayBrush}">
                     <MenuItem Header="Show Ratings" Click="ShowRatings"/>
                     <MenuItem Header="Super Guest" Click="ShowSuperGuestPage"/>
                 </ContextMenu>

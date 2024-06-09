@@ -243,6 +243,28 @@ namespace BookingApp.Application.UseCases
                 (startDate >= reservation.StartDate && endDate <= reservation.EndDate));
         }
 
+        public List<(Accommodation, List<(DateTime, DateTime)>)> FindAvailableAccommodationsWithDateRanges(int numberOfPeople, DateTime startDate, DateTime endDate, int duration)
+        {
+            var availableAccommodations = new List<(Accommodation, List<(DateTime, DateTime)>)>();
+
+            // Izvučemo sve smeštaje iz baze podataka ili servisa
+            var allAccommodations = accommodationService.GetAll().Where(a => a.MaxGuests >= numberOfPeople);
+
+            // Iteriramo kroz svaki smeštaj
+            foreach (var accommodation in allAccommodations)
+            {
+                // Implementiramo logiku provere dostupnosti unutar metode FindAvailableAccommodationsWithDateRanges
+                var dateRanges = GenerateDateRanges(startDate, endDate, duration, GetByAccommodationId(accommodation.AccommodationId));
+
+                if (dateRanges.Count > 0)
+                {
+                    availableAccommodations.Add((accommodation, dateRanges));
+                }
+            }
+
+            return availableAccommodations;
+        }
+
     }
 
 }

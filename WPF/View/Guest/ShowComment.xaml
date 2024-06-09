@@ -1,0 +1,54 @@
+﻿<Page x:Class="BookingApp.WPF.View.Guest.ShowComment"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ShowComment">
+
+    <Page.Resources>
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:WasPresentToBackgroundConverter x:Key="WasPresentToBackgroundConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <ListView x:Name="CommentsListView" ItemsSource="{Binding Comments}" Margin="10">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="1" BorderBrush="LightGray" Padding="10" Margin="5" Background="{Binding WasPresent, Converter={StaticResource WasPresentToBackgroundConverter}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Username}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Margin="10">
+            <TextBox x:Name="CommentTextBox" Text="{Binding NewCommentText, UpdateSourceTrigger=PropertyChanged}" 
+                     Height="100" VerticalAlignment="Bottom"
+                     Visibility="{Binding NegateCancelled, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=false}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Submit Comment" 
+                        Command="{Binding SubmitCommentCommand}"
+                        Margin="5" Width="100"
+                        Visibility="{Binding NegateCancelled, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=false}"/>
+                <Button Content="Cancel Forum" 
+                        Command="{Binding CancelForumCommand}"
+                        Margin="5" Width="100"
+                        Visibility="{Binding IsUserCreator, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

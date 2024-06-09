@@ -47,7 +47,7 @@ namespace BookingApp.Application.UseCases
             return _superGuestRepository.GetAll().FirstOrDefault(sg => sg.GuestId == guestId);
         }
 
-        public void FindSuperGuests(User loggedInGuest)
+        public SuperGuest FindSuperGuests(User loggedInGuest)
         {
             SuperGuest superGuest = GetByGuestId(loggedInGuest.Id);
 
@@ -58,8 +58,12 @@ namespace BookingApp.Application.UseCases
             else
             {
                 CreateNewSuperGuest(loggedInGuest);
+                superGuest = GetByGuestId(loggedInGuest.Id); // Ponovno dohvatanje nakon kreiranja
             }
+
+            return superGuest;
         }
+
 
         private void UpdateExistingSuperGuest(SuperGuest superGuest, User Guest)
         {
@@ -132,19 +136,16 @@ namespace BookingApp.Application.UseCases
 
         private (DateTime, DateTime) ConvertStringToDates(string selectedDateRange)
         {
+            selectedDateRange = selectedDateRange.Trim(); 
             string[] dateRangeParts = selectedDateRange.Split(" - ");
             DateTime selectedStartDate = DateTime.ParseExact(dateRangeParts[0], "dd.MM.yyyy", CultureInfo.InvariantCulture);
             DateTime selectedEndDate = DateTime.ParseExact(dateRangeParts[1], "dd.MM.yyyy", CultureInfo.InvariantCulture);
             return (selectedStartDate, selectedEndDate);
         }
 
+
         public void ConfirmReservation(int guestNumber, int accommodationId, int guestId, string selectedDateRange, int days, int maxCapacity)
         {
-            if (guestNumber > maxCapacity || guestNumber < 1)
-            {
-                MessageBox.Show($"Number of people cannot exceed {maxCapacity}. Please enter a valid number.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
 
             MessageBox.Show("Reservation successfully confirmed!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 

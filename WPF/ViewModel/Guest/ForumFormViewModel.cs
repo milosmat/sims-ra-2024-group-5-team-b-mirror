@@ -1,5 +1,6 @@
 ﻿using BookingApp.Application;
 using BookingApp.Application.UseCases;
+using BookingApp.Commands;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.DTO;
@@ -10,16 +11,21 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Windows.Input;
+using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
     public class ForumFormViewModel : INotifyPropertyChanged
     {
+        private User _loggedInUser;
         private ForumService _forumService;
         private LocationService _locationService;
+        private GuestMainWindow _guestMainWindow;
 
         private List<ForumDTO> _forums;
         private List<LocationDTO> _locations;
+        private ForumDTO _selectedForum;
 
         public List<ForumDTO> Forums
         {
@@ -41,17 +47,30 @@ namespace BookingApp.WPF.ViewModel.Guest
             }
         }
 
-        public ForumFormViewModel(User loggedInGuest)
+        public ForumDTO SelectedForum
         {
-            InitializeServices();
-            LoadForums();
-            LoadLocations();
-            CheckIfCreator(loggedInGuest);
+            get { return _selectedForum; }
+            set
+            {
+                _selectedForum = value;
+                OnPropertyChanged();
+            }
         }
 
-        private void CheckIfCreator(User loggedInGuest)
+        public ICommand CreateForumCommand { get; }
+        public ICommand ShowCommentCommand { get; }
+
+        public ForumFormViewModel(User loggedInGuest, GuestMainWindow guestMainWindow)
         {
-            //_forumService.UserIsCreator(loggedInGuest.Id)
+            InitializeServices();
+            _loggedInUser = loggedInGuest;
+            _guestMainWindow = guestMainWindow;
+
+            CreateForumCommand = new RelayCommand(_ => OpenCreateForumWindow());
+            ShowCommentCommand = new RelayCommand(param => ShowComment((ForumDTO)param));
+
+            LoadForums();
+            LoadLocations();
         }
 
         private void InitializeServices()
@@ -78,9 +97,18 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         public void OpenCreateForumWindow()
         {
-            var createForumWindow = new CreateForum();
-            createForumWindow.ShowDialog();
+            _guestMainWindow.CreateForumOpener(_loggedInUser);
             LoadForums();
+        }
+
+        public void ShowComment(ForumDTO selectedForum)
+        {
+            if (selectedForum != null)
+            {
+                _guestMainWindow.ShowCommentOpener(selectedForum.Id, _loggedInUser);
+                // Reset selected forum to allow re-selection of the same item
+                SelectedForum = null;
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -91,4 +119,3 @@ namespace BookingApp.WPF.ViewModel.Guest
         }
     }
 }
-

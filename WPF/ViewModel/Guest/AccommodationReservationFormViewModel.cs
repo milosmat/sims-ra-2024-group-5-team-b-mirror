@@ -1,13 +1,15 @@
 ﻿using BookingApp.Application;
 using BookingApp.Application.UseCases;
+using BookingApp.Commands;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.WPF.View.Guest;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
@@ -19,61 +21,29 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         public Accommodation Accommodation { get; private set; }
         public User Guest { get; private set; }
-        private List<AccommodationReservation> AccommodationsReserved { get; set; }
 
-        private AccommodationReservationService _reservationService;
+        private GuestMainWindow _guestMainWindow;
+        public ICommand CheckAvailabilityCommand { get; }
 
-        public AccommodationReservationFormViewModel(Accommodation accommodation, User guest)
+        public AccommodationReservationFormViewModel(Accommodation accommodation, User guest, GuestMainWindow guestMainWindow)
         {
             Accommodation = accommodation;
             Guest = guest;
-            InitializeService();
-            LoadReservations();
-        }
-
-        private void InitializeService()
-        {
-            var accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>());
-            _reservationService = new AccommodationReservationService(accommodationService, Injector.CreateInstance<IAccommodationReservationRepository>());
-        }
-
-        private void LoadReservations()
-        {
-            AccommodationsReserved = _reservationService.GetByAccommodationId(Accommodation.AccommodationId);
+            _guestMainWindow = guestMainWindow;
+            CheckAvailabilityCommand = new RelayCommand(_ => CheckAvailability());
         }
 
         public void CheckAvailability()
         {
+            // Validate input
             if (Days < Accommodation.MinReservations)
             {
                 MessageBox.Show($"Number of days should be at least {Accommodation.MinReservations}.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            var dateRanges = _reservationService.GenerateDateRanges(StartDate, EndDate, Days, AccommodationsReserved);
-            if (dateRanges.Count == 0)
-            {
-                DateTime yearBeginning = new DateTime(DateTime.Today.Year, 1, 1);
-                DateTime yearEnding = new DateTime(DateTime.Today.Year, 12, 31);
-                dateRanges = _reservationService.GenerateDateRanges(yearBeginning, yearEnding, Days, AccommodationsReserved);
-            }
-            DateRanges = dateRanges;
-
-        }
-
-        public void HandleDateRangeSelection(string selectedDateRange)
-        {
-            if (selectedDateRange != null)
-            {
-                MessageBoxResult result = MessageBox.Show($"You have selected dates: {selectedDateRange}. Would you like to proceed with the reservation?", "Confirmation", MessageBoxButton.OKCancel, MessageBoxImage.Question);
-
-                if (result == MessageBoxResult.OK)
-                {
-                    ReservationConfirmation reservationConfirmationWindow = new ReservationConfirmation(
-                        Accommodation.AccommodationId, Guest.Id, selectedDateRange, Days, Accommodation.MaxGuests);
-                    reservationConfirmationWindow.Show();
-                }
-            }
+            // Navigate to AvailableDates page
+            _guestMainWindow.AvailableDatesOpener(Accommodation, Guest, StartDate, EndDate, Days, _guestMainWindow);
         }
 
         private int _days;
@@ -117,19 +87,5 @@ namespace BookingApp.WPF.ViewModel.Guest
                 }
             }
         }
-
-        public List<(DateTime, DateTime)> DateRanges
-        {
-            get => _dateRanges;
-            private set
-            {
-                if (_dateRanges != value)
-                {
-                    _dateRanges = value;
-                    OnPropertyChanged(nameof(DateRanges));
-                }
-            }
-        }
-        private List<(DateTime, DateTime)> _dateRanges = new List<(DateTime, DateTime)>();
     }
 }

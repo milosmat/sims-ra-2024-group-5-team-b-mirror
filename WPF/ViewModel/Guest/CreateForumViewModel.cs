@@ -1,31 +1,96 @@
 ﻿using BookingApp.Application;
 using BookingApp.Application.UseCases;
+using BookingApp.Commands;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.DTO;
+using BookingApp.WPF.View.Guest;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
+using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
-    public class CreateForumViewModel
+    public class CreateForumViewModel : INotifyPropertyChanged
     {
-        private readonly ForumService _forumService;
-        private readonly LocationService _locationService;
+        private  ForumService _forumService;
+        private  LocationService _locationService;
+        private ForumCommentService _forumCommentService;
+        private AccommodationService _accommodationService;
+        private AccommodationReservationService _accommodationReservationService;
+        private NavigationService _navigationService;
+        private User _loggedInUser;
 
-        public CreateForumViewModel()
+        private List<LocationDTO> _locations;
+        public List<LocationDTO> Locations
         {
-            _forumService = new ForumService(Injector.CreateInstance<IForumRepository>());
-            _locationService = new LocationService(Injector.CreateInstance<ILocationRepository>());
+            get => _locations;
+            set
+            {
+                _locations = value;
+                OnPropertyChanged(nameof(Locations));
+            }
         }
 
-        public void CreateForum(LocationDTO selectedLocation, string comment)
+        private LocationDTO _selectedLocation;
+        public LocationDTO SelectedLocation
         {
-            if (selectedLocation != null && !string.IsNullOrWhiteSpace(comment))
+            get => _selectedLocation;
+            set
             {
-                _forumService.SaveForum(selectedLocation, comment);
+                _selectedLocation = value;
+                OnPropertyChanged(nameof(SelectedLocation));
+            }
+        }
+
+        private string _comment;
+        public string Comment
+        {
+            get => _comment;
+            set
+            {
+                _comment = value;
+                OnPropertyChanged(nameof(Comment));
+            }
+        }
+
+        public ICommand CreateForumCommand { get; }
+        private GuestMainWindow _guestMainWindow;
+        public CreateForumViewModel(User loggedInUser, GuestMainWindow guestMainWindow)
+        {
+            _loggedInUser = loggedInUser;
+            _guestMainWindow = guestMainWindow;
+            InitializeServices();
+            LoadLocations();
+
+            CreateForumCommand = new RelayCommand(_=>CreateForum());
+        }
+
+        private void InitializeServices()
+        {
+            _forumService = new ForumService(Injector.CreateInstance<IForumRepository>());
+            _forumCommentService = new ForumCommentService(Injector.CreateInstance<IForumCommentRepository>());
+            _locationService = new LocationService(Injector.CreateInstance<ILocationRepository>());
+            _accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>());
+            _accommodationReservationService = new AccommodationReservationService(Injector.CreateInstance<IAccommodationReservationRepository>());
+        }
+
+        private void LoadLocations()
+        {
+            Locations = _locationService.GetAll().Select(loc => new LocationDTO(loc)).ToList();
+        }
+
+        private void CreateForum()
+        {
+            if (SelectedLocation != null && !string.IsNullOrWhiteSpace(Comment))
+            {
+                var forum = _forumService.SaveForum(SelectedLocation, _loggedInUser.Id);
+                _forumCommentService.SaveComment(forum, Comment, _accommodationService, _accommodationReservationService);
                 MessageBox.Show("Forum successfully created!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                _guestMainWindow.ForumFormOpener();
             }
             else
             {
@@ -33,11 +98,11 @@ namespace BookingApp.WPF.ViewModel.Guest
             }
         }
 
+        public event PropertyChangedEventHandler PropertyChanged;
 
-        public List<LocationDTO> LoadLocations()
+        protected virtual void OnPropertyChanged(string propertyName)
         {
-            var locations = _locationService.GetAll();
-            return locations.Select(loc => new LocationDTO(loc)).ToList();
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

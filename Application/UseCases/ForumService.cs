@@ -53,29 +53,19 @@ namespace BookingApp.Application.UseCases
         {
             return _forumRepository.NextId();
         }
-        public Forum SaveForum(LocationDTO selectedLocation, string comment)
+        public Forum SaveForum(LocationDTO selectedLocation, int userId)
         {
             var newForum = new Forum
-            {
+            {   
+                UserId = userId,
                 LocationId = selectedLocation.Id,
-                Comment = comment,
-                IsCancelled = false
+                IsCancelled = false,
+                IsUsefull = false,
+                DateOpened = DateTime.Now
             };
 
+
             return Save(newForum);
-        }
-        public bool UserIsCreator(int forumId, int userId)
-        {
-            var forums = GetByUserId(userId);
-            var flag = false;
-            foreach(var forum in forums)
-            {
-                if(forum.Id == forumId)
-                {
-                    flag = true;
-                }
-            }
-            return flag;
         }
 
         private List<Forum> GetByUserId(int userId)

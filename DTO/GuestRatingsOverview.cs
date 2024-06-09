@@ -1,4 +1,6 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using BookingApp.Domain.Model;
 
 namespace BookingApp.DTO
 {
@@ -46,19 +48,25 @@ namespace BookingApp.DTO
             }
         }
 
-        private string accommodationName;
-        public string AccommodationName
+        private Accommodation accommodation;
+        public Accommodation Accommodation
         {
-            get { return accommodationName; }
+            get { return accommodation; }
             set
             {
-                if (accommodationName != value)
+                if (accommodation != value)
                 {
-                    accommodationName = value;
-                    OnPropertyChanged("AccommodationName");
+                    accommodation = value;
+                    OnPropertyChanged("Accommodation");
                 }
             }
         }
+
+        public string AccommodationName => Accommodation?.Name;
+        public int LocationId => Accommodation?.LocationId ?? 0;
+        public string Type => Accommodation?.Type.ToString();
+        public List<int> ImageIds => Accommodation?.ImageIds;
+        public double Rating => (Cleanliness + RulesRespect) / 2.0;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -67,12 +75,12 @@ namespace BookingApp.DTO
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public GuestRatingsOverviewDTO(int cleanliness, int rulesRespect, string comment, string accommodationName)
+        public GuestRatingsOverviewDTO(int cleanliness, int rulesRespect, string comment, Accommodation accommodation)
         {
             Cleanliness = cleanliness;
             RulesRespect = rulesRespect;
             Comment = comment;
-            AccommodationName = accommodationName;
+            Accommodation = accommodation;
         }
     }
 }

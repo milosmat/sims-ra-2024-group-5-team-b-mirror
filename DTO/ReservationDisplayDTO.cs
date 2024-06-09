@@ -19,7 +19,7 @@ namespace BookingApp.DTO
                 }
             }
         }
-
+        public bool HasModificationRequest { get; set; }
         private DateTime startDate;
         public DateTime StartDate
         {

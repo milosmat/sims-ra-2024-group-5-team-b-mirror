@@ -10,26 +10,17 @@ using System.Windows.Controls;
 
 namespace BookingApp.WPF.View.Guest
 {
-    public partial class AccommodationReservationForm : Window
+    public partial class AccommodationReservationForm : Page
     {
         private readonly AccommodationReservationFormViewModel _viewModel;
-
-        public AccommodationReservationForm(Accommodation accommodation, User guest)
+        public GuestMainWindow _guestMainWindow;
+        public AccommodationReservationForm(Accommodation accommodation, User guest, GuestMainWindow guestMainWindow)
         {
             InitializeComponent();
-            _viewModel = new AccommodationReservationFormViewModel(accommodation, guest);
+            _viewModel = new AccommodationReservationFormViewModel(accommodation, guest, guestMainWindow);
             DataContext = _viewModel;
+            _guestMainWindow = guestMainWindow;
         }
 
-        private void AvailabilityButton_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.CheckAvailability();
-            DateRangeListBox.ItemsSource = _viewModel.DateRanges.Select(dr => $"{dr.Item1:dd.MM.yyyy} - {dr.Item2:dd.MM.yyyy}");
-        }
-
-        private void DateRangeListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            _viewModel.HandleDateRangeSelection(DateRangeListBox.SelectedItem?.ToString());
-        }
     }
 }

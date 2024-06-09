@@ -47,7 +47,7 @@ namespace BookingApp.WPF.View
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public SignInForm()
+       public SignInForm()
         {
             InitializeComponent();
             DataContext = this;

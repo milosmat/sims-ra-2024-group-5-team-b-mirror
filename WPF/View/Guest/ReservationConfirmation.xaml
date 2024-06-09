@@ -1,19 +1,45 @@
-﻿<Window x:Class="BookingApp.WPF.View.Guest.ReservationConfirmation"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
-        mc:Ignorable="d"
-        Title="ReservationConfirmation" Height="140" Width="300">
-    <Grid>
+﻿<Page x:Class="BookingApp.WPF.View.Guest.ReservationConfirmation"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      d:DesignHeight="400" d:DesignWidth="600"
+      Title="Reservation Confirmation">
+
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <TextBlock Text="Enter number of people for reservation:" Margin="10"/>
-        <TextBox Grid.Row="1" x:Name="NumberOfPeopleTextBox" Margin="90,10,90,10" Text="{Binding GuestNumber}" />
-        <Button Grid.Row="2" Content="Confirm" Click="ConfirmReservationButton_Click" Margin="10"/>
+
+        <!-- Details about the accommodation -->
+        <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="5">
+            <StackPanel Orientation="Horizontal" Margin="10">
+                <Image Source="{Binding Accommodation.ImageUrl}" Width="150" Height="150" Margin="5"/>
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="20" FontWeight="Bold" Margin="5"/>
+                    <TextBlock Text="{Binding Accommodation.Location}" Margin="5"/>
+                    <TextBlock Text="{Binding Accommodation.Type}" Margin="5"/>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <TextBlock Text="Ocene: " FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Accommodation.Rating}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <Image Source="wifi_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                        <Image Source="car_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                        <Image Source="parking_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Number of guests and confirm button -->
+        <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Unesite broj ljudi koji dolaze:" Margin="10" HorizontalAlignment="Center"/>
+            <TextBox x:Name="NumberOfPeopleTextBox" Width="50" Text="{Binding GuestNumber}" Margin="10" HorizontalAlignment="Center"/>
+            <Button Content="Završi rezervisanje!" Command="{Binding ConfirmReservationCommand}" Margin="10" HorizontalAlignment="Center"/>
+        </StackPanel>
     </Grid>
-</Window>
+</Page>

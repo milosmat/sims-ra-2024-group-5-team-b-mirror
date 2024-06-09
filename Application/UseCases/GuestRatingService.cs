@@ -62,7 +62,7 @@ namespace BookingApp.Application.UseCases
                     var accommodation = accommodations.Find(a => a.AccommodationId == reservation.AccommodationId);
                     if (rating != null && accommodation != null)
                     {
-                        var ratingDTO = new GuestRatingsOverviewDTO(rating.Cleanliness, rating.RulesRespect, rating.Comment, accommodation.Name);
+                        var ratingDTO = new GuestRatingsOverviewDTO(rating.Cleanliness, rating.RulesRespect, rating.Comment, accommodation);
                         ratingsDTOs.Add(ratingDTO);
                     }
                 }

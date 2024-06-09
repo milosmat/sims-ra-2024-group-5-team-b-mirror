@@ -4,28 +4,88 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
       mc:Ignorable="d"
       Title="SuperGuestOverview">
-    <Grid>
+    <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
 
-        <!-- Data grid to display guest information -->
-        <DataGrid Grid.Row="1"
-                  ItemsSource="{Binding SuperGuests}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  CanUserAddRows="False">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Guest ID" Binding="{Binding GuestId}"/>
-                <DataGridTextColumn Header="Total Reservations" Binding="{Binding ReservationsNumber}"/>
-                <DataGridTextColumn Header="Start Date" Binding="{Binding StartDate, StringFormat={}{0:dd.MM.yyyy}}" />
-                <DataGridTextColumn Header="End Date" Binding="{Binding EndDate, StringFormat={}{0:dd.MM.yyyy}}" />
-                <DataGridTextColumn Header="Bonus Points" Binding="{Binding BonusPoints}"/>
-                <DataGridTextColumn Header="Is Super Guest Next Year" Binding="{Binding IsSuperGuestNextYear}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <!-- Guest Info Panel -->
+        <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Image Source="user_icon.png" Width="100" Height="100" Margin="10"/>
+                <StackPanel>
+                    <TextBlock Text="Ime:" FontWeight="Bold" />
+                    <TextBlock Text="{Binding LoggedInGuest.FirstName}" Margin="5,0,0,5"/>
+                    <TextBlock Text="Prezime:" FontWeight="Bold" />
+                    <TextBlock Text="{Binding LoggedInGuest.LastName}" Margin="5,0,0,5"/>
+                    <TextBlock Text="Username:" FontWeight="Bold" />
+                    <TextBlock Text="{Binding LoggedInGuest.Username}" Margin="5,0,0,5"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="10">
+                <TextBlock Text="Prosečna ocena:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding AverageRating}"/>
+                <TextBlock Text="Izveštaj o ocenama" FontWeight="Bold"/>
+                <Button Content="Preuzmi izveštaj" Command="{Binding DownloadReportCommand}" />
+                <TextBlock Text="Ukupan broj rezervacija:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding TotalReservations}"/>
+                <TextBlock Text="Rezervacije po godinama:" FontWeight="Bold"/>
+                <lvc:CartesianChart Series="{Binding YearlyReservationsLineSeries}" Margin="10" Height="150" Width="170">
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="Godine" Labels="{Binding YearLabels}"/>
+                    </lvc:CartesianChart.AxisX>
+                    <lvc:CartesianChart.AxisY>
+                        <lvc:Axis Title="Rezervacije"/>
+                    </lvc:CartesianChart.AxisY>
+                </lvc:CartesianChart>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Statistics Panel -->
+        <Grid Grid.Row="0" Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="10">
+                <TextBlock Text="Super-gost" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" />
+                <TextBlock Text="Preostalo rezervacija do titule:" FontWeight="Bold" />
+                <TextBlock Text="{Binding RemainingReservations}" Margin="5,0,0,5"/>
+                <TextBlock Text="Bonus poeni:" FontWeight="Bold" />
+                <TextBlock Text="{Binding BonusPoints}" Margin="5,0,0,5"/>
+                <TextBlock Text="Ističe:" FontWeight="Bold" />
+                <TextBlock Text="{Binding ExpirationDate, StringFormat={}{0:HH:mm:ss dd.MM.yyyy}}" Margin="5,0,0,5"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="0" Margin="10">
+                <TextBlock Text="Broj super-gostiju na godišnjem nivou:" FontWeight="Bold" Margin="10"/>
+                <lvc:PieChart Series="{Binding SuperGuestCountSeries}" Margin="10" Width="150" Height="150"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="1" Margin="10">
+                <TextBlock Text="Rezervacije za tekuću godinu:" FontWeight="Bold" Margin="10"/>
+                <lvc:CartesianChart Series="{Binding YearlyReservationsSeries}" Margin="10" Height="172" Width="400">
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="Meseci" Labels="{Binding MonthLabels}"/>
+                    </lvc:CartesianChart.AxisX>
+                    <lvc:CartesianChart.AxisY>
+                        <lvc:Axis Title="Rezervacije"/>
+                    </lvc:CartesianChart.AxisY>
+                </lvc:CartesianChart>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>

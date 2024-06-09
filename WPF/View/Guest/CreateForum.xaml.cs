@@ -1,41 +1,29 @@
-﻿using BookingApp.Application;
-using BookingApp.Application.UseCases;
-using BookingApp.Domain.Model;
-using BookingApp.Domain.RepositoryInterfaces;
-using BookingApp.DTO;
+﻿using BookingApp.Domain.Model;
 using BookingApp.WPF.ViewModel.Guest;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.WPF.View.Guest
 {
-    public partial class CreateForum : Window
+    public partial class CreateForum : Page
     {
         private readonly CreateForumViewModel _viewModel;
+        private readonly User _loggedInUser;
+        private GuestMainWindow _guestMainWindow;
 
-        public CreateForum()
+        public CreateForum(User loggedInUser, GuestMainWindow guestMainWindow)
         {
             InitializeComponent();
-            _viewModel = new CreateForumViewModel();
+            _loggedInUser = loggedInUser;
+            _viewModel = new CreateForumViewModel(_loggedInUser, guestMainWindow);
             DataContext = _viewModel;
             LoadLocations();
         }
 
         private void LoadLocations()
         {
-            LocationComboBox.ItemsSource = _viewModel.LoadLocations();
+            LocationComboBox.ItemsSource = _viewModel.Locations;
             LocationComboBox.DisplayMemberPath = "CityCountry";
             LocationComboBox.SelectedValuePath = "Id";
-        }
-
-        private void CreateForumButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (LocationComboBox.SelectedItem is LocationDTO selectedLocation)
-            {
-                _viewModel.CreateForum(selectedLocation, CommentTextBox.Text);
-                Close();
-            }
         }
     }
 }

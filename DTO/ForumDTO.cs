@@ -75,7 +75,6 @@ namespace BookingApp.DTO
 
             Id = forum.Id;
             LocationId = forum.LocationId;
-            Comment = forum.Comment;
 
             Location = GetLocationNameById(LocationId);
         }
@@ -86,19 +85,5 @@ namespace BookingApp.DTO
             return location != null ? $"{location.City}, {location.Country}" : "Unknown Location";
         }
 
-        public Forum ToForum()
-        {
-            return new Forum
-            {
-                Id = this.Id,
-                LocationId = this.LocationId,
-                Comment = this.Comment
-            };
-        }
-
-        public override string ToString()
-        {
-            return $"{Id}-{Location}-{Comment}";
-        }
     }
 }

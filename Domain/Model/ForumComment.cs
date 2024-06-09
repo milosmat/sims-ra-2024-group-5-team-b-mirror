@@ -17,6 +17,7 @@ namespace BookingApp.Domain.Model
         public bool WasPresent { get; set; }
         public int ReportNumber { get; set; }
 
+
         public ForumComment() { }
 
         public ForumComment(int userId, int forumId, string comment, bool wasPresent, int reportNumber)

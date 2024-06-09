@@ -5,7 +5,7 @@ using BookingApp.WPF.ViewModel.Guest;
 
 namespace BookingApp.WPF.View.Guest
 {
-    public partial class RenovationRecommendationForm : Window
+    public partial class RenovationRecommendationForm : Page
     {
         private readonly RenovationRecommendationViewModel viewModel;
 
@@ -19,7 +19,7 @@ namespace BookingApp.WPF.View.Guest
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
             viewModel.Submit();
-            Close();
+            NavigationService.GoBack();
         }
     }
 }

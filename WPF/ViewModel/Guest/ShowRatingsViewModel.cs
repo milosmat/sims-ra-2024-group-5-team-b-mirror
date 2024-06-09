@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Collections.ObjectModel;
-using BookingApp.WPF.View.Guest;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
@@ -23,7 +22,7 @@ namespace BookingApp.WPF.ViewModel.Guest
         {
             InitializeServices();
             var ratings = _ratingService.LoadRatings(loggedInGuest);
-            if(ratings.Count == 0)
+            if (ratings.Count == 0)
             {
                 MessageBox.Show("Nema ocena za prikaz.");
             }
@@ -32,13 +31,12 @@ namespace BookingApp.WPF.ViewModel.Guest
                 GuestsRating = new ObservableCollection<GuestRatingsOverviewDTO>(ratings);
             }
         }
+
         private void InitializeServices()
         {
             var _accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>());
             var _reservationService = new AccommodationReservationService(_accommodationService, Injector.CreateInstance<IAccommodationReservationRepository>());
             _ratingService = new GuestRatingService(Injector.CreateInstance<IGuestRatingRepository>(), _reservationService, _accommodationService);
-
         }
-
     }
 }

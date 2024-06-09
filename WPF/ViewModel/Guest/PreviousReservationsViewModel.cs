@@ -1,40 +1,51 @@
-﻿using BookingApp.Application.UseCases;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Input;
+using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
 using BookingApp.DTO;
 using BookingApp.WPF.View.Guest;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Windows.Controls;
-using System.Windows;
 using BookingApp.Application;
 using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Commands;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
     public class PreviousReservationsViewModel : INotifyPropertyChanged
     {
-        private  AccommodationReservationService _reservationService;
-        private  AccommodationService _accommodationService;
-        private  ReservationModificationRequestService _modificationRequestService;
+        private AccommodationReservationService _reservationService;
+        private AccommodationService _accommodationService;
+        private ReservationModificationRequestService _modificationRequestService;
         private User _guest;
+        private GuestMainWindow _guestMainWindow;
+
         public List<ReservationDisplayDTO> ReservationInfos { get; set; }
+
+        public ICommand RequestModificationCommand { get; }
+        public ICommand CancelReservationCommand { get; }
+        public ICommand RateCommand { get; }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public PreviousReservationsViewModel(User guest)
+        public PreviousReservationsViewModel(User guest, GuestMainWindow guestMainWindow)
         {
             _guest = guest;
+            _guestMainWindow = guestMainWindow;
             InitializeServices();
-
             LoadReservations();
+
+            RequestModificationCommand = new    RelayCommand(param => RequestModification(param as ReservationDisplayDTO));
+            CancelReservationCommand = new RelayCommand(param => CancelReservation(param as ReservationDisplayDTO));
+            RateCommand = new RelayCommand(param => Rate(param as ReservationDisplayDTO));
         }
 
         private void InitializeServices()
         {
             _accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>());
             _modificationRequestService = new ReservationModificationRequestService(Injector.CreateInstance<IReservationModificationRequestRepository>());
-            _reservationService = new AccommodationReservationService(_modificationRequestService,_accommodationService, Injector.CreateInstance<IAccommodationReservationRepository>());
+            _reservationService = new AccommodationReservationService(_modificationRequestService, _accommodationService, Injector.CreateInstance<IAccommodationReservationRepository>());
         }
 
         private void LoadReservations()
@@ -56,7 +67,7 @@ namespace BookingApp.WPF.ViewModel.Guest
                 MessageBox.Show("Reservation cannot be rated because more than 5 days have passed since the end of the stay.");
                 return;
             }
-            else if(reservationDto.Reservation.EndDate > DateTime.Now)
+            else if (reservationDto.Reservation.EndDate > DateTime.Now)
             {
                 MessageBox.Show("Reservation cannot be rated because reservation did not end.");
             }
@@ -67,8 +78,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             }
             else
             {
-                RateForm rateForm = new RateForm(reservationDto.Reservation);
-                rateForm.Show();
+                _guestMainWindow.RateFormOpener(reservationDto.Reservation);
             }
         }
 
@@ -80,8 +90,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             }
             else
             {
-                RequestModification requestModification = new RequestModification(reservationDto.Reservation);
-                requestModification.Show();
+                _guestMainWindow.RequestModificationOpener(reservationDto.Reservation);
             }
         }
 

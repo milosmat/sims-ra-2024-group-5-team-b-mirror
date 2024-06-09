@@ -1,29 +1,20 @@
-﻿using BookingApp.Application;
-using BookingApp.Application.UseCases;
-using BookingApp.Domain.RepositoryInterfaces;
+﻿using BookingApp.Domain.Model;
 using BookingApp.WPF.ViewModel.Guest;
-using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.WPF.View.Guest
 {
     /// <summary>
     /// Interaction logic for ReservationConfirmation.xaml
     /// </summary>
-    public partial class ReservationConfirmation : Window
+    public partial class ReservationConfirmation : Page
     {
         private ReservationConfirmationViewModel _viewModel;
-
-        public ReservationConfirmation(int accommodationId, int guestId, string selectedDateRange, int days, int maxCapacity)
+        public ReservationConfirmation(Accommodation accommodation, int guestId, string selectedDateRange, int days, int maxCapacity, GuestMainWindow guestMainWindow)
         {
             InitializeComponent();
-            _viewModel = new ReservationConfirmationViewModel(accommodationId, guestId, selectedDateRange, days, maxCapacity);
+            _viewModel = new ReservationConfirmationViewModel(accommodation, guestId, selectedDateRange, days, maxCapacity, guestMainWindow);
             DataContext = _viewModel;
-        }
-
-        private void ConfirmReservationButton_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ConfirmReservation();
-            this.Close();
         }
     }
 }

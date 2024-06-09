@@ -72,9 +72,9 @@
                                         </MultiBinding>
                                     </TextBlock.Text>
                                 </TextBlock>
-                                <Button Content="Modify Reservation" Margin="0,5" Click="RequestModificationButton_Click"/>
-                                <Button Content="Cancel Reservation" Margin="0,5" Click="CancelReservationButton_Click"/>
-                                <Button Content="Rate" Margin="0,5" Click="RateButton_Click"/>
+                                <Button Content="Modify Reservation" Margin="0,5" Command="{Binding DataContext.RequestModificationCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"/>
+                                <Button Content="Cancel Reservation" Margin="0,5" Command="{Binding DataContext.CancelReservationCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"/>
+                                <Button Content="Rate" Margin="0,5" Command="{Binding DataContext.RateCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"/>
                             </StackPanel>
                         </Grid>
                     </DataTemplate>

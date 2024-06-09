@@ -11,7 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-
+using BookingApp.Commands;
 namespace BookingApp.WPF.View.Guest
 {
     public partial class GuestOverview : Page, INotifyPropertyChanged
@@ -26,7 +26,43 @@ namespace BookingApp.WPF.View.Guest
         public List<string> selectedTypes { get; set; } = new List<string>();
         private readonly AccommodationRepository _accommodationRepository;
         private readonly LocationRepository _locationRepository;
-        public GuestOverview(User guest)
+        public GuestMainWindow _guestMainWindow;
+        public ICommand ReserveCommand { get; set; }
+
+        private string _nameText;
+        public string NameText
+        {
+            get { return _nameText; }
+            set
+            {
+                _nameText = value;
+                OnPropertyChanged(nameof(NameText));
+            }
+        }
+
+        private string _guestsText;
+        public string GuestsText
+        {
+            get { return _guestsText; }
+            set
+            {
+                _guestsText = value;
+                OnPropertyChanged(nameof(GuestsText));
+            }
+        }
+
+        private string _daysText;
+        public string DaysText
+        {
+            get { return _daysText; }
+            set
+            {
+                _daysText = value;
+                OnPropertyChanged(nameof(DaysText));
+            }
+        }
+
+        public GuestOverview(User guest, GuestMainWindow guestMainWindow)
         {
             InitializeComponent();
             DataContext = this;
@@ -39,8 +75,9 @@ namespace BookingApp.WPF.View.Guest
             ToggleTypeCommand = new DelegateCommand<string>(ToggleType);
             GuestsTextBox.Text = "0";
             DaysTextBox.Text = "0";
-
+            ReserveCommand = new RelayCommand(param => ReserveAccommodation(param as Accommodation));
             CheckReservationModificationRequests();
+            _guestMainWindow = guestMainWindow;
         }
 
         private void CheckReservationModificationRequests()
@@ -79,13 +116,14 @@ namespace BookingApp.WPF.View.Guest
             else
                 selectedTypes.Add(type);
         }
+
         private void ButtonSearch_Click(object sender, RoutedEventArgs e)
         {
-            string name = NameTextBox.Text.Trim();
+            string name = NameText;
             string locationString = SelectedLocation;
             int locationId = -1;
-            int guests = Convert.ToInt32(GuestsTextBox.Text);
-            int days = Convert.ToInt32(DaysTextBox.Text);
+            int guests = string.IsNullOrEmpty(GuestsText) ? 0 : Convert.ToInt32(GuestsText);
+            int days = string.IsNullOrEmpty(DaysText) ? 0 : Convert.ToInt32(DaysText);
             List<Accommodation> filteredAccommodations = new List<Accommodation>();
 
             foreach (var loc in locations)
@@ -93,6 +131,7 @@ namespace BookingApp.WPF.View.Guest
                 if (loc.ToString().Equals(locationString))
                     locationId = loc.Id;
             }
+
             if (selectedTypes.Any())
             {
                 foreach (var type in selectedTypes)
@@ -106,8 +145,11 @@ namespace BookingApp.WPF.View.Guest
                 var accommodations = Accommodations.Where(accommodation => FindAccommodation(accommodation, name, locationId, null, guests, days));
                 filteredAccommodations.AddRange(accommodations);
             }
-            AccommodationsDataGrid.ItemsSource = filteredAccommodations;
+
+            ResultsPanel.ItemsSource = filteredAccommodations;
         }
+
+
         private bool FindAccommodation(Accommodation accommodation, string name, int locationId, string type, int guests, int days)
         {
             return (string.IsNullOrWhiteSpace(name) || accommodation.Name.ToLower().Contains(name.ToLower())) &&
@@ -116,11 +158,13 @@ namespace BookingApp.WPF.View.Guest
                     (days <= 0 || accommodation.MinReservations <= days) &&
                     (accommodation.LocationId == locationId || locationId == -1);
         }
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
         private void CheckBox_LostFocus(object sender, RoutedEventArgs e)
         {
             CheckBox checkBox = sender as CheckBox;
@@ -131,11 +175,12 @@ namespace BookingApp.WPF.View.Guest
             else if (checkBox.IsChecked == false && selectedTypes.Contains(type))
                 selectedTypes.Remove(type);
         }
-        private void ReserveAccommodation_Click(object sender, RoutedEventArgs e)
+        private void ReserveAccommodation(Accommodation selectedAccommodation)
         {
-            var selectedAccommodation = (sender as Button)?.DataContext as Accommodation;
-            AccommodationReservationForm reservationAccommodationWindow = new AccommodationReservationForm(selectedAccommodation, LoggedInGuest);
-            reservationAccommodationWindow.Show();
+            if (selectedAccommodation != null)
+            {
+                _guestMainWindow.AccommodationReservationFormOpener(selectedAccommodation, LoggedInGuest);
+            }
         }
 
     }
