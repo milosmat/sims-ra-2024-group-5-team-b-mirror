@@ -16,10 +16,11 @@ namespace BookingApp.Domain.Model
         public int LanguageId { get; set; }
         public int MaximumCapacity { get; set; }
         public float DurationHours { get; set; }
+        public int GuideId { get; set; }
 
         public Tour() { }
 
-        public Tour(string name, string description, int locationId, int languageId, int capacity, float durationHours)
+        public Tour(string name, string description, int locationId, int languageId, int capacity, float durationHours, int guideId)
         {
             Name = name;
             Description = description;
@@ -27,6 +28,7 @@ namespace BookingApp.Domain.Model
             LanguageId = languageId;
             MaximumCapacity = capacity;
             DurationHours = durationHours;
+            GuideId = guideId;
         }
 
         public void FromCSV(string[] values)
@@ -38,6 +40,7 @@ namespace BookingApp.Domain.Model
             LanguageId = int.Parse(values[4]);
             MaximumCapacity = int.Parse(values[5]);
             DurationHours = float.Parse(values[6]);
+            GuideId = int.Parse(values[7]);
         }
 
         public string[] ToCSV()
@@ -49,7 +52,8 @@ namespace BookingApp.Domain.Model
             LocationId.ToString(),
             LanguageId.ToString(),
             MaximumCapacity.ToString(),
-            DurationHours.ToString("F2") 
+            DurationHours.ToString("F2"),
+            GuideId.ToString()
         };
         }
     }

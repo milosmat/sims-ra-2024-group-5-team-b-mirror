@@ -41,7 +41,7 @@ namespace BookingApp.WPF.View.Guide
         public Home(User user, GuideMainWindow mainwindow)
         {
             InitializeComponent();
-            _viewModel = new HomeViewModel(user, mainwindow);
+            _viewModel = new HomeViewModel(user, mainwindow, this);
             DataContext = _viewModel;
             this.PageTitle = "HOME";
             this.PageIcon = "../../../Resources/Images/Guide/house.png";

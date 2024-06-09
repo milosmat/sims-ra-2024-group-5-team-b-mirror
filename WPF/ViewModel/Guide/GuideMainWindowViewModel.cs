@@ -41,6 +41,8 @@ namespace BookingApp.WPF.ViewModel.Guide
             RequestsPageCommand = new RelayCommand(_ => RequestsPage());
             ShowSuperGuidePageCommand = new RelayCommand(_ => ShowSuperGuidePage());
             HomeCommand = new RelayCommand(_ => Home());
+
+            Home();
         }
 
         private void ShowStatisticsPage()

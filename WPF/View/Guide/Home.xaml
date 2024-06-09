@@ -11,10 +11,15 @@
     <Page.InputBindings>
         <KeyBinding Key="O" Modifiers="Control" Command="{Binding SignOutCommand}" />
         <KeyBinding Key="Q" Modifiers="Control" Command="{Binding QuitJobCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding GetReportCommand}" />
+        <KeyBinding Key="F" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="FromDatePicker" />
+        <KeyBinding Key="T" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="ToDatePicker" />
     </Page.InputBindings>
 
     <Grid>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="1*" />
         </Grid.ColumnDefinitions>
@@ -24,24 +29,24 @@
         </Grid.RowDefinitions>
 
         <!-- Left Section -->
-        <StackPanel Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Margin="10">
+        <StackPanel Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Margin="10">
             <!-- Shortcuts Section -->
             <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="SHORTCUTS" FontWeight="Bold" />
-                <TextBlock Text="DEMO - (Ctrl + D)" />
-                <TextBlock Text="HELP - (Ctrl + H)" />
-                <TextBlock Text="SETTINGS - (Ctrl + S)" />
+                <Label Content="SHORTCUTS" FontWeight="Bold" Style="{StaticResource GuideLabelStyle}" FontSize="18" />
+                <Label Content="DEMO - (Ctrl + D)" Style="{StaticResource GuideLabelStyle}" Margin="0,0,0,0"/>
+                <Label Content="HELP - (Ctrl + H)" Style="{StaticResource GuideLabelStyle}" Margin="0,0,0,0"/>
+                <Label Content="SETTINGS - (Ctrl + S)" Style="{StaticResource GuideLabelStyle}" Margin="0,0,0,0"/>
             </StackPanel>
 
             <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="PROFILE:" FontWeight="Bold" />
-                <Button Style="{StaticResource GuideButtonStyle}"  x:Name="SignOutButton" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding SignOutCommand}">
+                <Label Content="PROFILE:" FontWeight="Bold"  Style="{StaticResource GuideLabelStyle}"/>
+                <Button Style="{StaticResource GuideButtonStyle}"  x:Name="SignOutButton" Margin="0,5,0,0" Width="180" HorizontalAlignment="Left" Command="{Binding SignOutCommand}">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/log-in.png" Width="16" Height="16" Margin="0,0,5,0"/>
                         <TextBlock Text="SIGN OUT (Ctrl + O)"/>
                     </StackPanel>
                 </Button>
-                <Button Style="{StaticResource GuideButtonStyle}" x:Name="QuitJobButton" Margin="0,5,0,0" Width="120" HorizontalAlignment="Left" Command="{Binding QuitJobCommand}">
+                <Button Style="{StaticResource GuideButtonStyle}" x:Name="QuitJobButton" Margin="0,5,0,0" Width="180"  HorizontalAlignment="Left" Command="{Binding QuitJobCommand}">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/warning.png" Width="16" Height="16" Margin="0,0,5,0"/>
                         <TextBlock Text="QUIT JOB (Ctrl + Q)"/>
@@ -50,19 +55,25 @@
             </StackPanel>
         </StackPanel>
 
-        <Border Grid.Column="1" Grid.Row="0" BorderBrush="Black" BorderThickness="1" Margin="10">
-            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">Image Placeholder</TextBlock>
+        <Border Grid.Column="2" Grid.Row="0" BorderBrush="Black" BorderThickness="1" Margin="10">
+            <Image Source="../../../Resources/Images/Guide/logo.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
 
-        <!-- Reports Section -->
-        <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Margin="10">
-            <TextBlock Text="REPORTS" FontWeight="Bold" />
-            <ListBox>
-                <ListBoxItem Content="TourReports_12.10.2023_23.12.2023" />
-                <ListBoxItem Content="TourReports_15.11.2023_28.11.2023" />
-                <ListBoxItem Content="TourReports_20.12.2023_25.12.2023" />
-                <ListBoxItem Content="TourReports_05.01.2024_15.01.2024" />
-            </ListBox>
+        <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Width="600">
+            <Label Content="REPORTS" FontWeight="Bold" Style="{StaticResource GuideLabelStyle}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Label Content="From (Alt + F)" Style="{StaticResource GuideLabelStyle}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <DatePicker x:Name="FromDatePicker" Width="105" Margin="0,0,10,0" Height="30" SelectedDate="{Binding SelectedFirstDate}"/>
+                <Label Content="To (Alt + T)" Style="{StaticResource GuideLabelStyle}" VerticalAlignment="Center" FontSize="12" Margin="0,0,10,0"/>
+                <DatePicker x:Name="ToDatePicker" Width="105" Margin="0,0,10,0" Height="30" SelectedDate="{Binding SelectedSecondDate}"/>
+            </StackPanel>
+            <Button  Command="{Binding GetReportCommand}" Style="{StaticResource GuideButtonStyle}" Margin="250,30, 0, 0">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="../../../Resources/Images/Guide/buttons/attachment.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="Get Report (Ctrl + G)"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
+
     </Grid>
 </Page>

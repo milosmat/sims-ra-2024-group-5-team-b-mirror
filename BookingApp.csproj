@@ -48,6 +48,9 @@
 		<None Remove="Resources\Images\Guide\buttons\tick.png" />
 		<None Remove="Resources\Images\Guide\buttons\up-arrow.png" />
 		<None Remove="Resources\Images\Guide\buttons\warning.png" />
+		<None Remove="Resources\Images\Guide\logo.png" />
+		<None Remove="Resources\Images\Guide\logo_pdf.jpg" />
+		<None Remove="Resources\Images\Guide\page_background.jpg" />
 		<None Remove="Resources\Images\Guide\user.png" />
 		<None Remove="Resources\Images\help.png" />
 		<None Remove="Resources\Images\home.png" />
@@ -100,22 +103,22 @@
 
   <ItemGroup>
     <!-- Including images as content so they are copied to the output directory -->
-    <Content Include="Resources\Images\add.png">
+    <Content Include="Resources\Images\Owner\add.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\carReg.png">
+    <Content Include="Resources\Images\Owner\carReg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\check.png">
+    <Content Include="Resources\Images\Owner\check.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\delete.png">
+    <Content Include="Resources\Images\Owner\delete.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\edit.png">
+    <Content Include="Resources\Images\Owner\edit.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\goBack.png">
+    <Content Include="Resources\Images\Owner\goBack.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\Guide\add.png">
@@ -160,8 +163,11 @@
     <Content Include="Resources\Images\Guide\user-avatar.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Resource Include="Resources\Images\cross.png" />
-    <Resource Include="Resources\Images\forum1.png" />
+    <Resource Include="Resources\Images\Guide\logo.png" />
+    <Resource Include="Resources\Images\Guide\logo_pdf.jpg" />
+    <Resource Include="Resources\Images\Guide\page_background.jpg" />
+    <Resource Include="Resources\Images\Owner\cross.png" />
+    <Resource Include="Resources\Images\Owner\forum1.png" />
     <Resource Include="Resources\Images\Guide\buttons\accept.png" />
     <Resource Include="Resources\Images\Guide\buttons\attachment.png" />
     <Resource Include="Resources\Images\Guide\buttons\bin.png" />
@@ -181,104 +187,104 @@
     <Resource Include="Resources\Images\Guide\buttons\up-arrow.png" />
     <Resource Include="Resources\Images\Guide\buttons\warning.png" />
     <Resource Include="Resources\Images\Guide\user.png" />
-    <Resource Include="Resources\Images\hotelpark.jpg" />
-    <Content Include="Resources\Images\Map.jpg">
+    <Resource Include="Resources\Images\Owner\hotelpark.jpg" />
+    <Content Include="Resources\Images\Owner\Map.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\menuBar.png">
+    <Content Include="Resources\Images\Owner\menuBar.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\notifications.png">
+    <Content Include="Resources\Images\Owner\notifications.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\pickup.png">
+    <Content Include="Resources\Images\Owner\pickup.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\ratings.png">
+    <Content Include="Resources\Images\Owner\ratings.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\reports.png">
+    <Content Include="Resources\Images\Owner\reports.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\reschedule.png">
+    <Content Include="Resources\Images\Owner\reschedule.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\stats.png">
+    <Content Include="Resources\Images\Owner\stats.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\status.png">
+    <Content Include="Resources\Images\Owner\status.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\statistics.png">
+    <Content Include="Resources\Images\Owner\statistics.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\superhero.png">
+    <Content Include="Resources\Images\Owner\superhero.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\superowner.png">
+    <Content Include="Resources\Images\Owner\superowner.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\taxi.png">
+    <Content Include="Resources\Images\Owner\taxi.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\time.png">
+    <Content Include="Resources\Images\Owner\time.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\turista.png">
+    <Content Include="Resources\Images\Owner\turista.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\tutorial.png">
+    <Content Include="Resources\Images\Owner\tutorial.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\userData.png">
+    <Content Include="Resources\Images\Owner\userData.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\userProfile.png">
+    <Content Include="Resources\Images\Owner\userProfile.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\vacations.png">
+    <Content Include="Resources\Images\Owner\vacations.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\view.png">
+    <Content Include="Resources\Images\Owner\view.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\zuruckgehen.png">
+    <Content Include="Resources\Images\Owner\zuruckgehen.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\addIm.png">
+    <Content Include="Resources\Images\Owner\addIm.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\cancel.png">
+    <Content Include="Resources\Images\Owner\cancel.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\accommodations.png">
+    <Content Include="Resources\Images\Owner\accommodations.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\babinobrdo.jpg">
+    <Content Include="Resources\Images\Owner\babinobrdo.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\clock.png">
+    <Content Include="Resources\Images\Owner\clock.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\delay.png">
+    <Content Include="Resources\Images\Owner\delay.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\destination.png">
+    <Content Include="Resources\Images\Owner\destination.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\forum.png">
+    <Content Include="Resources\Images\Owner\forum.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\home.png">
+    <Content Include="Resources\Images\Owner\home.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\insertImage.png">
+    <Content Include="Resources\Images\Owner\insertImage.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\location.png">
+    <Content Include="Resources\Images\Owner\location.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Images\renovation.png">
+    <Content Include="Resources\Images\Owner\renovation.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -286,65 +292,67 @@
     <PackageReference Include="Extended.Wpf.Toolkit" Version="4.6.0" />
     <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
     <PackageReference Include="MvvmLightLibs" Version="5.4.1.1" />
+    <PackageReference Include="PDFsharp" Version="6.1.0" />
     <PackageReference Include="Syncfusion.SfGrid.WPF" Version="24.2.9" />
+    <PackageReference Include="System.Reactive.Windows.Forms" Version="6.0.1" />
     <PackageReference Include="WpfToolkit.DataVisualization" Version="3.5.50211.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Resources\Images\addIm.png" />
-    <Resource Include="Resources\Images\babinobrdo1.jpg" />
-    <Resource Include="Resources\Images\babinobrdo2.jpg" />
-    <Resource Include="Resources\Images\cancel.png" />
-    <Resource Include="Resources\Images\clock.png" />
-    <Resource Include="Resources\Images\delay.png" />
-    <Resource Include="Resources\Images\destination.png" />
-    <Resource Include="Resources\Images\accommodations.png" />
-    <Resource Include="Resources\Images\babinobrdo.jpg" />
-    <Resource Include="Resources\Images\carReg.png" />
-    <Resource Include="Resources\Images\check.png" />
-    <Resource Include="Resources\Images\eden.jpg" />
-    <Resource Include="Resources\Images\eden1.jpg" />
-    <Resource Include="Resources\Images\forum.png" />
-    <Resource Include="Resources\Images\goBack.png" />
-    <Resource Include="Resources\Images\help.png" />
-    <Resource Include="Resources\Images\home.png" />
-    <Resource Include="Resources\Images\insertImage.png" />
-    <Resource Include="Resources\Images\leopold.jpg" />
-    <Resource Include="Resources\Images\leopold1.jpg" />
-    <Resource Include="Resources\Images\leopold2.jpg" />
-    <Resource Include="Resources\Images\location.png" />
-    <Resource Include="Resources\Images\Map.jpg" />
-    <Resource Include="Resources\Images\menuBar.png" />
-    <Resource Include="Resources\Images\nacional.jpg" />
-    <Resource Include="Resources\Images\nacional1.jpg" />
-    <Resource Include="Resources\Images\notifications.png" />
-    <Resource Include="Resources\Images\notifications1.png" />
-    <Resource Include="Resources\Images\pickup.png" />
-    <Resource Include="Resources\Images\raspad.jpg" />
-    <Resource Include="Resources\Images\raspad1.jpg" />
-    <Resource Include="Resources\Images\raspad2.jpg" />
-    <Resource Include="Resources\Images\ratings.png" />
-    <Resource Include="Resources\Images\renovation.png" />
-    <Resource Include="Resources\Images\reportComment.png" />
-    <Resource Include="Resources\Images\reports.png" />
-    <Resource Include="Resources\Images\reschedule.png" />
-    <Resource Include="Resources\Images\statistics.png" />
-    <Resource Include="Resources\Images\stats.png" />
-    <Resource Include="Resources\Images\status.png" />
-    <Resource Include="Resources\Images\taxi.png" />
-    <Resource Include="Resources\Images\time.png" />
-    <Resource Include="Resources\Images\superhero.png" />
-    <Resource Include="Resources\Images\superowner.png" />
-    <Resource Include="Resources\Images\trophy.png" />
-    <Resource Include="Resources\Images\turista.png" />
-    <Resource Include="Resources\Images\tutorial.png" />
-    <Resource Include="Resources\Images\usefulForum.png" />
-    <Resource Include="Resources\Images\userData.png" />
-    <Resource Include="Resources\Images\userProfile.png" />
-    <Resource Include="Resources\Images\vacations.png" />
-    <Resource Include="Resources\Images\wizard1.png" />
-    <Resource Include="Resources\Images\wizard2.png" />
-    <Resource Include="Resources\Images\wizard3.png" />
-    <Resource Include="Resources\Images\zuruckgehen.png" />
+    <Resource Include="Resources\Images\Owner\addIm.png" />
+    <Resource Include="Resources\Images\Owner\babinobrdo1.jpg" />
+    <Resource Include="Resources\Images\Owner\babinobrdo2.jpg" />
+    <Resource Include="Resources\Images\Owner\cancel.png" />
+    <Resource Include="Resources\Images\Owner\clock.png" />
+    <Resource Include="Resources\Images\Owner\delay.png" />
+    <Resource Include="Resources\Images\Owner\destination.png" />
+    <Resource Include="Resources\Images\Owner\accommodations.png" />
+    <Resource Include="Resources\Images\Owner\babinobrdo.jpg" />
+    <Resource Include="Resources\Images\Owner\carReg.png" />
+    <Resource Include="Resources\Images\Owner\check.png" />
+    <Resource Include="Resources\Images\Owner\eden.jpg" />
+    <Resource Include="Resources\Images\Owner\eden1.jpg" />
+    <Resource Include="Resources\Images\Owner\forum.png" />
+    <Resource Include="Resources\Images\Owner\goBack.png" />
+    <Resource Include="Resources\Images\Owner\help.png" />
+    <Resource Include="Resources\Images\Owner\home.png" />
+    <Resource Include="Resources\Images\Owner\insertImage.png" />
+    <Resource Include="Resources\Images\Owner\leopold.jpg" />
+    <Resource Include="Resources\Images\Owner\leopold1.jpg" />
+    <Resource Include="Resources\Images\Owner\leopold2.jpg" />
+    <Resource Include="Resources\Images\Owner\location.png" />
+    <Resource Include="Resources\Images\Owner\Map.jpg" />
+    <Resource Include="Resources\Images\Owner\menuBar.png" />
+    <Resource Include="Resources\Images\Owner\nacional.jpg" />
+    <Resource Include="Resources\Images\Owner\nacional1.jpg" />
+    <Resource Include="Resources\Images\Owner\notifications.png" />
+    <Resource Include="Resources\Images\Owner\notifications1.png" />
+    <Resource Include="Resources\Images\Owner\pickup.png" />
+    <Resource Include="Resources\Images\Owner\raspad.jpg" />
+    <Resource Include="Resources\Images\Owner\raspad1.jpg" />
+    <Resource Include="Resources\Images\Owner\raspad2.jpg" />
+    <Resource Include="Resources\Images\Owner\ratings.png" />
+    <Resource Include="Resources\Images\Owner\renovation.png" />
+    <Resource Include="Resources\Images\Owner\reportComment.png" />
+    <Resource Include="Resources\Images\Owner\reports.png" />
+    <Resource Include="Resources\Images\Owner\reschedule.png" />
+    <Resource Include="Resources\Images\Owner\statistics.png" />
+    <Resource Include="Resources\Images\Owner\stats.png" />
+    <Resource Include="Resources\Images\Owner\status.png" />
+    <Resource Include="Resources\Images\Owner\taxi.png" />
+    <Resource Include="Resources\Images\Owner\time.png" />
+    <Resource Include="Resources\Images\Owner\superhero.png" />
+    <Resource Include="Resources\Images\Owner\superowner.png" />
+    <Resource Include="Resources\Images\Owner\trophy.png" />
+    <Resource Include="Resources\Images\Owner\turista.png" />
+    <Resource Include="Resources\Images\Owner\tutorial.png" />
+    <Resource Include="Resources\Images\Owner\usefulForum.png" />
+    <Resource Include="Resources\Images\Owner\userData.png" />
+    <Resource Include="Resources\Images\Owner\userProfile.png" />
+    <Resource Include="Resources\Images\Owner\vacations.png" />
+    <Resource Include="Resources\Images\Owner\wizard1.png" />
+    <Resource Include="Resources\Images\Owner\wizard2.png" />
+    <Resource Include="Resources\Images\Owner\wizard3.png" />
+    <Resource Include="Resources\Images\Owner\zuruckgehen.png" />
   </ItemGroup>
 </Project>

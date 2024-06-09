@@ -129,6 +129,21 @@ namespace BookingApp.DTO
             }
         }
 
+        private int _guideId;
+        public int GuideId
+        {
+            get { return _guideId; }
+            set
+            {
+                if(_guideId != value)
+                {
+                    _guideId = value;
+                    OnPropertyChanged(nameof(GuideId));
+                }
+            }
+        }
+
+
         private List<string> _images;
 
         public List<string> Images
@@ -202,6 +217,7 @@ namespace BookingApp.DTO
             LanguageId = tour.LanguageId;
             MaximumCapacity = tour.MaximumCapacity;
             DurationHours = tour.DurationHours;
+            GuideId = tour.GuideId;
 
             Language language = _languageService.GetById(LanguageId);
             Location location = _locationService.GetLocationById(LocationId);
@@ -212,7 +228,7 @@ namespace BookingApp.DTO
 
         public Tour ToTour()
         {
-            return new Tour(_name, _description, _locationId, _languageId, _maximumCapacity, _durationHours);
+            return new Tour(_name, _description, _locationId, _languageId, _maximumCapacity, _durationHours, _guideId);
         }
 
 
