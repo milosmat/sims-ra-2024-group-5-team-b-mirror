@@ -175,17 +175,30 @@ namespace BookingApp.WPF.ViewModel.Guide
 
         public void QuitJob()
         {
-            _instanceService.QuitJob(user);
-            _userService.Delete(user);
-            SignOut();
+            MessageBoxResult result = MessageBox.Show("Are you sure you want to quit your job?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                _instanceService.QuitJob(user);
+                _userService.Delete(user);
+                SignInForm signInForm = new SignInForm();
+                signInForm.Show();
+                mainWindow.Close();
+            }
         }
 
         public void SignOut()
         {
-            SignInForm signInForm = new SignInForm();
-            signInForm.Show();
-            mainWindow.Close();
+            MessageBoxResult result = MessageBox.Show("Are you sure you want to sign out?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                SignInForm signInForm = new SignInForm();
+                signInForm.Show();
+                mainWindow.Close();
+            }
         }
+
 
     }
 }
