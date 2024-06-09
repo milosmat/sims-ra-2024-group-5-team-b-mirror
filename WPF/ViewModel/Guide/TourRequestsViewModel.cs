@@ -301,6 +301,8 @@ namespace BookingApp.WPF.ViewModel.Guide
                 {
                     TourRequests.Remove(item);
                 }
+
+                MessageBox.Show("Successfuly accepted", "Notification");
             }
         }
 
