@@ -18,9 +18,8 @@ using System.Reflection;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class TourRequestsViewModel : INotifyPropertyChanged
+    public class TourRequestsViewModel : INotifyPropertyChanged, IDataErrorInfo
     {
-
         public ObservableCollection<TourRequestDTO> TourRequests { get; set; }
 
         private TourRequestDTO _selectedRequest;
@@ -30,7 +29,7 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand AcceptCommand { get; }
         public ICommand FocusCommand { get; }
 
-        public TourRequestDTO SelectedRequest 
+        public TourRequestDTO SelectedRequest
         {
             get { return _selectedRequest; }
             set
@@ -43,16 +42,17 @@ namespace BookingApp.WPF.ViewModel.Guide
                 }
             }
         }
+
         private int _capacity;
         public int Capacity
         {
             get { return _capacity; }
             set
             {
-                if(_capacity != value)
+                if (_capacity != value)
                 {
                     _capacity = value;
-                    OnPropertyChanged("Capacity");
+                    OnPropertyChanged(nameof(Capacity));
                 }
             }
         }
@@ -62,10 +62,9 @@ namespace BookingApp.WPF.ViewModel.Guide
             if (_selectedRequest != null)
             {
                 DateRange = $"From {_selectedRequest.FromDate.ToString("dd.MM.yyyy")} to {_selectedRequest.ToDate.ToString("dd.MM.yyyy")}";
-                OnPropertyChanged("DateRange");
+                OnPropertyChanged(nameof(DateRange));
                 SelectedDate = SelectedRequest.FromDate;
             }
-            
         }
 
         private DateTime _selectedFirstDate;
@@ -79,7 +78,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 if (_selectedFirstDate != value)
                 {
                     _selectedFirstDate = value;
-                    OnPropertyChanged("SelectedFirstDate");
+                    OnPropertyChanged(nameof(SelectedFirstDate));
                 }
             }
         }
@@ -92,7 +91,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 if (_selectedSecondDate != value)
                 {
                     _selectedSecondDate = value;
-                    OnPropertyChanged("SelectedSecondDate");
+                    OnPropertyChanged(nameof(SelectedSecondDate));
                 }
             }
         }
@@ -106,7 +105,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 if (_selectedLocation != value)
                 {
                     _selectedLocation = value;
-                    OnPropertyChanged("SelectedLocation");
+                    OnPropertyChanged(nameof(SelectedLocation));
                 }
             }
         }
@@ -120,7 +119,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 if (_selectedLanguage != value)
                 {
                     _selectedLanguage = value;
-                    OnPropertyChanged("SelectedLanguage");
+                    OnPropertyChanged(nameof(SelectedLanguage));
                 }
             }
         }
@@ -131,13 +130,14 @@ namespace BookingApp.WPF.ViewModel.Guide
             get { return _selectedDate; }
             set
             {
-                if(_selectedDate != value)
+                if (_selectedDate != value)
                 {
                     _selectedDate = value;
-                    OnPropertyChanged("SelectedDate");
+                    OnPropertyChanged(nameof(SelectedDate));
                 }
             }
         }
+
         public List<Location> Locations { get; set; }
         public List<Language> Languages { get; set; }
 
@@ -151,13 +151,6 @@ namespace BookingApp.WPF.ViewModel.Guide
         private User user { get; set; }
         private readonly BookingApp.WPF.View.Guide.TourRequests page;
 
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
         public TourRequestsViewModel(User user, BookingApp.WPF.View.Guide.TourRequests page)
         {
             InitializeServices();
@@ -167,16 +160,35 @@ namespace BookingApp.WPF.ViewModel.Guide
             TourRequests = new ObservableCollection<TourRequestDTO>();
             var _guestService = new PrivateTourGuestService(Injector.CreateInstance<IPrivateTourGuestRepository>());
             dtoFactory = new TourRequestDTOFactory(_locationService, _languageService, _guestService, _segmentService);
-            this.page = page; 
+            this.page = page;
 
             SelectedFirstDate = DateTime.Now.Date;
             SelectedSecondDate = DateTime.Now.Date;
 
-            FilterCommand = new RelayCommand(_ => Filter());
-            AcceptCommand = new RelayCommand(_ => Accept());
+            FilterCommand = new RelayCommand(_ => Filter(), _ => CanFilter());
+            AcceptCommand = new RelayCommand(_ => Accept(), _ => CanAccept());
             FocusCommand = new RelayCommand(FocusElement);
 
             LoadRequests();
+        }
+
+        private bool CanAccept()
+        {
+            return SelectedDate != default && SelectedRequest != null;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (FilterCommand != null && AcceptCommand != null)
+            {
+                if (propertyName == nameof(SelectedLocation) || propertyName == nameof(SelectedLanguage) || propertyName == nameof(SelectedFirstDate) || propertyName == nameof(SelectedSecondDate) || propertyName == nameof(Capacity) || propertyName == nameof(SelectedDate))
+                {
+                    ((RelayCommand)FilterCommand).RaiseCanExecuteChanged();
+                    ((RelayCommand)AcceptCommand).RaiseCanExecuteChanged();
+                }
+            }
         }
 
         private void FocusElement(object parameter)
@@ -191,7 +203,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                         if (dataGrid.Items.Count > 0)
                         {
                             dataGrid.SelectedIndex = 0;
-                            dataGrid.ScrollIntoView(dataGrid.SelectedItem); 
+                            dataGrid.ScrollIntoView(dataGrid.SelectedItem);
 
                             System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                             {
@@ -226,7 +238,6 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
-
         private void DatePicker_LostFocus(object sender, RoutedEventArgs e)
         {
             if (sender is DatePicker datePicker)
@@ -239,8 +250,9 @@ namespace BookingApp.WPF.ViewModel.Guide
         public void LoadRequests()
         {
             List<TourRequestSegment> tourRequestSegments = _segmentService.GetAvailableRequestsForGuide(user);
-            TourRequests = new ObservableCollection<TourRequestDTO>(dtoFactory.GetRequestDTOs(tourRequestSegments)); 
+            TourRequests = new ObservableCollection<TourRequestDTO>(dtoFactory.GetRequestDTOs(tourRequestSegments));
         }
+
         public void InitializeServices()
         {
             _languageService = new LanguageService(Injector.CreateInstance<ILanguageRepository>());
@@ -253,25 +265,25 @@ namespace BookingApp.WPF.ViewModel.Guide
         public void Filter()
         {
             List<TourRequest> requests = _tourRequestService.GetAll();
-                List<TourRequestDTO> tourRequestDTOs = dtoFactory.CreateSimpleTourDTOs(requests);
+            List<TourRequestDTO> tourRequestDTOs = dtoFactory.CreateSimpleTourDTOs(requests);
 
-                var filteredRequests = tourRequestDTOs
-                    .Where(req =>
-                        (SelectedLanguage == null || req.LanguageId == SelectedLanguage.Id) &&
-                        (SelectedLocation == null || req.LocationId == SelectedLocation.Id) &&
-                        (req.FromDate.Date >= SelectedFirstDate.Date && req.ToDate.Date <= SelectedSecondDate.Date) &&
-                        req.Capacity <= Capacity
-                    ).ToList();
-                TourRequests.Clear();
-                foreach (var request in filteredRequests)
-                {
-                    TourRequests.Add(request);
-                }
+            var filteredRequests = tourRequestDTOs
+                .Where(req =>
+                    (SelectedLanguage == null || req.LanguageId == SelectedLanguage.Id) &&
+                    (SelectedLocation == null || req.LocationId == SelectedLocation.Id) &&
+                    (req.FromDate.Date >= SelectedFirstDate.Date && req.ToDate.Date <= SelectedSecondDate.Date) &&
+                    req.Capacity <= Capacity
+                ).ToList();
+            TourRequests.Clear();
+            foreach (var request in filteredRequests)
+            {
+                TourRequests.Add(request);
+            }
         }
 
         public void Accept()
         {
-            if(SelectedDate != null && SelectedRequest != null)
+            if (SelectedDate != null && SelectedRequest != null)
             {
                 TourRequestSegment request = SelectedRequest.ToRequest();
                 request.Id = SelectedRequest.Id;
@@ -289,6 +301,49 @@ namespace BookingApp.WPF.ViewModel.Guide
                 {
                     TourRequests.Remove(item);
                 }
+            }
+        }
+
+        private bool CanFilter()
+        {
+            return SelectedLocation != null && SelectedLanguage != null && SelectedFirstDate != default && SelectedSecondDate != default && Capacity > 0;
+        }
+
+        public string Error => null;
+
+        public string this[string columnName]
+        {
+            get
+            {
+                string result = null;
+                switch (columnName)
+                {
+                    case nameof(SelectedLocation):
+                        if (SelectedLocation == null)
+                            result = "Location is required.";
+                        break;
+                    case nameof(SelectedLanguage):
+                        if (SelectedLanguage == null)
+                            result = "Language is required.";
+                        break;
+                    case nameof(SelectedFirstDate):
+                        if (SelectedFirstDate == default)
+                            result = "Start date is required.";
+                        break;
+                    case nameof(SelectedSecondDate):
+                        if (SelectedSecondDate == default)
+                            result = "End date is required.";
+                        break;
+                    case nameof(Capacity):
+                        if (Capacity <= 0)
+                            result = "Capacity must be a positive number.";
+                        break;
+                    case nameof(SelectedDate):
+                        if (SelectedDate == default)
+                            result = "Accepted date is required.";
+                        break;
+                }
+                return result;
             }
         }
     }

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
-        Title="Add Images" Height="400" Width="450"
+        Title="Add Images" Height="400" Width="460"
         WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}"
         Loaded="Window_Loaded">
 
@@ -28,7 +28,7 @@
         <StackPanel Grid.Row="0" Margin="10">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Path (Alt + P):"/>
             <StackPanel Orientation="Horizontal">
-                <TextBox Style="{StaticResource GuideTextBoxStyle}" Name="txtSource" Text="{Binding Path=Source, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
+                <TextBox Style="{StaticResource GuideTextBoxStyle}" Name="txtSource" Text="{Binding Path=Source, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Width="220"/>
                 <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddCommand}" Width="130" Margin="60,0,0,0">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/plus.png" Width="16" Height="16" Margin="0,0,5,0"/>
@@ -36,12 +36,12 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
+            <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=txtSource, Mode=OneWay}" Margin="0, 3, 250, 0" HorizontalAlignment="Right"/>
         </StackPanel>
 
         <DataGrid Style="{StaticResource GuideDataGridStyle}" x:Name="ImagesDataGrid" Grid.Row="1" ItemsSource="{Binding Images}" SelectedItem="{Binding SelectedImage}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="10">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*"/>
-
             </DataGrid.Columns>
         </DataGrid>
 

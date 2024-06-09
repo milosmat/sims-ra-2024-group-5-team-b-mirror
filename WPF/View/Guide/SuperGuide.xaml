@@ -27,7 +27,7 @@
 
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Language (Alt + G):" VerticalAlignment="Center"/>
-            <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="133"   IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
+            <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="133" Height="35"  IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
             </ComboBox>
         </StackPanel>
 
@@ -61,13 +61,13 @@
                 <RowDefinition Height="60"></RowDefinition>
             </Grid.RowDefinitions>
 
-            <Label Content="Status valid to:" FontWeight="Bold" Style="{StaticResource GuideLabelStyle}"/>
+            <Label Content="Status valid to:" FontSize="12" FontWeight="Bold" Style="{StaticResource GuideLabelStyle}"/>
             <Label Content="{Binding ValidTo}" FontSize="24" FontWeight="Bold" Grid.Column="1" Grid.Row="0" Style="{StaticResource GuideLabelStyle}"/>
 
-            <Label Content="Number of guided tours:" FontWeight="Bold" Grid.Row="1" Style="{StaticResource GuideLabelStyle}"/>
+            <Label Content="Number of guided tours:" FontSize="12" FontWeight="Bold" Grid.Row="1" Style="{StaticResource GuideLabelStyle}"/>
             <Label Content="{Binding NumberOfGuidedTours}" FontSize="24" FontWeight="Bold" Name="GuidedToursCount" Grid.Column="1" Grid.Row="1" Style="{StaticResource GuideLabelStyle}"/>
 
-            <Label Content="Average grade:" FontWeight="Bold" Margin="10,0,0,0" Grid.Row="2" Style="{StaticResource GuideLabelStyle}"/>
+            <Label Content="Average grade:" FontSize="12" FontWeight="Bold" Margin="10,0,0,0" Grid.Row="2" Style="{StaticResource GuideLabelStyle}"/>
             <Label Content="{Binding AverageGrade, StringFormat={}{0:F2}}" FontSize="24" FontWeight="Bold" Name="AverageGrade" Grid.Column="1" Grid.Row="2" Style="{StaticResource GuideLabelStyle}"/>
 
         </Grid>

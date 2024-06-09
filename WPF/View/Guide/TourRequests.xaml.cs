@@ -57,7 +57,7 @@ namespace BookingApp.WPF.View.Guide
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            FocusManager.SetFocusedElement(this, FilterButton);
+            FocusManager.SetFocusedElement(this, LocationComboBox);
         }
     }
 }

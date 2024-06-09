@@ -5,7 +5,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
       mc:Ignorable="d"
-      Title="Tour Requests" Height="450" Width="750" Style="{StaticResource GuidePageStyle}"
+      Title="Tour Requests" Height="450" Width="760" Style="{StaticResource GuidePageStyle}"
       Loaded="Page_Loaded">
 
     <Page.InputBindings>
@@ -21,7 +21,7 @@
     </Page.InputBindings>
 
     <Grid>
-        <Grid Margin="10">
+        <Grid Margin="5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -29,14 +29,14 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Margin="0,10,0,20">
+            <Grid Grid.Row="0" Margin="0,5,0,5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="120"/>
                     <ColumnDefinition Width="120"/>
                     <ColumnDefinition Width="124"/>
                     <ColumnDefinition Width="125"/>
-                    <ColumnDefinition Width="120"/>
-                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="135"/>
+                    <ColumnDefinition Width="125"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -49,12 +49,32 @@
                 <Label Style="{StaticResource GuideLabelStyle}" Content="End (Alt + E)" FontSize="12" Grid.Column="3" Grid.Row="0" Margin="18,5,5,5"/>
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Capacity (Alt + C)" FontSize="12" Grid.Column="4" Grid.Row="0" Margin="0,5,10,5"/>
 
-                <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="100" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" Margin="5,5,5,5" Grid.ColumnSpan="2" IsTextSearchEnabled="True" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, UpdateSourceTrigger=PropertyChanged}"/>
-                <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="100" Grid.Column="1" Grid.Row="1" Margin="5,5,5,5" IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"/>
-                <DatePicker x:Name="StartDatePicker" Grid.Column="2" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedFirstDate}"/>
-                <DatePicker x:Name="EndDatePicker" Grid.Column="3" Grid.Row="1" Margin="5,5,5,5" SelectedDate="{Binding SelectedSecondDate}"/>
-                <TextBox Style="{StaticResource GuideTextBoxStyle}" Grid.Column="4" Grid.Row="1" Margin="5,5,19,5" x:Name="NumberOfTouristsTextBox" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}"/>
-                <Button x:Name="FilterButton" Style="{StaticResource GuideButtonStyle}" Command="{Binding FilterCommand}" Grid.Column="4" Grid.Row="1" Width="127" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="109,0,0,0">
+                <StackPanel Grid.Column="0" Grid.Row="1" Margin="5,5,5,5" Grid.ColumnSpan="2">
+                    <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="100" HorizontalAlignment="Left" IsTextSearchEnabled="True" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=LocationComboBox, Mode=OneWay}" Margin="0, 3, 0, 0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.Row="1" Margin="5,5,5,5">
+                    <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" Width="100" IsTextSearchEnabled="True" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=LanguageComboBox, Mode=OneWay}" Margin="0, 3, 0, 0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Grid.Row="1" Margin="5,10,5,5">
+                    <DatePicker x:Name="StartDatePicker" Height="30" SelectedDate="{Binding SelectedFirstDate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=StartDatePicker, Mode=OneWay}" Margin="0, 3, 0, 0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Grid.Row="1" Margin="5,10,5,5">
+                    <DatePicker x:Name="EndDatePicker" Height="30" SelectedDate="{Binding SelectedSecondDate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=EndDatePicker, Mode=OneWay}" Margin="0, 3, 0, 0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Grid.Row="1" Margin="5,5,19,5">
+                    <TextBox Style="{StaticResource GuideTextBoxStyle}" x:Name="NumberOfTouristsTextBox" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Width="101"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=NumberOfTouristsTextBox, Mode=OneWay}" Margin="0, 3, 0, 0"/>
+                </StackPanel>
+
+                <Button x:Name="FilterButton" Style="{StaticResource GuideButtonStyle}" Command="{Binding FilterCommand}" Grid.Column="4" Grid.Row="1" Width="128" HorizontalAlignment="Left" Margin="128,10,0,0" IsEnabled="{Binding CanFilter}" VerticalAlignment="Top" Height="30" Grid.ColumnSpan="2">
                     <Button.Content>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="../../../Resources/Images/Guide/buttons/search.png" Width="16" Height="16" Margin="0,0,5,0"/>
@@ -79,18 +99,21 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Style="{StaticResource GuideTextBlockStyle}" Text="{Binding SelectedRequest.Description}" TextWrapping="Wrap" Margin="0,0,0,5" Height="100" Width="420" HorizontalAlignment="Left"/>
-                <StackPanel Orientation="Vertical" Margin="460,0,0,0" Grid.ColumnSpan="2">
+                <StackPanel Orientation="Vertical" Margin="460,0,0,4" Grid.ColumnSpan="2">
                     <Label Content="{Binding DateRange}" Margin="450,5,0,5" Grid.ColumnSpan="2"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4" Width="280">
-                        <Label Content="Accepted date (Alt + A)" FontSize="12" VerticalAlignment="Center" Margin="0,0,5,0" Style="{StaticResource GuideLabelStyle}"/>
-                        <DatePicker x:Name="AcceptedDatePicker" SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Right"
-                                    DisplayDateStart="{Binding SelectedRequest.FromDate}"
-                                    DisplayDateEnd="{Binding SelectedRequest.ToDate}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Width="280" Height="75">
+                        <Label Content="Accepted date (Alt + A)" FontSize="12" Style="{StaticResource GuideLabelStyle}" Height="37"/>
+                        <StackPanel Orientation="Vertical" Margin="0,0,0,0">
+                            <DatePicker x:Name="AcceptedDatePicker" Margin="0,20,0,0" Height="30" SelectedDate="{Binding SelectedDate, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                        DisplayDateStart="{Binding SelectedRequest.FromDate}"
+                                        DisplayDateEnd="{Binding SelectedRequest.ToDate}"/>
+                            <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=AcceptedDatePicker, Mode=OneWay}" Margin="0, 3, 0, 0"/>
+                        </StackPanel>
                     </StackPanel>
                 </StackPanel>
             </Grid>
 
-            <Button x:Name="AcceptButton" Style="{StaticResource GuideButtonStyle}" Command="{Binding AcceptCommand}" Grid.Row="4" HorizontalAlignment="Right" Width="140" Margin="10">
+            <Button x:Name="AcceptButton" Style="{StaticResource GuideButtonStyle}" Command="{Binding AcceptCommand}" Grid.Row="4" HorizontalAlignment="Right" Width="140" Margin="0,0,10,0" IsEnabled="{Binding CanAccept}" VerticalAlignment="Top">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/accept.png" Width="16" Height="16" Margin="0,0,5,0"/>

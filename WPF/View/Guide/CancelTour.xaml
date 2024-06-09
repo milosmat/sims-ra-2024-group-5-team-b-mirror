@@ -26,7 +26,6 @@
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" FontSize="13" x:Name="ToursDataGrid" >
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Remaining Slots" Binding="{Binding RemainingSlots}" Width="120"/>
                     <DataGridTextColumn Header="Start Time" Binding="{Binding StartTime}" Width="150"/>
                     <DataGridTextColumn Header="Completed" Binding="{Binding IsCompleted}" Width="100"/>

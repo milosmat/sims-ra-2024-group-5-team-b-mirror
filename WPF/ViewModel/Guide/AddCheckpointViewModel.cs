@@ -12,12 +12,16 @@ using System.Linq;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class AddCheckpointViewModel : INotifyPropertyChanged
+    public class AddCheckpointViewModel : INotifyPropertyChanged, IDataErrorInfo
     {
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(CheckpointName))
+            {
+                ((RelayCommand)AddCommand).RaiseCanExecuteChanged();
+            }
         }
 
         private List<Checkpoint> _checkpoints;
@@ -41,7 +45,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             _window = window;
 
             ConfirmCommand = new RelayCommand(_ => Close());
-            AddCommand = new RelayCommand(_ => AddCheckpoint());
+            AddCommand = new RelayCommand(_ => AddCheckpoint(), _ => CanAddCheckpoint());
             FocusElementCommand = new RelayCommand(FocusElement);
             CloseCommand = new RelayCommand(_ => CloseWindow());
             RemoveCommand = new RelayCommand(_ => Remove());
@@ -54,7 +58,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             {
                 Checkpoints.Remove(SelectedCheckpoint);
                 _checkpoints.Clear();
-                foreach(var cp in Checkpoints)
+                foreach (var cp in Checkpoints)
                 {
                     _checkpoints.Add(cp);
                 }
@@ -120,7 +124,7 @@ namespace BookingApp.WPF.ViewModel.Guide
                 }
             }
         }
-       
+
         public void AddCheckpoint()
         {
             if (!string.IsNullOrEmpty(CheckpointName))
@@ -128,8 +132,31 @@ namespace BookingApp.WPF.ViewModel.Guide
                 Checkpoint newCheckpoint = new Checkpoint(_name, _tourId);
                 _checkpoints.Add(newCheckpoint);
                 Checkpoints.Add(newCheckpoint);
+                CheckpointName = string.Empty; // Reset the input field
             }
-            
+        }
+
+        private bool CanAddCheckpoint()
+        {
+            return !string.IsNullOrEmpty(CheckpointName);
+        }
+
+        public string Error => null;
+
+        public string this[string columnName]
+        {
+            get
+            {
+                string result = null;
+                switch (columnName)
+                {
+                    case nameof(CheckpointName):
+                        if (string.IsNullOrWhiteSpace(CheckpointName))
+                            result = "Checkpoint name is required.";
+                        break;
+                }
+                return result;
+            }
         }
     }
 }

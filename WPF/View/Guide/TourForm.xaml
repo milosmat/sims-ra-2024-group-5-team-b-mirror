@@ -3,7 +3,6 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
       mc:Ignorable="d"
       Title="TourForm" Height="500" Width="750" Style="{StaticResource GuidePageStyle}"
@@ -24,29 +23,62 @@
         <KeyBinding Key="E" Modifiers="Alt" Command="{Binding FocusCommand}" CommandParameter="DescriptionTextBox" />
     </Page.InputBindings>
 
-    <Grid Margin="20">
+    <Page.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <DockPanel LastChildFill="True">
+                            <Border BorderBrush="Red" BorderThickness="1">
+                                <AdornedElementPlaceholder x:Name="adorner"/>
+                            </Border>
+                            <TextBlock Foreground="Red" FontSize="10" Margin="5,0,0,0" HorizontalAlignment="Right"
+                                       Text="{Binding ElementName=adorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}"/>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <DockPanel LastChildFill="True">
+                            <Border BorderBrush="Red" BorderThickness="1">
+                                <AdornedElementPlaceholder x:Name="adorner"/>
+                            </Border>
+                            <TextBlock Foreground="Red" FontSize="10" Margin="5,0,0,0" HorizontalAlignment="Right"
+                                       Text="{Binding ElementName=adorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}"/>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="5">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,10">
+        <Grid Grid.Row="0" Margin="0,0,0,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding FindBestCommand}" Width="190" HorizontalAlignment="left" Margin="0,0,10,0">
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding FindBestCommand}" Width="190" HorizontalAlignment="left" Margin="0,0,5,0">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="../../../Resources/Images/Guide/buttons/reward.png" Width="16" Height="16" Margin="0,0,5,0"/>
-                        <TextBlock Text="Recommended (Ctrl + R)"/>
+                        <Image Source="../../../Resources/Images/Guide/buttons/reward.png" Width="12" Height="12" Margin="0,0,3,0"/>
+                        <TextBlock Text="Recommended (Ctrl + R)" FontSize="10"/>
                     </StackPanel>
                 </Button.Content>
             </Button>
 
-            <Label Style="{StaticResource GuideLabelStyle}" Content="Description (Alt + E):" Grid.Column="1" HorizontalAlignment="Right" Margin="130,0,80,0" FontWeight="Bold"/>
+            <Label Style="{StaticResource GuideLabelStyle}" Content="Description (Alt + E):" Grid.Column="1" HorizontalAlignment="Right" Margin="100,0,40,0" FontWeight="Bold"/>
         </Grid>
 
         <Grid Grid.Row="1">
@@ -55,7 +87,7 @@
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
 
-            <Grid Grid.Column="0">
+            <Grid Grid.Column="0" Height="429" VerticalAlignment="Top">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
@@ -69,79 +101,102 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Grid.Row="0" Grid.Column="0">
                     <AccessText Text="Name (Alt + N):" />
                 </Label>
-                <TextBox x:Name="TourNameTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=TourName, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" Margin="5"/>
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="3">
+                    <TextBox x:Name="TourNameTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" FontSize="10"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=TourNameTextBox, Mode=OneWay}" Margin="0, 3, 0, 0" HorizontalAlignment="Right"/>
+                </StackPanel>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Grid.Row="1" Grid.Column="0">
                     <AccessText Text="Location (Alt + L):" />
                 </Label>
-                <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          Grid.Row="1" Grid.Column="1" Width="150" HorizontalAlignment="Right"/>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="3">
+                    <ComboBox x:Name="LocationComboBox" Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Locations}" SelectedItem="{Binding Path=SelectedLocation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Width="120" HorizontalAlignment="Right" FontSize="10"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=LocationComboBox, Mode=OneWay}" Margin="0, 0, 0, 0" HorizontalAlignment="Right"/>
+                </StackPanel>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Grid.Row="2" Grid.Column="0">
                     <AccessText Text="Language (Alt + G):" />
                 </Label>
-                <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          Grid.Row="2" Grid.Column="1" Width="150" HorizontalAlignment="Right"/>
+                <StackPanel Grid.Row="2" Grid.Column="1" Margin="3">
+                    <ComboBox x:Name="LanguageComboBox" Style="{StaticResource GuideComboBoxStyle}" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Width="120" HorizontalAlignment="Right" FontSize="10"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=LanguageComboBox, Mode=OneWay}" Margin="0, 0, 0, 0" HorizontalAlignment="Right"/>
+                </StackPanel>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Grid.Row="3" Grid.Column="0">
                     <AccessText Text="Capacity (Alt + C):" />
                 </Label>
-                <TextBox x:Name="CapacityTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1" Margin="5"/>
+                <StackPanel Grid.Row="3" Grid.Column="1" Margin="3">
+                    <TextBox x:Name="CapacityTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" FontSize="10"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=CapacityTextBox, Mode=OneWay}" Margin="0, 0, 0, 0" HorizontalAlignment="Right"/>
+                </StackPanel>
 
-                <Label Style="{StaticResource GuideLabelStyle}" Grid.Row="4" Grid.Column="0">
+                <Label Style="{StaticResource GuideLabelStyle}" Grid.Row="4" Grid.Column="0" >
                     <AccessText Text="Duration hours (Alt + D):" />
                 </Label>
-                <TextBox x:Name="DurationHoursTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged}" Grid.Row="4" Grid.Column="1" Margin="5"/>
+                <StackPanel Grid.Row="4" Grid.Column="1" Margin="3">
+                    <TextBox x:Name="DurationHoursTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" FontSize="10"/>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=DurationHoursTextBox, Mode=OneWay}" Margin="0, 0, 0, 0" HorizontalAlignment="Right"/>
+                </StackPanel>
 
                 <Label Style="{StaticResource GuideLabelStyle}" Content="Checkpoints:" Grid.Row="5" Grid.Column="0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddCheckpointsCommand}" Width="190" Grid.Row="5" Grid.Column="1" HorizontalAlignment="right" Margin="5">
-                    <Button.Content>
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources/Images/Guide/buttons/flag.png" Width="16" Height="16" Margin="0,0,5,0"/>
-                            <TextBlock Text="Add checkpoint (Ctrl + K)"/>
-                        </StackPanel>
-                    </Button.Content>
-                </Button>
+                <StackPanel Grid.Row="5" Grid.Column="1" Margin="3">
+                    <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddCheckpointsCommand}" Width="160" HorizontalAlignment="right">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="../../../Resources/Images/Guide/buttons/flag.png" Width="12" Height="12" Margin="0,0,3,0"/>
+                                <TextBlock Text="Add checkpoint (Ctrl + K)" FontSize="10"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding CheckpointsError}" Margin="0, 0, 0, 0" HorizontalAlignment="Right" RenderTransformOrigin="0.5,0.5" Width="164" >
+                    </TextBlock>
+                </StackPanel>
 
-                <Label Style="{StaticResource GuideLabelStyle}" Content="Images:" Grid.Row="6" Grid.Column="0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddImageCommand}" Grid.Row="6" Grid.Column="1" Width="190" HorizontalAlignment="right" Margin="5">
-                    <Button.Content>
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="../../../Resources/Images/Guide/buttons/gallery.png" Width="16" Height="16" Margin="0,0,5,0"/>
-                            <TextBlock Text="Add images (Ctrl + I)"/>
-                        </StackPanel>
-                    </Button.Content>
-                </Button>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Images:" Grid.Row="6" Grid.Column="0" />
+                <StackPanel Grid.Row="6" Grid.Column="1" Margin="3">
+                    <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddImageCommand}" Width="160" HorizontalAlignment="right">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="../../../Resources/Images/Guide/buttons/gallery.png" Width="12" Height="12" Margin="0,0,3,0"/>
+                                <TextBlock Text="Add images (Ctrl + I)" FontSize="10"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
 
-                <Label Style="{StaticResource GuideLabelStyle}" Content="Start date:" Grid.Row="7" Grid.Column="0"/>
-                <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddStartDateCommand}" Grid.Row="7" Grid.Column="1" Width="190" HorizontalAlignment="right" Margin="5">
-                    <Button.Content>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                            <Image Source="../../../Resources/Images/Guide/buttons/calendar (1).png" Width="16" Height="16" Margin="0,0,5,0"/>
-                            <TextBlock Text="Add date (Ctrl + D)"/>
-                        </StackPanel>
-                    </Button.Content>
-                </Button>
+                <Label Style="{StaticResource GuideLabelStyle}" Content="Start date:" Grid.Row="7" Grid.Column="0" />
+                <StackPanel Grid.Row="7" Grid.Column="1" Margin="3">
+                    <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddStartDateCommand}" Width="160" HorizontalAlignment="right">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <Image Source="../../../Resources/Images/Guide/buttons/calendar (1).png" Width="12" Height="12" Margin="0,0,3,0"/>
+                                <TextBlock Text="Add date (Ctrl + D)" FontSize="10"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    <TextBlock Foreground="Red" FontSize="10" Text="{Binding StartDatesError}" Margin="0, 0, 0, 0" HorizontalAlignment="Right" Width="164">
+
+                    </TextBlock>
+                </StackPanel>
             </Grid>
 
-            <Border Grid.Column="1" BorderThickness="1" Padding="5">
-                <TextBox x:Name="DescriptionTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+            <Border Grid.Column="1" BorderThickness="1" Padding="3">
+                <TextBox x:Name="DescriptionTextBox" Style="{StaticResource GuideTextBoxStyle}" Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontSize="10" Margin="5,5,5,20"/>
             </Border>
         </Grid>
 
-        <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding SaveTourCommand}" Width="180" Grid.Row="2" HorizontalAlignment="Right" Margin="10,0,10,0">
-        <Button.Content>
-            <StackPanel Orientation="Horizontal">
-                <Image Source="../../../Resources/Images/Guide/buttons/attachment.png" Width="16" Height="16" Margin="0,0,5,0"/>
-                <TextBlock Text="SAVE (Ctrl + S)"/>
-            </StackPanel>
-        </Button.Content>
+        <Button Style="{StaticResource GuideButtonStyle}" Height="30" Command="{Binding SaveTourCommand}" IsEnabled="{Binding CanSave}" Width="160" HorizontalAlignment="Left" Margin="570,426,0,0" Grid.Row="1" VerticalAlignment="Top" Grid.RowSpan="2">
+            <Button.Content>
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="../../../Resources/Images/Guide/buttons/attachment.png" Width="12" Height="12" Margin="0,0,3,0"/>
+                    <TextBlock Text="SAVE (Ctrl + S)" FontSize="10"/>
+                </StackPanel>
+            </Button.Content>
         </Button>
     </Grid>
 </Page>

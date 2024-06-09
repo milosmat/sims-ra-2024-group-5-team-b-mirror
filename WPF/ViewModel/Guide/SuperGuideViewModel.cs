@@ -122,6 +122,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             GuidedToursData = new ObservableCollection<KeyValuePair<string, int>>(_tourInstanceService.GetGuidedToursPerMonth(user.Id));
             ShowProgressCommand = new RelayCommand(_ => ShowProgress());
             FocusCommand = new RelayCommand(FocusElement);
+            SelectedLanguage = Languages[0];
         }
 
         private void FocusElement(object parameter)

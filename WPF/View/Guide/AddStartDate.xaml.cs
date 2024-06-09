@@ -22,5 +22,6 @@ namespace BookingApp.WPF.View.Guide
             this.Focus();
             FocusManager.SetFocusedElement(this, dpDate);
         }
+
     }
 }

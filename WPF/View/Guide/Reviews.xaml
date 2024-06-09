@@ -27,7 +27,6 @@
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="600" x:Name="ReviewsDataGrid" >
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Tour Guest" Binding="{Binding TourGuest}" Width="*"/>
                     <DataGridTextColumn Header="Joined at" Binding="{Binding Checkpoint}" Width="*"/>
                     <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="*"/>

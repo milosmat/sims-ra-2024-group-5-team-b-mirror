@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         mc:Ignorable="d"
-        Title="ShowReviews" Height="450" Width="400" Style="{StaticResource GuideWindowStyle}"
+        Title="ShowReviews" Height="450" Width="410" Style="{StaticResource GuideWindowStyle}"
         Loaded="Window_Loaded">
 
     <Window.InputBindings>
@@ -26,7 +26,6 @@
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="400" HeadersVisibility="Column" FontSize="13" x:Name="ReviewsDataGrid" >
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Remaining Slots" Binding="{Binding RemainingSlots}" Width="120"/>
                     <DataGridTextColumn Header="Start Time" Binding="{Binding StartTime}" Width="*"/>
                 </DataGrid.Columns>

@@ -13,12 +13,16 @@ using System.Windows.Input;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class AddImageViewModel : INotifyPropertyChanged
+    public class AddImageViewModel : INotifyPropertyChanged, IDataErrorInfo
     {
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(Source))
+            {
+                ((RelayCommand)AddCommand).RaiseCanExecuteChanged();
+            }
         }
 
         public ObservableCollection<Domain.Model.Image> Images { get; set; }
@@ -62,7 +66,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             _window = window;
 
             ConfirmCommand = new RelayCommand(_ => Close());
-            AddCommand = new RelayCommand(_ => AddImage());
+            AddCommand = new RelayCommand(_ => AddImage(), _ => CanAddImage());
             FocusElementCommand = new RelayCommand(FocusElement);
             CloseCommand = new RelayCommand(_ => Close());
             RemoveCommand = new RelayCommand(_ => Remove());
@@ -76,7 +80,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             {
                 Images.Remove(SelectedImage);
                 _images.Clear();
-                foreach(var im in Images)
+                foreach (var im in Images)
                 {
                     _images.Add(im);
                 }
@@ -133,6 +137,30 @@ namespace BookingApp.WPF.ViewModel.Guide
                 Domain.Model.Image newImage = new Domain.Model.Image(_source, _entityId, _imageResourceType, _userId);
                 Images.Add(newImage);
                 _images.Add(newImage);
+                Source = string.Empty; // Reset the input field
+            }
+        }
+
+        private bool CanAddImage()
+        {
+            return !string.IsNullOrEmpty(Source);
+        }
+
+        public string Error => null;
+
+        public string this[string columnName]
+        {
+            get
+            {
+                string result = null;
+                switch (columnName)
+                {
+                    case nameof(Source):
+                        if (string.IsNullOrWhiteSpace(Source))
+                            result = "Image path is required.";
+                        break;
+                }
+                return result;
             }
         }
     }

@@ -17,15 +17,15 @@ using System.Windows.Controls;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class TourFormViewModel : INotifyPropertyChanged
+    public class TourFormViewModel : INotifyPropertyChanged, IDataErrorInfo
     {
-        private  TourService _tourService;
-        private  CheckpointService _checkpointService;
-        private  ImageService _imageService;
-        private  LocationService _locationService;
-        private  LanguageService _languageService;
-        private  TourInstanceService _tourInstanceService;
-        private  TourRequestSegmentService _tourRequestSegmentService;
+        private TourService _tourService;
+        private CheckpointService _checkpointService;
+        private ImageService _imageService;
+        private LocationService _locationService;
+        private LanguageService _languageService;
+        private TourInstanceService _tourInstanceService;
+        private TourRequestSegmentService _tourRequestSegmentService;
 
         public ICommand SaveTourCommand { get; }
         public ICommand AddCheckpointsCommand { get; }
@@ -58,13 +58,15 @@ namespace BookingApp.WPF.ViewModel.Guide
             Checkpoints = new List<Checkpoint>();
             TourStartDates = new List<TourInstance>();
 
-            SaveTourCommand = new RelayCommand(_ => SaveTour());
+            CheckpointsError = "At least one checkpoint is required.";
+            StartDatesError = "At least one start date is required.";
+
+            SaveTourCommand = new RelayCommand(_ => SaveTour(), _ => CanSaveTour());
             AddCheckpointsCommand = new RelayCommand(_ => AddCheckpoints());
             AddStartDateCommand = new RelayCommand(_ => AddStartDate());
             AddImageCommand = new RelayCommand(_ => AddImage());
             FindBestCommand = new RelayCommand(_ => FindBest());
-            FocusCommand = new RelayCommand (FocusElement);
-            
+            FocusCommand = new RelayCommand(FocusElement);
         }
 
         private void FocusElement(object parameter)
@@ -85,11 +87,14 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
-
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(TourName) || propertyName == nameof(Capacity) || propertyName == nameof(DurationHours) || propertyName == nameof(SelectedLanguage) || propertyName == nameof(SelectedLocation) || propertyName == nameof(Description))
+            {
+                ((RelayCommand)SaveTourCommand).RaiseCanExecuteChanged();
+            }
         }
 
         private string _tourName;
@@ -148,10 +153,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
-        public int TourId
-        {
-            get => _tourId;
-        }
+        public int TourId => _tourId;
 
         private int _capacity;
         public int Capacity
@@ -181,10 +183,37 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
+        private string _checkpointsError;
+        public string CheckpointsError
+        {
+            get => _checkpointsError;
+            set
+            {
+                _checkpointsError = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _startDatesError;
+        public string StartDatesError
+        {
+            get => _startDatesError;
+            set
+            {
+                _startDatesError = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private bool CanSaveTour()
+        {
+            return ValidateFields();
+        }
+
         public bool ValidateFields()
         {
             return _capacity > 0 && !string.IsNullOrEmpty(_tourName) && _durationHours > 0 && _selectedLanguage != null &&
-                   _selectedLocation != null && TourStartDates.Count > 0 && Checkpoints.Count > 0 && !string.IsNullOrEmpty(_description);
+                   _selectedLocation != null && TourStartDates.Count > 0 && Checkpoints.Count > 0;
         }
 
         public void SaveTour()
@@ -218,6 +247,8 @@ namespace BookingApp.WPF.ViewModel.Guide
             {
                 AddStartDate addStartDateWindow = new AddStartDate(TourStartDates, TourId, Capacity, user.Id);
                 addStartDateWindow.ShowDialog();
+                if (TourStartDates.Count() != 0)
+                    StartDatesError = "";
             }
             else
             {
@@ -237,6 +268,8 @@ namespace BookingApp.WPF.ViewModel.Guide
         {
             AddCheckpoint addCheckpointWindow = new AddCheckpoint(Checkpoints, TourId);
             addCheckpointWindow.ShowDialog();
+            if (Checkpoints.Count() != 0)
+                CheckpointsError = "";
         }
 
         private void SaveCheckpoints()
@@ -277,6 +310,52 @@ namespace BookingApp.WPF.ViewModel.Guide
             _locationService = new LocationService(Injector.CreateInstance<ILocationRepository>());
             _imageService = new ImageService(Injector.CreateInstance<IImageRepository>());
             _tourRequestSegmentService = new TourRequestSegmentService(Injector.CreateInstance<ITourRequestSegmentRepository>());
+        }
+
+        public string Error => null;
+
+        public string this[string columnName]
+        {
+            get
+            {
+                string result = null;
+                switch (columnName)
+                {
+                    case nameof(TourName):
+                        if (string.IsNullOrWhiteSpace(TourName))
+                            result = "Tour name is required.";
+                        break;
+                    case nameof(Capacity):
+                        if (Capacity <= 0)
+                            result = "Capacity must be a positive number.";
+                        break;
+                    case nameof(DurationHours):
+                        if (DurationHours <= 0)
+                            result = "Duration hours must be a positive number.";
+                        break;
+                    case nameof(SelectedLanguage):
+                        if (SelectedLanguage == null)
+                            result = "Language is required.";
+                        break;
+                    case nameof(SelectedLocation):
+                        if (SelectedLocation == null)
+                            result = "Location is required.";
+                        break;
+                    case nameof(TourStartDates):
+                        if (TourStartDates.Count() == 0)
+                            StartDatesError = "At least one start date is required.";
+                        else
+                            StartDatesError = "";
+                        break;
+                    case nameof(Checkpoints):
+                        if (Checkpoints.Count() == 0)
+                            CheckpointsError = "At least one checkpoint is required.";
+                        else
+                            CheckpointsError = "";
+                        break;
+                }
+                return result;
+            }
         }
     }
 }

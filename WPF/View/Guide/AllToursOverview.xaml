@@ -32,7 +32,6 @@
                       IsReadOnly="True" SelectionMode="Single" 
                       AutoGenerateColumns="False" Height="200" HeadersVisibility="Column" FontSize="13" Width="750" Background="#F5EFE6">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
                     <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
                     <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="150"/>
                     <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="150"/>

@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guide"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         mc:Ignorable="d"
-        Title="Add Start Date" Height="400" Width="630"
+        Title="Add Start Date" Height="400" Width="640"
         WindowStartupLocation="CenterOwner" Style="{StaticResource GuideWindowStyle}"
         Loaded="Window_Loaded">
 
@@ -29,10 +29,16 @@
 
         <StackPanel Grid.Row="0" Margin="10" Orientation="Horizontal">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Date (Alt + D):" FontWeight="Bold"/>
-            <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate}" Width="120" Height="30"/>
+            <StackPanel>
+                <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Width="120" Height="30"/>
+                <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=dpDate, Mode=OneWay}" Margin="0, 3, 0, 0" HorizontalAlignment="Right"/>
+            </StackPanel>
             <Label Style="{StaticResource GuideLabelStyle}" Content="Time (Alt + T):" FontWeight="Bold" />
-            <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, Mode=TwoWay, PresentationTraceSources.TraceLevel=High}" Height="30" Format="Custom" FormatString="HH:mm" Width="95"/>
-            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddCommand}" Width="126">
+            <StackPanel>
+                <xctk:TimePicker Name="tpTime" Value="{Binding SelectedTime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Height="30" Format="Custom" FormatString="HH:mm" Width="95"/>
+                <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=tpTime, Mode=OneWay}" Margin="0, 3, 0, 0" HorizontalAlignment="Right"/>
+            </StackPanel>
+            <Button Style="{StaticResource GuideButtonStyle}" Command="{Binding AddCommand}" Width="132" Margin="20,0,0,15">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="../../../Resources/Images/Guide/buttons/plus.png" Width="16" Height="16" Margin="0,0,5,0"/>
                     <TextBlock Text="Add (Ctrl + D)"/>
@@ -48,7 +54,7 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Style="{StaticResource GuideButtonStyle}" Name="btnRemove" Margin="0,0,250,0" Command="{Binding RemoveCommand}">
+            <Button Style="{StaticResource GuideButtonStyle}" Name="btnRemove" Margin="0,0,280,0" Command="{Binding RemoveCommand}">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="../../../Resources/Images/Guide/buttons/bin.png" Width="16" Height="16" Margin="0,0,5,0"/>

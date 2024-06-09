@@ -11,7 +11,7 @@ using BookingApp.WPF.View.Guide;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
-    public class AddStartDateViewModel : INotifyPropertyChanged
+    public class AddStartDateViewModel : INotifyPropertyChanged, IDataErrorInfo
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -31,6 +31,10 @@ namespace BookingApp.WPF.ViewModel.Guide
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if (propertyName == nameof(SelectedDate) || propertyName == nameof(SelectedTime))
+            {
+                ((RelayCommand)AddCommand).RaiseCanExecuteChanged();
+            }
         }
 
         private List<TourInstance> _startDates;
@@ -60,12 +64,11 @@ namespace BookingApp.WPF.ViewModel.Guide
             _window = window;
 
             ConfirmCommand = new RelayCommand(_ => Close());
-            AddCommand = new RelayCommand(_ => Add());
+            AddCommand = new RelayCommand(_ => Add(), _ => CanAdd());
             FocusElementCommand = new RelayCommand(FocusElement);
             CloseCommand = new RelayCommand(_ => Close());
             RemoveCommand = new RelayCommand(_ => Remove());
             FocusCommand = new RelayCommand(FocusElement);
-
         }
 
         private void Remove()
@@ -74,7 +77,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             {
                 StartDates.Remove(SelectedStartDate);
                 _startDates.Clear();
-                foreach(var d in StartDates)
+                foreach (var d in StartDates)
                 {
                     _startDates.Add(d);
                 }
@@ -132,8 +135,36 @@ namespace BookingApp.WPF.ViewModel.Guide
 
                 _startDates.Add(newStartDate);
                 StartDates.Add(newStartDate);
+                SelectedDate = null; // Reset fields
+                SelectedTime = DateTime.Now; // Reset fields
             }
-           
+        }
+
+        private bool CanAdd()
+        {
+            return SelectedDate.HasValue && SelectedTime != null;
+        }
+
+        public string Error => null;
+
+        public string this[string columnName]
+        {
+            get
+            {
+                string result = null;
+                switch (columnName)
+                {
+                    case nameof(SelectedDate):
+                        if (!SelectedDate.HasValue)
+                            result = "Date is required.";
+                        break;
+                    case nameof(SelectedTime):
+                        if (SelectedTime == default(DateTime))
+                            result = "Time is required.";
+                        break;
+                }
+                return result;
+            }
         }
     }
 }
