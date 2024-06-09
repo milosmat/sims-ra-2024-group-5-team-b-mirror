@@ -153,7 +153,8 @@ namespace BookingApp.WPF.ViewModel.Guide
                 VisitedCheckpoints.Add(SelectedCheckpoint);
                 NotVisitedCheckpoints.Remove(SelectedCheckpoint);
 
-                _tourInstanceService.UpdateCheckpoint(_tourInstaceId, SelectedCheckpoint.ToString());
+                if(SelectedCheckpoint != null)
+                    _tourInstanceService.UpdateCheckpoint(_tourInstaceId, SelectedCheckpoint.ToString());
 
                 if (NotVisitedCheckpoints.Count() == 0)
                 {
