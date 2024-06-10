@@ -34,6 +34,9 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand FindBestCommand { get; }
         public ICommand FocusCommand { get; }
 
+        public ICommand AddCheckpointsWithoutFocusCommand { get; }
+        public ICommand AddStartDateWithoutFocusCommand { get; }
+
         public List<Location> Locations { get; set; }
         public List<Language> Languages { get; set; }
         public List<Domain.Model.Image> Images { get; set; }
@@ -43,13 +46,14 @@ namespace BookingApp.WPF.ViewModel.Guide
         private int _tourId;
         private User user;
         private readonly TourForm page;
-
-        public TourFormViewModel(User user, TourForm page)
+        GuideMainWindow _mainWindow { get; set; }
+        public TourFormViewModel(User user, TourForm page, GuideMainWindow _mainWindow)
         {
             InitializeServices();
 
             this.user = user;
             this.page = page;
+            this._mainWindow = _mainWindow;
 
             _tourId = _tourService.NextId();
             Languages = _languageService.GetAll();
@@ -62,8 +66,10 @@ namespace BookingApp.WPF.ViewModel.Guide
             StartDatesError = "At least one start date is required.";
 
             SaveTourCommand = new RelayCommand(_ => SaveTour(), _ => CanSaveTour());
-            AddCheckpointsCommand = new RelayCommand(_ => AddCheckpoints());
-            AddStartDateCommand = new RelayCommand(_ => AddStartDate());
+            AddCheckpointsCommand = new RelayCommand(_ => AddCheckpoints(false)); // Normal command
+            AddCheckpointsWithoutFocusCommand = new RelayCommand(_ => AddCheckpoints(true)); // Demo command
+            AddStartDateCommand = new RelayCommand(_ => AddStartDate(false));
+            AddStartDateWithoutFocusCommand = new RelayCommand(_ => AddStartDate(true));
             AddImageCommand = new RelayCommand(_ => AddImage());
             FindBestCommand = new RelayCommand(_ => FindBest());
             FocusCommand = new RelayCommand(FocusElement);
@@ -241,11 +247,14 @@ namespace BookingApp.WPF.ViewModel.Guide
             addImageWindow.ShowDialog();
         }
 
-        public void AddStartDate()
+        public void AddStartDate(bool isDemo = false)
         {
             if (Capacity > 0)
             {
-                AddStartDate addStartDateWindow = new AddStartDate(TourStartDates, TourId, Capacity, user.Id);
+                AddStartDate addStartDateWindow = new AddStartDate(TourStartDates, TourId, Capacity, user.Id, isDemo);
+                if(isDemo)
+                    addStartDateWindow.Show();
+                else
                 addStartDateWindow.ShowDialog();
                 if (TourStartDates.Count() != 0)
                     StartDatesError = "";
@@ -264,9 +273,12 @@ namespace BookingApp.WPF.ViewModel.Guide
             }
         }
 
-        public void AddCheckpoints()
+        private void AddCheckpoints(bool isDemo = false)
         {
-            AddCheckpoint addCheckpointWindow = new AddCheckpoint(Checkpoints, TourId);
+            AddCheckpoint addCheckpointWindow = new AddCheckpoint(Checkpoints, TourId, isDemo, _mainWindow);
+            if(isDemo)
+                addCheckpointWindow.Show();
+            else
             addCheckpointWindow.ShowDialog();
             if (Checkpoints.Count() != 0)
                 CheckpointsError = "";

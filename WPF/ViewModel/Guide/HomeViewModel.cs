@@ -16,6 +16,7 @@ using System.Windows.Controls;
 using System.Windows;
 using System.ComponentModel;
 using BookingApp.DTO;
+using System.Threading;
 
 namespace BookingApp.WPF.ViewModel.Guide
 {
@@ -67,8 +68,6 @@ namespace BookingApp.WPF.ViewModel.Guide
         public ICommand GetReportCommand { get; }
         public ICommand FocusCommand { get; }
 
-
-
         public HomeViewModel(User user, GuideMainWindow mainWindow, Home page)
         {
             InitializeServices();
@@ -84,6 +83,7 @@ namespace BookingApp.WPF.ViewModel.Guide
             GetReportCommand = new RelayCommand(_ => GetReport());
             FocusCommand = new RelayCommand(FocusElement);
         }
+
         private void FocusElement(object parameter)
         {
             if (parameter is string elementName)
@@ -198,7 +198,6 @@ namespace BookingApp.WPF.ViewModel.Guide
                 mainWindow.Close();
             }
         }
-
 
     }
 }

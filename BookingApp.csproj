@@ -42,10 +42,12 @@
 		<None Remove="Resources\Images\Guide\buttons\gallery.png" />
 		<None Remove="Resources\Images\Guide\buttons\log-in.png" />
 		<None Remove="Resources\Images\Guide\buttons\pie-chart.png" />
+		<None Remove="Resources\Images\Guide\buttons\play.png" />
 		<None Remove="Resources\Images\Guide\buttons\plus.png" />
 		<None Remove="Resources\Images\Guide\buttons\race-flag.png" />
 		<None Remove="Resources\Images\Guide\buttons\reward.png" />
 		<None Remove="Resources\Images\Guide\buttons\search.png" />
+		<None Remove="Resources\Images\Guide\buttons\stop.png" />
 		<None Remove="Resources\Images\Guide\buttons\tick.png" />
 		<None Remove="Resources\Images\Guide\buttons\up-arrow.png" />
 		<None Remove="Resources\Images\Guide\buttons\warning.png" />
@@ -165,6 +167,8 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Resource Include="Resources\Images\Guide\background.png" />
+    <Resource Include="Resources\Images\Guide\buttons\play.png" />
+    <Resource Include="Resources\Images\Guide\buttons\stop.png" />
     <Resource Include="Resources\Images\Guide\logo.png" />
     <Resource Include="Resources\Images\Guide\logo_pdf.jpg" />
     <Resource Include="Resources\Images\Guide\page_background.jpg" />

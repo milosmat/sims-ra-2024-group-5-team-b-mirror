@@ -30,7 +30,7 @@
         <StackPanel Grid.Row="0" Margin="10" Orientation="Horizontal">
             <Label Style="{StaticResource GuideLabelStyle}" Content="Date (Alt + D):" FontWeight="Bold"/>
             <StackPanel>
-                <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" Width="120" Height="30"/>
+                <DatePicker Name="dpDate" SelectedDate="{Binding SelectedDate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, Mode=TwoWay}" Width="120" Height="30"/>
                 <TextBlock Foreground="Red" FontSize="10" Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=dpDate, Mode=OneWay}" Margin="0, 3, 0, 0" HorizontalAlignment="Right"/>
             </StackPanel>
             <Label Style="{StaticResource GuideLabelStyle}" Content="Time (Alt + T):" FontWeight="Bold" />

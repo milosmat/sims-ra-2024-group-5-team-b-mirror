@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.Domain.Model;
+using BookingApp.WPF.View.Driver;
 using BookingApp.WPF.ViewModel.Guide;
 
 namespace BookingApp.WPF.View.Guide
@@ -19,17 +20,32 @@ namespace BookingApp.WPF.View.Guide
 
         private AddCheckpointViewModel viewModel;
 
-        public AddCheckpoint(List<Checkpoint> checkpoints, int tourId)
+        private bool isDemo { get; set; }
+        GuideMainWindow _mainWindow { get; set; }
+
+        public AddCheckpoint(List<Checkpoint> checkpoints, int tourId, bool isDemo, GuideMainWindow mainWindow)
         {
             InitializeComponent();
             viewModel = new AddCheckpointViewModel(checkpoints, tourId, this);
             DataContext = viewModel;
+            this.isDemo = isDemo;
+            _mainWindow = mainWindow;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            this.Focus();
-            FocusManager.SetFocusedElement(this, txtName);
+            if (!isDemo)
+            {
+                this.Focus();
+                FocusManager.SetFocusedElement(this, txtName);
+            }
+            else
+            {
+                Dispatcher.InvokeAsync(() =>
+                {
+                    _mainWindow.Focus();
+                }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            }
         }
     }
 }

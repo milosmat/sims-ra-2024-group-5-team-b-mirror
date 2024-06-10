@@ -29,12 +29,12 @@ namespace BookingApp.WPF.View.Guide
             set { SetValue(PageIconProperty, value); }
         }
 
-        public TourForm(User user)
+        public TourForm(User user, GuideMainWindow _mainWindow)
         {
             this.user = user;
 
             InitializeComponent();
-            _viewModel = new TourFormViewModel(user, this);
+            _viewModel = new TourFormViewModel(user, this, _mainWindow);
             DataContext = _viewModel;
             this.PageTitle = "CREATE TOUR";
             this.PageIcon = "../../../Resources/Images/Guide/map.png";
