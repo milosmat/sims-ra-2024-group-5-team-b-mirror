@@ -4,9 +4,7 @@ using BookingApp.Commands;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.DTO;
-using BookingApp.Repository;
 using BookingApp.WPF.View.Guest;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -82,6 +80,10 @@ namespace BookingApp.WPF.ViewModel.Guest
         private void LoadForums()
         {
             Forums = _forumService.GetAll().Select(forum => new ForumDTO(forum)).ToList();
+            foreach(var forum in Forums)
+            {
+                GetCommentNumber(forum);
+            }
         }
 
         private void LoadLocations()
@@ -109,6 +111,18 @@ namespace BookingApp.WPF.ViewModel.Guest
                 // Reset selected forum to allow re-selection of the same item
                 SelectedForum = null;
             }
+        }
+
+        public void GetCommentNumber(ForumDTO forum)
+        {
+            var forumCommentService = new ForumCommentService(Injector.CreateInstance<IForumCommentRepository>());
+            var forumComments = forumCommentService.GetAll().Where(f => f.ForumId == forum.Id);
+            int number = 0;
+            foreach(var comment in forumComments)
+            {
+                number++;
+            }
+            forum.CommentCount = number; // Placeholder for actual logic
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

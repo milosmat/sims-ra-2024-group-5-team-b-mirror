@@ -43,10 +43,17 @@
             </Setter>
         </Style>
     </Page.Resources>
-
     <ScrollViewer VerticalScrollBarVisibility="Visible">
         <Grid>
-            <ListBox x:Name="ReservationsListBox" Margin="0"
+            <Grid.RowDefinitions >
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0"  HorizontalAlignment="Center" VerticalAlignment="Top">
+                <TextBlock Text="Moje rezervacije" FontWeight="Bold" FontSize="24" Foreground="{StaticResource SteelBlueBrush}" Margin="0,12,0,-12"/>
+            </Grid>
+            
+            <ListBox Grid.Row="1" x:Name="ReservationsListBox" Margin="0"
                      ItemsSource="{Binding Reservations}"
                      SelectedItem="{Binding SelectedReservation}"
                      SelectionChanged="ReservationsListBox_SelectionChanged">

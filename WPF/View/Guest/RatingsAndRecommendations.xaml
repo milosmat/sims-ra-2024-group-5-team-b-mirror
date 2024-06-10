@@ -43,7 +43,12 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Visible">
         <Grid>
-            <ListBox x:Name="RatingsListBox" Margin="0" ItemsSource="{Binding ReservationInfos}" SelectedItem="{Binding SelectedReservation}" SelectionChanged="RatingsListBox_SelectionChanged">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Ocene i preporuke" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SteelBlueBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <ListBox Grid.Row="1" x:Name="RatingsListBox" Margin="0" ItemsSource="{Binding ReservationInfos}" SelectedItem="{Binding SelectedReservation}" SelectionChanged="RatingsListBox_SelectionChanged">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid>

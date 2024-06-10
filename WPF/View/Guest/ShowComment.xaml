@@ -40,12 +40,12 @@
                      Height="100" VerticalAlignment="Bottom" Style="{StaticResource FormInput}"
                      Visibility="{Binding NegateCancelled, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=false}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Content="Submit Comment" 
+                <Button Content="Postavi komentar" 
                         Command="{Binding SubmitCommentCommand}"
-                        Margin="5" Width="100" Height="30"
+                        Margin="5" Width="133" Height="30"
                         Style="{StaticResource DefaultButton}"
                         Visibility="{Binding NegateCancelled, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=false}"/>
-                <Button Content="Cancel Forum" 
+                <Button Content="Ugasi forum" 
                         Command="{Binding CancelForumCommand}"
                         Margin="5" Width="100" Height="30"
                         Style="{StaticResource DefaultButton}"

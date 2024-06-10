@@ -1,6 +1,6 @@
-﻿using BookingApp.Application.UseCases;
+﻿using BookingApp.Application;
+using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
-using BookingApp.Application;
 using BookingApp.Domain.RepositoryInterfaces;
 using System;
 using System.Collections.Generic;
@@ -25,6 +25,20 @@ namespace BookingApp.DTO
                     _locationId = value;
                     OnPropertyChanged(nameof(LocationId));
                     Location = GetLocationNameById(_locationId);
+                }
+            }
+        }
+
+        private bool _isUsefull;
+        public bool IsUsefull
+        {
+            get { return _isUsefull; }
+            set
+            {
+                if (_isUsefull != value)
+                {
+                    _isUsefull = value;
+                    OnPropertyChanged(nameof(IsUsefull));
                 }
             }
         }
@@ -57,6 +71,48 @@ namespace BookingApp.DTO
             }
         }
 
+        private int _commentCount;
+        public int CommentCount
+        {
+            get { return _commentCount; }
+            set
+            {
+                if (_commentCount != value)
+                {
+                    _commentCount = value;
+                    OnPropertyChanged(nameof(CommentCount));
+                }
+            }
+        }
+
+        private string _userName;
+        public string UserName
+        {
+            get { return _userName; }
+            set
+            {
+                if (_userName != value)
+                {
+                    _userName = value;
+                    OnPropertyChanged(nameof(UserName));
+                }
+            }
+        }
+
+        private string _userRole;
+        public string UserRole
+        {
+            get { return _userRole; }
+            set
+            {
+                if (_userRole != value)
+                {
+                    _userRole = value;
+                    OnPropertyChanged(nameof(UserRole));
+                }
+            }
+        }
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected virtual void OnPropertyChanged(string name)
@@ -75,6 +131,11 @@ namespace BookingApp.DTO
 
             Id = forum.Id;
             LocationId = forum.LocationId;
+            IsUsefull = forum.IsUsefull;
+            CommentCount = 0;
+            var userService = new UserService(Injector.CreateInstance<IUserRepository>());
+            UserName = userService.GetById(forum.UserId).Username.ToString();
+            UserRole = userService.GetById(forum.UserId).Role.ToString();
 
             Location = GetLocationNameById(LocationId);
         }
@@ -84,6 +145,5 @@ namespace BookingApp.DTO
             var location = _locationService.GetLocationById(locationId);
             return location != null ? $"{location.City}, {location.Country}" : "Unknown Location";
         }
-
     }
 }

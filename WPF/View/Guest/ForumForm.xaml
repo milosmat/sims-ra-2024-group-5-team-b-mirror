@@ -9,6 +9,10 @@
       Title="ForumForm"
       Background="{StaticResource SeasaltBrush}">
 
+    <Page.Resources>
+        <local:UsefulnessToImageConverter x:Key="UsefulnessToImageConverter"/>
+    </Page.Resources>
+
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,6 +21,7 @@
 
         <!-- Header with button -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Text="Forumi" Margin="0,0,750,0" FontWeight="Bold" FontSize="18" Foreground="{StaticResource SteelBlueBrush}"    />
             <Button Content="Dodaj novi forum"
                     Width="120"
                     Margin="0,0,10,0"
@@ -34,38 +39,35 @@
                   Background="{StaticResource SeasaltBrush}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" Padding="5" Margin="5">
+                    <Border BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" Padding="5" Margin="5" Width="900">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="420"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="400"/>
+                                <ColumnDefinition Width="250"/>
                             </Grid.ColumnDefinitions>
 
-                            <Image Source="star_icon.png" Width="20" Height="20" Margin="5"/>
+                            <Image Source="{Binding IsUsefull, Converter={StaticResource UsefulnessToImageConverter}}" Width="20" Height="20" Margin="5"/>
 
-                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Lokacija:" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
                                     <TextBlock Text="{Binding Location}" Margin="5,0" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
                                 </StackPanel>
                             </StackPanel>
 
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="58" Margin="250,15,5,0" Foreground="{StaticResource TextBrush}"/>
-                                    <Image Source="comment_icon.png" Width="20" Height="20" HorizontalAlignment="Right" Margin="0,0,5,0"/>
-                                </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding CommentCount}" Margin="0,0,5,0" Foreground="{StaticResource TextBrush}"/>
+                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\comment.png" Width="20" Height="20" Margin="5,0,0,0"/>
                             </StackPanel>
 
-                            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="user_icon.png" Width="20" Height="20"/>
-                                    <TextBlock Text="Ime korisnika" Margin="255,0,10,0" Foreground="{StaticResource TextBrush}"/>
-                                </StackPanel>
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\user.png" Width="20" Height="20"/>
+                                <TextBlock Text="{Binding UserName}" Margin="5,0" Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock Text="{Binding UserRole}" Margin="5,0" Foreground="{StaticResource TextBrush}"/>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="3" Text="{Binding Comment}" TextWrapping="Wrap" Margin="300,25,5,5" Foreground="{StaticResource TextBrush}"/>
                         </Grid>
                     </Border>
                 </DataTemplate>

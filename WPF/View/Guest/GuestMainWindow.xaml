@@ -20,9 +20,9 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <Button Grid.Column="0" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand">
+        <StackPanel Grid.Column="0" Margin="10" Background="Transparent" Cursor="Hand">
             <Image Source="C:\Users\shomi\Downloads\booking-icon.png" Width="70" Height="30"/>
-        </Button>
+        </StackPanel>
 
         <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Background="{StaticResource SteelBlueBrush}">
             <Button Name="btnShowAccommodations" Content="Prikaz smeštaja" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowAccommodations"/>
@@ -36,8 +36,8 @@
             <Image Source="C:\Users\shomi\Downloads\avatar-icon.png" Width="30" Height="30"/>
             <Button.ContextMenu>
                 <ContextMenu Background="{StaticResource AshGrayBrush}">
-                    <MenuItem Header="Show Ratings" Click="ShowRatings"/>
-                    <MenuItem Header="Super Guest" Click="ShowSuperGuestPage"/>
+                    <MenuItem Header="Prikazi ocene" Click="ShowRatings"/>
+                    <MenuItem Header="Profil" Click="ShowSuperGuestPage"/>
                 </ContextMenu>
             </Button.ContextMenu>
         </Button>
