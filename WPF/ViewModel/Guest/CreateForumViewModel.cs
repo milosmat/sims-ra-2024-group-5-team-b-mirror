@@ -10,18 +10,16 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Navigation;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
     public class CreateForumViewModel : INotifyPropertyChanged
     {
-        private  ForumService _forumService;
-        private  LocationService _locationService;
+        private ForumService _forumService;
+        private LocationService _locationService;
         private ForumCommentService _forumCommentService;
         private AccommodationService _accommodationService;
         private AccommodationReservationService _accommodationReservationService;
-        private NavigationService _navigationService;
         private User _loggedInUser;
 
         private List<LocationDTO> _locations;
@@ -43,6 +41,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             {
                 _selectedLocation = value;
                 OnPropertyChanged(nameof(SelectedLocation));
+                Validate();
             }
         }
 
@@ -54,19 +53,32 @@ namespace BookingApp.WPF.ViewModel.Guest
             {
                 _comment = value;
                 OnPropertyChanged(nameof(Comment));
+                Validate();
+            }
+        }
+
+        private string _errorMessage;
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set
+            {
+                _errorMessage = value;
+                OnPropertyChanged(nameof(ErrorMessage));
             }
         }
 
         public ICommand CreateForumCommand { get; }
+
         private GuestMainWindow _guestMainWindow;
+
         public CreateForumViewModel(User loggedInUser, GuestMainWindow guestMainWindow)
         {
             _loggedInUser = loggedInUser;
             _guestMainWindow = guestMainWindow;
             InitializeServices();
             LoadLocations();
-
-            CreateForumCommand = new RelayCommand(_=>CreateForum());
+            CreateForumCommand = new RelayCommand(_ => CreateForum(), _ => CanCreateForum);
         }
 
         private void InitializeServices()
@@ -85,16 +97,33 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         private void CreateForum()
         {
-            if (SelectedLocation != null && !string.IsNullOrWhiteSpace(Comment))
+            var forum = _forumService.SaveForum(SelectedLocation, _loggedInUser.Id);
+            _forumCommentService.SaveComment(forum, Comment, _accommodationService, _accommodationReservationService);
+            _guestMainWindow.ForumFormOpener();
+        }
+
+        private void Validate()
+        {
+            ErrorMessage = string.Empty;
+            if (SelectedLocation == null)
             {
-                var forum = _forumService.SaveForum(SelectedLocation, _loggedInUser.Id);
-                _forumCommentService.SaveComment(forum, Comment, _accommodationService, _accommodationReservationService);
-                MessageBox.Show("Forum successfully created!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                _guestMainWindow.ForumFormOpener();
+                ErrorMessage += "Morate izabrati lokaciju.\n";
             }
-            else
+            if (string.IsNullOrWhiteSpace(Comment))
             {
-                MessageBox.Show("Please select a location and enter a comment.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                ErrorMessage += "Morate ostaviti komentar.";
+            }
+            CanCreateForum = string.IsNullOrEmpty(ErrorMessage);
+        }
+
+        private bool _canCreateForum;
+        public bool CanCreateForum
+        {
+            get => _canCreateForum;
+            set
+            {
+                _canCreateForum = value;
+                OnPropertyChanged(nameof(CanCreateForum));
             }
         }
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.Application.UseCases;
@@ -20,7 +21,7 @@ namespace BookingApp.WPF.ViewModel.Guest
         private ReservationModificationRequestService _modificationRequestService;
         private User _guest;
         private GuestMainWindow _guestMainWindow;
-
+        public SingleImagePathConverter SingleImagePathConverter;
         public List<ReservationDisplayDTO> ReservationInfos { get; set; }
 
         public ICommand RateCommand { get; }
@@ -33,7 +34,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             _guestMainWindow = guestMainWindow;
             InitializeServices();
             LoadReservations();
-
+            SingleImagePathConverter = new SingleImagePathConverter();
             RateCommand = new RelayCommand(param => Rate(param as ReservationDisplayDTO));
         }
 
@@ -58,24 +59,28 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         public void Rate(ReservationDisplayDTO reservationDto)
         {
+            if (!CanRate(reservationDto))
+            {
+                return;
+            }
+            _guestMainWindow.RateFormOpener(reservationDto.Reservation);
+        }
+
+        private bool CanRate(ReservationDisplayDTO reservationDto)
+        {
             if ((DateTime.Now - reservationDto.Reservation.EndDate).TotalDays > 5)
             {
-                MessageBox.Show("Reservation cannot be rated because more than 5 days have passed since the end of the stay.");
-                return;
+                return false;
             }
-            else if (reservationDto.Reservation.EndDate > DateTime.Now)
+            if (reservationDto.Reservation.EndDate > DateTime.Now)
             {
-                MessageBox.Show("Reservation cannot be rated because reservation did not end.");
+                return false;
             }
-            else if (reservationDto.Reservation.IsAccommodationAndOwnerRated)
+            if (reservationDto.Reservation.IsAccommodationAndOwnerRated)
             {
-                MessageBox.Show("You have already rated the accommodation!");
-                return;
+                return false;
             }
-            else
-            {
-                _guestMainWindow.RateFormOpener(reservationDto.Reservation);
-            }
+            return true;
         }
     }
 }

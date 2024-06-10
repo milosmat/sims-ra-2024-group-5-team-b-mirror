@@ -18,7 +18,7 @@ namespace BookingApp.Domain.Model
         public int MaxGuests { get; set; }
         public int MinReservations { get; set; }
         public int CancelThershold { get; set; }
-        public List<int> ImageIds;
+        public List<int> ImageIds { get; set; }
         public int OwnerId;
 
         public Accommodation()

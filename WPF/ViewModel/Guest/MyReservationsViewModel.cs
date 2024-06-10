@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Windows;
 using System.Windows.Input;
 using BookingApp.Application.UseCases;
 using BookingApp.Domain.Model;
@@ -10,6 +9,7 @@ using BookingApp.WPF.View.Guest;
 using BookingApp.Application;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Commands;
+using MaterialDesignThemes.Wpf;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
@@ -20,21 +20,23 @@ namespace BookingApp.WPF.ViewModel.Guest
         private ReservationModificationRequestService _modificationRequestService;
         private User _guest;
         private GuestMainWindow _guestMainWindow;
-
+        public SingleImagePathConverter _imagePathConverter;
         public List<ReservationDisplayDTO> ReservationInfos { get; set; }
+        private readonly SnackbarMessageQueue _messageQueue;
 
         public ICommand RequestModificationCommand { get; }
         public ICommand CancelReservationCommand { get; }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public MyReservationsViewModel(User guest, GuestMainWindow guestMainWindow)
+        public MyReservationsViewModel(User guest, GuestMainWindow guestMainWindow, SnackbarMessageQueue messageQueue)
         {
             _guest = guest;
             _guestMainWindow = guestMainWindow;
+            _messageQueue = messageQueue;
             InitializeServices();
             LoadReservations();
-
+            _imagePathConverter = new SingleImagePathConverter();
             RequestModificationCommand = new RelayCommand(param => RequestModification(param as ReservationDisplayDTO));
             CancelReservationCommand = new RelayCommand(param => CancelReservation(param as ReservationDisplayDTO));
         }
@@ -69,7 +71,7 @@ namespace BookingApp.WPF.ViewModel.Guest
         {
             if (reservationDto.StartDate < DateTime.Now)
             {
-                MessageBox.Show("Reservation has already started.");
+                _messageQueue.Enqueue("Reservation has already started."); // Koristite Snackbar za prikaz poruke
             }
             else
             {
@@ -82,5 +84,9 @@ namespace BookingApp.WPF.ViewModel.Guest
             _guestMainWindow.CancelReservationOpener(reservationDto.Reservation, _accommodationService.GetById(reservationDto.Reservation.AccommodationId));
         }
 
+        public void NavigateToAccommodationReservationForm(ReservationDisplayDTO reservationDto)
+        {
+            _guestMainWindow.AccommodationReservationFormOpener(reservationDto.Accommodation, _guest);
+        }
     }
 }

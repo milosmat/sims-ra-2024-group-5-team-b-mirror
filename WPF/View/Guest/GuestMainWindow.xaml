@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
         mc:Ignorable="d"
         Title="GuestMainWindow" Width="1000" Height="540"
@@ -13,19 +14,16 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Definisanje kolona za ikonice i meni -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Leva ikonica -->
         <Button Grid.Column="0" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand">
             <Image Source="C:\Users\shomi\Downloads\booking-icon.png" Width="70" Height="30"/>
         </Button>
 
-        <!-- Gornji meni sa linkovima -->
         <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Background="{StaticResource SteelBlueBrush}">
             <Button Name="btnShowAccommodations" Content="Prikaz smeštaja" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowAccommodations"/>
             <Button Name="btnShowReservations" Content="Moje rezervacije" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowMyReservations"/>
@@ -34,7 +32,6 @@
             <Button Name="btnShowForum" Content="Forum" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" Foreground="{StaticResource SeasaltBrush}" Click="ShowForum"/>
         </StackPanel>
 
-        <!-- Desna ikonica -->
         <Button Grid.Column="2" Margin="10" BorderThickness="0" Background="Transparent" Cursor="Hand" PreviewMouseLeftButtonDown="ShowContextMenu">
             <Image Source="C:\Users\shomi\Downloads\avatar-icon.png" Width="30" Height="30"/>
             <Button.ContextMenu>
@@ -46,5 +43,8 @@
         </Button>
 
         <Frame x:Name="ContentFrame" Grid.Row="1" Grid.ColumnSpan="3"/>
+
+        <!-- Dodavanje Snackbar elementa -->
+        <materialDesign:Snackbar x:Name="MainSnackbar" Grid.RowSpan="2" Grid.ColumnSpan="3" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
     </Grid>
 </Window>

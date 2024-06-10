@@ -18,7 +18,7 @@ namespace BookingApp.WPF.ViewModel.Guest
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-
+        public SingleImagePathConverter SingleImagePathConverter;
         public Accommodation Accommodation { get; private set; }
         public User Guest { get; private set; }
         private DateTime StartDate { get; }
@@ -30,8 +30,10 @@ namespace BookingApp.WPF.ViewModel.Guest
         public ObservableCollection<DateRangeViewModel> AvailableDates { get; }
 
         public ICommand ReserveCommand { get; }
-
+        public ICommand NavigateToAccommodationReservationFormCommand { get; }
         private string _selectedDateRange;
+        private object _guestMainWindow;
+
         public string SelectedDateRange
         {
             get => _selectedDateRange;
@@ -47,13 +49,13 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         public AvailableDatesViewModel(Accommodation accommodation, User guest, DateTime startDate, DateTime endDate, int days, GuestMainWindow guestMainWindow)
         {
-            Accommodation = accommodation;
+            Accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));
             Guest = guest;
             StartDate = startDate;
             EndDate = endDate;
             Days = days;
             GuestMainWindow = guestMainWindow;
-
+            SingleImagePathConverter = new SingleImagePathConverter();
             var accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>());
             ReservationService = new AccommodationReservationService(accommodationService, Injector.CreateInstance<IAccommodationReservationRepository>());
 
@@ -61,6 +63,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             GenerateDateRanges();
 
             ReserveCommand = new RelayCommand(ReserveAccommodation, CanReserve);
+            NavigateToAccommodationReservationFormCommand = new RelayCommand(NavigateToAccommodationReservationForm);
         }
 
         private void GenerateDateRanges()
@@ -98,9 +101,12 @@ namespace BookingApp.WPF.ViewModel.Guest
         {
             if (!string.IsNullOrEmpty(SelectedDateRange))
             {
-                MessageBox.Show($"You have selected dates: {SelectedDateRange}. Proceeding with reservation.");
                 GuestMainWindow.ReservationConfirmationOpener(Accommodation, Guest.Id, SelectedDateRange, Days, Accommodation.MaxGuests);
             }
+        }
+        private void NavigateToAccommodationReservationForm(object parameter)
+        {
+            GuestMainWindow.AccommodationReservationFormOpener(Accommodation, Guest);
         }
     }
 }

@@ -4,12 +4,28 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
-      mc:Ignorable="d" 
-      d:DesignHeight="400" d:DesignWidth="600"
-      Title="Available Dates">
+      Title="Available Dates"
+      Background="{StaticResource SeasaltBrush}">
 
     <Page.Resources>
-        <local:BooleanToBrushConverter x:Key="BooleanToBrushConverter" TrueBrush="LightBlue" FalseBrush="White"/>
+        <local:BooleanToBrushConverter x:Key="BooleanToBrushConverter" TrueBrush="{StaticResource PaleAzureBrush}" FalseBrush="{StaticResource SeasaltBrush}"/>
+        <local:SingleImagePathConverter x:Key="SingleImagePathConverter" />
+        <local:LocationConverter x:Key="LocationConverter" />
+
+        <!-- Style for the hover effect on the card -->
+        <Style x:Key="HoverCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SeasaltBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="5" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PaleAzureBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Page.Resources>
 
     <Grid Margin="10">
@@ -20,29 +36,44 @@
         </Grid.RowDefinitions>
 
         <!-- Details about the accommodation -->
-        <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="5">
-            <StackPanel Orientation="Horizontal" Margin="10">
-                <Image Source="{Binding Accommodation.ImageUrl}" Width="150" Height="150" Margin="5"/>
-                <StackPanel Orientation="Vertical" Margin="10">
-                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="20" FontWeight="Bold" Margin="5"/>
-                    <TextBlock Text="{Binding Accommodation.Location}" Margin="5"/>
-                    <TextBlock Text="{Binding Accommodation.Type}" Margin="5"/>
-                    <StackPanel Orientation="Horizontal" Margin="5">
-                        <TextBlock Text="Ocene: " FontWeight="Bold"/>
-                        <TextBlock Text="{Binding Accommodation.Rating}"/>
+        <Border Grid.Row="0" Style="{StaticResource HoverCardStyle}">
+            <Button  Command="{Binding NavigateToAccommodationReservationFormCommand}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="350"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Image Source="{Binding Accommodation, Converter={StaticResource SingleImagePathConverter}}" Height="170" Margin="10" Grid.Column="0" HorizontalAlignment="Left"/>
+                    <StackPanel Orientation="Vertical" Margin="10,0,10,0" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <TextBlock Text="{Binding Accommodation.Name}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Image Source="pack://application:,,,/Resources/Images/Guest/location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                            <TextBlock Text="{Binding Accommodation.LocationId, Converter={StaticResource LocationConverter}}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Image Source="pack://application:,,,/Resources/Images/Guest/home.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                            <TextBlock Text="{Binding Accommodation.Type}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Image Source="pack://application:,,,/Resources/Images/Guest/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                            <TextBlock Text="Minimalni broj dana: " FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                            <TextBlock Text="{Binding Accommodation.MinReservations}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Image Source="pack://application:,,,/Resources/Images/Guest/group.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                            <TextBlock Text="Kapacitet: " FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                            <TextBlock Text="{Binding Accommodation.MaxGuests}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                        </StackPanel>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="5">
-                        <Image Source="wifi_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                        <Image Source="car_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                        <Image Source="parking_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                    </StackPanel>
-                </StackPanel>
-            </StackPanel>
+                </Grid>
+            </Button>
         </Border>
 
         <!-- Available date ranges -->
         <StackPanel Grid.Row="1" Orientation="Vertical" Margin="10">
-            <TextBlock Text="Molimo izaberite neke od drugih slobodnih datuma:" FontWeight="Bold" FontSize="16" Margin="5"/>
+            <TextBlock Text="Molimo izaberite neke od slobodnih datuma:" FontWeight="Bold" FontSize="16" Margin="5" Foreground="{StaticResource TextBrush}"/>
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="5">
                 <StackPanel Orientation="Horizontal">
                     <ItemsControl ItemsSource="{Binding AvailableDates}">
@@ -53,10 +84,10 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="5" Padding="10" 
+                                <Border Style="{StaticResource HoverCardStyle}"
                                         Background="{Binding IsSelected, Converter={StaticResource BooleanToBrushConverter}}">
                                     <StackPanel>
-                                        <TextBlock Text="{Binding DateRange}" Margin="5" MouseDown="DateCard_MouseDown"/>
+                                        <TextBlock Text="{Binding DateRange}" Margin="5" Foreground="{StaticResource TextBrush}" MouseDown="DateCard_MouseDown"/>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
@@ -67,6 +98,6 @@
         </StackPanel>
 
         <!-- Reserve button -->
-        <Button Grid.Row="2" Content="Rezervisi odmah!" Command="{Binding ReserveCommand}" Margin="10" HorizontalAlignment="Center" Padding="10"/>
+        <Button Grid.Row="2" Content="Rezervisi odmah!" Command="{Binding ReserveCommand}" Margin="0,10,0,10" HorizontalAlignment="Center" Padding="10" Width="150" Height="30" Style="{StaticResource DefaultButton}"/>
     </Grid>
 </Page>

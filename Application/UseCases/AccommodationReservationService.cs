@@ -204,12 +204,12 @@ namespace BookingApp.Application.UseCases
                 if (!reservation.IsCancelled)
                 {
                     var accommodation = accommodationService.GetById(reservation.AccommodationId);
-                    var accommodationName = accommodation != null ? accommodation.Name : "Unknown";
+                    //var accommodationName = accommodation != null ? accommodation.Name : "Unknown";
 
                     var modificationRequest = modificationService.GetByReservationId(reservation.Id);
 
                     var reservationDto = new ReservationDisplayDTO(
-                        accommodationName, reservation.StartDate, reservation.EndDate,
+                        accommodation, reservation.StartDate, reservation.EndDate,
                         reservation, modificationRequest?.OwnerComment ?? "",
                         modificationRequest?.Status.ToString() ?? "");
 

@@ -38,5 +38,6 @@ namespace BookingApp.Domain.Model
         {
             return $"{City}, {Country}";
         }
+        public string DisplayName => $"{City}, {Country}";
     }
 }

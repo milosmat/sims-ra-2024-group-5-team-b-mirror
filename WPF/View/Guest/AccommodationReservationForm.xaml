@@ -5,55 +5,89 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:sys="clr-namespace:System;assembly=mscorlib"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
-      mc:Ignorable="d"
-      d:DesignHeight="400" d:DesignWidth="500"
       Background="{StaticResource SeasaltBrush}">
     <Page.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/GuestStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <local:LocationConverter x:Key="LocationConverter" />
+            <local:AccommodationTypeConverter x:Key="TypeConverter" />
+            <local:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
         </ResourceDictionary>
     </Page.Resources>
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <!-- Left side with accommodation details -->
-        <StackPanel Grid.Column="0" Width="250" Margin="10">
-            <TextBlock Text="Unesite opseg datuma u kojima želite da budete u smeštaju:" Margin="5" Style="{StaticResource HeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-            <DatePicker x:Name="StartDatePicker" SelectedDate="{Binding StartDate}" Margin="5" Style="{StaticResource FormInput}"/>
-            <DatePicker x:Name="EndDatePicker" SelectedDate="{Binding EndDate}" Margin="5" Style="{StaticResource FormInput}"/>
-            <TextBlock Text="Enter the number of days for staying:" Margin="5" Style="{StaticResource HeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-            <TextBox x:Name="NumberOfDaysTextBox" Text="{Binding Days}" IsEnabled="True" Margin="5" Style="{StaticResource FormInput}"/>
-            <Button x:Name="AvailabilityButton" Content="Check availability" Command="{Binding CheckAvailabilityCommand}" Margin="5" Style="{StaticResource DefaultButton}"/>
-        </StackPanel>
-
-        <!-- Right side with reservation details -->
-        <StackPanel Grid.Column="1" Margin="10">
-            <TextBlock Text="{Binding Accommodation.Name}" FontSize="16" FontWeight="Bold" Margin="5" Style="{StaticResource HeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-            <TextBlock Text="{Binding Accommodation.Location}" Margin="5" Style="{StaticResource HeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-            <TextBlock Text="Images:" FontWeight="Bold" Margin="5" Style="{StaticResource ItemHeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-            <ScrollViewer Height="200" Margin="5">
-                <StackPanel Orientation="Horizontal">
-                    <!-- Assuming Accommodation.Images is a collection of image URIs -->
-                    <ItemsControl ItemsSource="{Binding Accommodation.Images}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Image Source="{Binding}" Width="100" Height="100" Margin="5"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+            <!-- Leva strana sa detaljima smeštaja -->
+            <Border Grid.Column="0" Margin="10,15,0,120" Padding="10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource SteelBlueBrush}">
+                <StackPanel Width="250">
+                    <TextBlock Text="Unesite opseg datuma u kojima želite da budete u smeštaju:" Margin="5" FontSize="16" TextWrapping="Wrap" FontWeight="Bold" Foreground="{StaticResource BackgroundBrush}"/>
+                    <DatePicker x:Name="StartDatePicker" SelectedDate="{Binding StartDate}" Margin="5"/>
+                    <DatePicker x:Name="EndDatePicker" SelectedDate="{Binding EndDate}" Margin="5"/>
+                    <TextBlock Text="Unesite broj dana boravka:" Margin="5" FontSize="16" FontWeight="Bold" Foreground="{StaticResource BackgroundBrush}"/>
+                    <TextBox x:Name="NumberOfDaysTextBox" Text="{Binding DaysString, UpdateSourceTrigger=PropertyChanged}" IsEnabled="True" Margin="5" Style="{StaticResource FormInput}"/>
+                    <TextBlock Foreground="Red" FontSize="12" Text="{Binding DaysError}" Visibility="{Binding DaysError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="200" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                    <Button x:Name="AvailabilityButton" Content="Proveri dostupnost" Command="{Binding CheckAvailabilityCommand}" Margin="5" Style="{StaticResource DefaultButton}" Width="160" Height="35" IsEnabled="{Binding CanCheckAvailability}"/>
                 </StackPanel>
-            </ScrollViewer>
-            <TextBlock Text="Description:" FontWeight="Bold" Margin="5" Style="{StaticResource ItemHeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-            <TextBlock Text="{Binding Accommodation.Description}" TextWrapping="Wrap" Margin="5" Style="{StaticResource HeaderTextStyle}" Foreground="{StaticResource TextBrush}"/>
-        </StackPanel>
-    </Grid>
+            </Border>
+
+            <!-- Desna strana sa detaljima rezervacije -->
+            <StackPanel Grid.Column="1" Margin="10">
+                <TextBlock Text="{Binding Accommodation.Name}" FontSize="18" FontWeight="Bold" Margin="5" Foreground="{StaticResource TextBrush}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Margin="5">
+                        <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding Accommodation.LocationId, Converter={StaticResource LocationConverter}}" FontSize="16" Foreground="{StaticResource TextBrush}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" Margin="5">
+                        <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\home.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding Accommodation.Type, Converter={StaticResource TypeConverter}}" FontSize="16" Foreground="{StaticResource TextBrush}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="1" Margin="170,0,0,0">
+                        <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock FontSize="14" Foreground="{StaticResource TextBrush}">
+                            <Run Text="Minimalni broj dana: "/>
+                            <Run Text="{Binding Accommodation.MinReservations}"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="1" Margin="170,0,0,0">
+                        <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\group.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock FontSize="14" Foreground="{StaticResource TextBrush}">
+                            <Run Text="Kapacitet: "/>
+                            <Run Text="{Binding Accommodation.MaxGuests}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Slike:" FontWeight="Bold" Margin="5" FontSize="14" Foreground="{StaticResource TextBrush}"/>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                    <Image Source="{Binding CurrentImage}" Height="200" Margin="5"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="←" Command="{Binding PreviousImageCommand}" Margin="5" Width="50" Height="30" FontSize="14" Style="{StaticResource DefaultButton}"/>
+                        <Button Content="→" Command="{Binding NextImageCommand}" Margin="5" Width="50" Height="30" FontSize="14" Style="{StaticResource DefaultButton}"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </Page>

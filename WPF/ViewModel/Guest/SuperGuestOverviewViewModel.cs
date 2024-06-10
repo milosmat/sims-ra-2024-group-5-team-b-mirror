@@ -12,6 +12,10 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using BookingApp.Commands;
 using System.Windows;
+using BookingApp.DTO;
+using System.Collections.Generic;
+using BookingApp.WPF.View.Guest;
+using System.Globalization;
 
 namespace BookingApp.WPF.ViewModel.Guest
 {
@@ -194,7 +198,7 @@ namespace BookingApp.WPF.ViewModel.Guest
                 .ToDictionary(x => x.Month, x => x.Count);
 
             // Ensure that all months are represented
-            MonthLabels = new[] { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec" };
+            MonthLabels = new[] { "Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec" };
 
             YearlyReservationsSeries = new SeriesCollection
             {
@@ -234,10 +238,52 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         private void DownloadReport(object obj)
         {
-            // Implementacija preuzimanja izveštaja
-            MessageBox.Show("Izveštaj o ocenama je preuzet.");
-        }
+            // Popunite period i logoPath odgovarajućim vrednostima
+            string period = "01.01.2024 - 31.12.2024";
+            string logoPath = "path_to_logo_image.png"; // Zamijenite stvarnom putanjom do logo slike
 
+            // Koristimo LoadRatings metodu da napunimo DTO
+            var loggedInGuest = LoggedInGuest; // Zamijenite stvarnim prijavljenim gostom
+            var ratingsDTOs = _ratingService.LoadRatings(loggedInGuest);
+
+            List<AccommodationReservation> reservations = _reservationService.GetAll();
+            var _accommodationService = new AccommodationService(Injector.CreateInstance<IAccommodationRepository>());
+            List<Accommodation> accommodations = _accommodationService.GetAll(); // Pretpostavljam da imate ovu metodu u servisu
+            List<GuestRating> allRatings = _ratingService.GetAll(); // Pretpostavljam da imate ovu metodu u servisu
+            List<GuestRatingReportDTO> ratings = new List<GuestRatingReportDTO>();
+            var userService = new UserService(Injector.CreateInstance<IUserRepository>());
+            AccommodationTypeConverter typeConverter = new AccommodationTypeConverter();
+            LocationConverter locationConverter = new LocationConverter();
+            foreach (var reservation in reservations)
+            {
+                if (reservation.IsRated && reservation.IsAccommodationAndOwnerRated && reservation.GuestId == loggedInGuest.Id)
+                {
+                    var rating = allRatings.Find(r => r.AccommodationReservationId == reservation.Id);
+                    var accommodation = accommodations.Find(a => a.AccommodationId == reservation.AccommodationId);
+                    if (rating != null && accommodation != null)
+                    {
+                        var owner = userService.GetById(accommodation.OwnerId).Username; // Pretpostavljam da objekat Owner ima svojstvo Name
+                        var ratingDTO = new GuestRatingReportDTO(
+                            loggedInGuest.Username,
+                            rating.Cleanliness,
+                            rating.RulesRespect,
+                            rating.Comment,
+                            accommodation.Name,
+                            locationConverter.Convert(accommodation.LocationId, typeof(string), null, CultureInfo.CurrentCulture).ToString(),
+                            typeConverter.Convert(accommodation.Type, typeof(string), null, CultureInfo.CurrentCulture).ToString(),
+                            owner,
+                            reservation.StartDate,
+                            reservation.EndDate
+                        );
+                        ratings.Add(ratingDTO);
+                    }
+                }
+            }
+
+            PDFGuestRatingsReportGenerator reportGenerator = new PDFGuestRatingsReportGenerator();
+            reportGenerator.GenerateAndSavePdf(ratings, period, logoPath);
+
+        }
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {

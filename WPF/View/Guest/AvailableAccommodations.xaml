@@ -7,31 +7,70 @@
       mc:Ignorable="d"
       Title="Available Accommodations"
       Background="{StaticResource SeasaltBrush}">
+    <Page.Resources>
+        <local:SingleImagePathConverter x:Key="SingleImagePathConverter" />
+        <local:LocationConverter x:Key="LocationConverter" />
+        <local:AccommodationTypeConverter x:Key="AccommodationTypeConverter"/>
+    </Page.Resources>
     <Grid Margin="20">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding AvailableAccommodations}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Button Command="{Binding DataContext.SelectAccommodationCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Style="{StaticResource DefaultButton}">
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="5" Margin="5">
-                                <StackPanel Orientation="Horizontal" Margin="10">
-                                    <Image Source="{Binding Image}" Width="100" Height="100" Margin="5"/>
-                                    <StackPanel Orientation="Vertical" Margin="10">
-                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
-                                        <TextBlock Text="{Binding Location}" Foreground="{StaticResource TextBrush}"/>
-                                        <TextBlock Text="{Binding Type}" Foreground="{StaticResource TextBrush}"/>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Ocene: " FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
-                                            <TextBlock Text="{Binding Rating}" Foreground="{StaticResource TextBrush}"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Image Source="wifi_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                                            <Image Source="car_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                                            <Image Source="parking_icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
+                        <Button Command="{Binding DataContext.SelectAccommodationCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Padding="10">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="350"/>
+                                                            <ColumnDefinition Width="500"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Image Source="{Binding ., Converter={StaticResource SingleImagePathConverter}}" Height="200" Margin="10" Grid.Column="0" HorizontalAlignment="Left"/>
+                                                        <StackPanel Orientation="Vertical" Margin="10,0,10,0" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                                <TextBlock Text="{Binding Name}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="Lokacija: " FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                                                <TextBlock Text="{Binding LocationId, Converter={StaticResource LocationConverter}}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\home.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="Tip: " FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                                                <TextBlock Text="{Binding Type, Converter={StaticResource AccommodationTypeConverter}}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="Minimalni broj dana: " FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                                                <TextBlock Text="{Binding MinReservations}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" Margin="5">
+                                                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\group.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="Kapacitet: " FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                                                <TextBlock Text="{Binding MaxGuests}" FontSize="18" Foreground="{StaticResource TextBrush}"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PaleAzureBrush}"/>
+                                            <Setter Property="BorderBrush" Value="{StaticResource SteelBlueBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                         </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

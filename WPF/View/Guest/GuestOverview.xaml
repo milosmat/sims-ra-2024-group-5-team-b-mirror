@@ -3,13 +3,16 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      xmlns:local="clr-namespace:BookingApp.WPF.View.Guest" 
+      xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
       xmlns:sys="clr-namespace:System;assembly=System.Runtime"
-      mc:Ignorable="d"
       Title="GuestOverview"
       Background="{StaticResource SeasaltBrush}">
+
     <Page.Resources>
         <local:LocationConverter x:Key="LocationConverter" />
+        <local:SingleImagePathConverter x:Key="SingleImagePathConverter" />
+        <local:AccommodationTypeConverter x:Key="AccommodationTypeConverter" />
+        <local:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
 
         <!-- Style za TextBox sa placeholder tekstom -->
         <Style x:Key="PlaceholderTextBoxStyle" TargetType="TextBox">
@@ -45,24 +48,50 @@
 
         <!-- Definišemo template za prikaz smeštaja -->
         <DataTemplate x:Key="AccommodationTemplate">
-            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="5" Margin="5" Padding="10">
-                <StackPanel>
-                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Margin="0,0,0,5" Foreground="{StaticResource TextBrush}"/>
-                    <TextBlock Text="{Binding Location, Converter={StaticResource LocationConverter}}" Margin="0,0,0,5" Foreground="{StaticResource TextBrush}"/>
-                    <TextBlock Text="{Binding Type}" Margin="0,0,0,5" Foreground="{StaticResource TextBrush}"/>
-                    <TextBlock Margin="0,0,0,5" Foreground="{StaticResource TextBrush}">
-                        <Run Text="Capacity: "/>
-                        <Run Text="{Binding MaxGuests}"/>
-                    </TextBlock>
-                    <TextBlock Margin="0,0,0,5" Foreground="{StaticResource TextBrush}">
-                        <Run Text="Min days: "/>
-                        <Run Text="{Binding MinReservations}"/>
-                    </TextBlock>
-                    <Button Content="Reserve accommodation" Command="{Binding DataContext.ReserveCommand, RelativeSource={RelativeSource AncestorType=Page}}" CommandParameter="{Binding}" Style="{StaticResource DefaultButton}"/>
-                </StackPanel>
-            </Border>
+            <Button Command="{Binding DataContext.ReserveCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                    CommandParameter="{Binding}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    Background="Transparent"
+                    BorderBrush="Transparent">
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="5" Margin="5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- Binding za prikaz jedne slike -->
+                        <Image Source="{Binding ., Converter={StaticResource SingleImagePathConverter}}" Width="150" Height="100" Margin="0,0,10,0" Grid.Column="0"/>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Margin="0,0,0,5" Foreground="{StaticResource TextBrush}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                <TextBlock Text="{Binding LocationId, Converter={StaticResource LocationConverter}}" Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\home.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                <TextBlock Text="{Binding Type, Converter={StaticResource AccommodationTypeConverter}}" Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\group.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                <TextBlock Foreground="{StaticResource TextBrush}">
+                                    <Run Text="Kapacitet: "/>
+                                    <Run Text="{Binding MaxGuests}"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                <TextBlock Foreground="{StaticResource TextBrush}">
+                                    <Run Text="Minimalni broj dana: "/>
+                                    <Run Text="{Binding MinReservations}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Button>
         </DataTemplate>
     </Page.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -80,25 +109,40 @@
         <!-- Header sa pretragom -->
         <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="10" HorizontalAlignment="Center" Background="{StaticResource SteelBlueBrush}">
             <Label Content="Naziv:" Foreground="{StaticResource SeasaltBrush}"/>
-            <TextBox x:Name="NameTextBox" Width="100" Margin="5" Text="{Binding Path=NameText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Naziv:"/>
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBox x:Name="NameTextBox" Width="100" Text="{Binding Path=NameText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Naziv:"/>
+                <TextBlock Foreground="Red" FontSize="12" Text="{Binding NameTextError}" Visibility="{Binding NameTextError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="100" TextWrapping="Wrap"/>
+            </StackPanel>
             <Label Content="Lokacija:" Foreground="{StaticResource SeasaltBrush}"/>
-            <ComboBox ItemsSource="{Binding locations}" SelectedItem="{Binding Path=SelectedLocation, UpdateSourceTrigger=PropertyChanged}" Width="110" Margin="5" Tag="Lokacija:" Style="{StaticResource PlaceholderComboBoxStyle}"/>
+            <ComboBox ItemsSource="{Binding Locations}" 
+                  SelectedItem="{Binding Path=SelectedLocation, UpdateSourceTrigger=PropertyChanged}" 
+                  DisplayMemberPath="DisplayName" 
+                  Width="120" 
+                  Height="20" 
+                  VerticalAlignment="Top" 
+                  Margin="5" />
             <Label Content="Tip:" Foreground="{StaticResource SeasaltBrush}"/>
-            <StackPanel Orientation="Horizontal" Margin="5">
+            <StackPanel Orientation="Horizontal" Margin="5" Height="20" VerticalAlignment="Top">
                 <ToggleButton x:Name="TypeToggleButton" Content="▼" Width="20" VerticalContentAlignment="Center" Click="TypeToggleButton_Click"/>
                 <Popup x:Name="TypePopup" StaysOpen="False" Placement="Bottom" PlacementTarget="{Binding ElementName=TypeToggleButton}">
                     <ListBox Width="150">
-                        <CheckBox Content="Apartment" Command="{Binding ToggleTypeCommand}" CommandParameter="Apartment"/>
-                        <CheckBox Content="House" Command="{Binding ToggleTypeCommand}" CommandParameter="House"/>
-                        <CheckBox Content="Cottage" Command="{Binding ToggleTypeCommand}" CommandParameter="Cottage"/>
+                        <CheckBox Content="Apartman" Command="{Binding ToggleTypeCommand}" CommandParameter="Apartment"/>
+                        <CheckBox Content="Kuća" Command="{Binding ToggleTypeCommand}" CommandParameter="House"/>
+                        <CheckBox Content="Vikendica" Command="{Binding ToggleTypeCommand}" CommandParameter="Cottage"/>
                     </ListBox>
                 </Popup>
             </StackPanel>
             <Label Content="Broj gostiju:" Foreground="{StaticResource SeasaltBrush}"/>
-            <TextBox x:Name="GuestsTextBox" Width="50" Margin="5" Text="{Binding Path=GuestsText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Broj gostiju:"/>
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBox x:Name="GuestsTextBox" Width="100" Text="{Binding Path=GuestsText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Broj gostiju:"/>
+                <TextBlock Foreground="Red" FontSize="12" Text="{Binding GuestsTextError}" Visibility="{Binding GuestsTextError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="100" TextWrapping="Wrap"/>
+            </StackPanel>
             <Label Content="Broj dana:" Foreground="{StaticResource SeasaltBrush}"/>
-            <TextBox x:Name="DaysTextBox" Width="50" Margin="5" Text="{Binding Path=DaysText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Broj dana:"/>
-            <Button x:Name="ButtonSearch" Content="Search" Margin="5" Width="100" Style="{StaticResource DefaultButton}" Click="ButtonSearch_Click"/>
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBox x:Name="DaysTextBox" Width="100" Text="{Binding Path=DaysText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Broj dana:"/>
+                <TextBlock Foreground="Red" FontSize="12" Text="{Binding DaysTextError}" Visibility="{Binding DaysTextError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="100" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Button x:Name="ButtonSearch" Content="Pretraži" Margin="5" Width="100" VerticalAlignment="Top" Height="20" Style="{StaticResource DefaultButton}" Click="ButtonSearch_Click"/>
         </StackPanel>
 
         <!-- Rezultati pretrage -->

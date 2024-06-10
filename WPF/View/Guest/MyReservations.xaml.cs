@@ -1,5 +1,7 @@
 ﻿using BookingApp.Domain.Model;
+using BookingApp.DTO;
 using BookingApp.WPF.ViewModel.Guest;
+using MaterialDesignThemes.Wpf;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,13 +24,20 @@ namespace BookingApp.WPF.View.Guest
         private MyReservationsViewModel _viewModel;
         private GuestMainWindow _guestMainWindow;
 
-        public MyReservations(User guest, GuestMainWindow guestMainWindow)
+        public MyReservations(User guest, GuestMainWindow guestMainWindow, SnackbarMessageQueue messageQueue)
         {
             InitializeComponent();
-            _viewModel = new MyReservationsViewModel(guest, guestMainWindow);
+            _viewModel = new MyReservationsViewModel(guest, guestMainWindow, messageQueue);
             DataContext = _viewModel;
             ReservationsListBox.ItemsSource = _viewModel.ReservationInfos;
             _guestMainWindow = guestMainWindow;
+        }
+        private void ReservationsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ReservationsListBox.SelectedItem != null)
+            {
+                _viewModel.NavigateToAccommodationReservationForm(ReservationsListBox.SelectedItem as ReservationDisplayDTO);
+            }
         }
     }
 }

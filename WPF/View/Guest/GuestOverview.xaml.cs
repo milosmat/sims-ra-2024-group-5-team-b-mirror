@@ -1,17 +1,22 @@
-﻿using BookingApp.Domain.Model;
-using BookingApp.Domain.RepositoryInterfaces;
-using BookingApp.Repository;
-using Syncfusion.Windows.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using BookingApp.Application.UseCases;
 using BookingApp.Commands;
+using BookingApp.Domain.Model;
+using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Repository;
+using MaterialDesignThemes.Wpf;
+using Syncfusion.Windows.Shared;
+
 namespace BookingApp.WPF.View.Guest
 {
     public partial class GuestOverview : Page, INotifyPropertyChanged
@@ -19,8 +24,26 @@ namespace BookingApp.WPF.View.Guest
         private AccommodationReservationRepository _accommodationReservationRepository = new AccommodationReservationRepository();
         private ReservationModificationRequestRepository _reservationModificationRequestRepository = new ReservationModificationRequestRepository();
         public static ObservableCollection<Accommodation> Accommodations { get; set; }
-        public List<Location> locations { get; set; }
-        public string SelectedLocation { get; set; }
+        public List<Location> Locations { get; set; }
+
+        private Location _selectedLocation;
+        public Location SelectedLocation
+        {
+            get => _selectedLocation;
+            set
+            {
+                if (_selectedLocation != value)
+                {
+                    _selectedLocation = value;
+                    OnPropertyChanged(nameof(SelectedLocation));
+                    OnPropertyChanged(nameof(SelectedLocationDisplayName));
+                    Debug.WriteLine($"SelectedLocation changed to: {_selectedLocation?.DisplayName}");
+                }
+            }
+        }
+
+        // Novo svojstvo koje vraća DisplayName odabrane lokacije
+        public string SelectedLocationDisplayName => _selectedLocation?.DisplayName;
         public User LoggedInGuest { get; set; }
         public ICommand ToggleTypeCommand { get; set; }
         public List<string> selectedTypes { get; set; } = new List<string>();
@@ -29,6 +52,8 @@ namespace BookingApp.WPF.View.Guest
         public GuestMainWindow _guestMainWindow;
         public ICommand ReserveCommand { get; set; }
 
+        private SingleImagePathConverter _imagePathConverter;
+        private ISnackbarMessageQueue _messageQueue;
         private string _nameText;
         public string NameText
         {
@@ -36,6 +61,7 @@ namespace BookingApp.WPF.View.Guest
             set
             {
                 _nameText = value;
+                ValidateNameText();
                 OnPropertyChanged(nameof(NameText));
             }
         }
@@ -47,6 +73,7 @@ namespace BookingApp.WPF.View.Guest
             set
             {
                 _guestsText = value;
+                ValidateGuestsText();
                 OnPropertyChanged(nameof(GuestsText));
             }
         }
@@ -58,11 +85,45 @@ namespace BookingApp.WPF.View.Guest
             set
             {
                 _daysText = value;
+                ValidateDaysText();
                 OnPropertyChanged(nameof(DaysText));
             }
         }
 
-        public GuestOverview(User guest, GuestMainWindow guestMainWindow)
+        private string _nameTextError;
+        public string NameTextError
+        {
+            get { return _nameTextError; }
+            set
+            {
+                _nameTextError = value;
+                OnPropertyChanged(nameof(NameTextError));
+            }
+        }
+
+        private string _guestsTextError;
+        public string GuestsTextError
+        {
+            get { return _guestsTextError; }
+            set
+            {
+                _guestsTextError = value;
+                OnPropertyChanged(nameof(GuestsTextError));
+            }
+        }
+
+        private string _daysTextError;
+        public string DaysTextError
+        {
+            get { return _daysTextError; }
+            set
+            {
+                _daysTextError = value;
+                OnPropertyChanged(nameof(DaysTextError));
+            }
+        }
+
+        public GuestOverview(User guest, GuestMainWindow guestMainWindow, ISnackbarMessageQueue messageQueue)
         {
             InitializeComponent();
             DataContext = this;
@@ -70,29 +131,36 @@ namespace BookingApp.WPF.View.Guest
             _accommodationRepository = new AccommodationRepository();
             Accommodations = new ObservableCollection<Accommodation>(_accommodationRepository.GetAll());
             _locationRepository = new LocationRepository();
-            locations = _locationRepository.GetAll();
+            Locations = _locationRepository.GetAll();
             ButtonSearch.Click += ButtonSearch_Click;
             ToggleTypeCommand = new DelegateCommand<string>(ToggleType);
             GuestsTextBox.Text = "0";
             DaysTextBox.Text = "0";
             ReserveCommand = new RelayCommand(param => ReserveAccommodation(param as Accommodation));
+            _messageQueue = messageQueue;
             CheckReservationModificationRequests();
             _guestMainWindow = guestMainWindow;
+
+            _imagePathConverter = new SingleImagePathConverter(); // Inicijalizacija konvertera
+            
         }
 
         private void CheckReservationModificationRequests()
         {
             var userReservations = _accommodationReservationRepository.GetByUser(LoggedInGuest);
-
+            var flag = false;
             foreach (var reservation in userReservations)
             {
                 var modificationRequest = _reservationModificationRequestRepository.GetByReservationId(reservation.Id);
 
                 if (modificationRequest != null && modificationRequest.Status != ReservationModificationRequest.RequestStatus.PENDING)
                 {
-                    string message = $"Status of your reservation has been changed!.";
-                    MessageBox.Show(message, "Reservation Status Change", MessageBoxButton.OK, MessageBoxImage.Information);
+                    flag = true;
                 }
+            }
+            if (flag)
+            {
+                _messageQueue.Enqueue("Status of your reservation has been changed!");
             }
         }
 
@@ -119,19 +187,23 @@ namespace BookingApp.WPF.View.Guest
 
         private void ButtonSearch_Click(object sender, RoutedEventArgs e)
         {
-            string name = NameText;
-            string locationString = SelectedLocation;
-            int locationId = -1;
+            if (!ValidateFields())
+            {
+                return;
+            }
+
+            string name = NameText.Trim();
+            int locationId = -15;
+            foreach (var loc in Locations)
+            {
+                if (loc.ToString().Equals(SelectedLocationDisplayName))
+                {
+                    locationId = loc.Id;
+                }
+            }
             int guests = string.IsNullOrEmpty(GuestsText) ? 0 : Convert.ToInt32(GuestsText);
             int days = string.IsNullOrEmpty(DaysText) ? 0 : Convert.ToInt32(DaysText);
             List<Accommodation> filteredAccommodations = new List<Accommodation>();
-
-            foreach (var loc in locations)
-            {
-                if (loc.ToString().Equals(locationString))
-                    locationId = loc.Id;
-            }
-
             if (selectedTypes.Any())
             {
                 foreach (var type in selectedTypes)
@@ -149,7 +221,6 @@ namespace BookingApp.WPF.View.Guest
             ResultsPanel.ItemsSource = filteredAccommodations;
         }
 
-
         private bool FindAccommodation(Accommodation accommodation, string name, int locationId, string type, int guests, int days)
         {
             return (string.IsNullOrWhiteSpace(name) || accommodation.Name.ToLower().Contains(name.ToLower())) &&
@@ -157,6 +228,51 @@ namespace BookingApp.WPF.View.Guest
                     (guests <= 0 || accommodation.MaxGuests >= guests) &&
                     (days <= 0 || accommodation.MinReservations <= days) &&
                     (accommodation.LocationId == locationId || locationId == -1);
+        }
+
+        private void ValidateNameText()
+        {
+            if (!string.IsNullOrWhiteSpace(NameText) && Regex.IsMatch(NameText, @"^\d+$"))
+            {
+                NameTextError = "Naziv ne sme sadržati brojeve.";
+            }
+            else
+            {
+                NameTextError = null;
+            }
+        }
+
+        private void ValidateGuestsText()
+        {
+            if (!string.IsNullOrWhiteSpace(GuestsText) && !int.TryParse(GuestsText, out _))
+            {
+                GuestsTextError = "Broj gostiju mora biti broj.";
+            }
+            else
+            {
+                GuestsTextError = null;
+            }
+        }
+
+        private void ValidateDaysText()
+        {
+            if (!string.IsNullOrWhiteSpace(DaysText) && !int.TryParse(DaysText, out _))
+            {
+                DaysTextError = "Broj dana mora biti broj.";
+            }
+            else
+            {
+                DaysTextError = null;
+            }
+        }
+
+        private bool ValidateFields()
+        {
+            ValidateNameText();
+            ValidateGuestsText();
+            ValidateDaysText();
+
+            return string.IsNullOrWhiteSpace(NameTextError) && string.IsNullOrWhiteSpace(GuestsTextError) && string.IsNullOrWhiteSpace(DaysTextError);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -182,6 +298,6 @@ namespace BookingApp.WPF.View.Guest
                 _guestMainWindow.AccommodationReservationFormOpener(selectedAccommodation, LoggedInGuest);
             }
         }
-
     }
+
 }

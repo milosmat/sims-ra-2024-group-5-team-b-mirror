@@ -19,7 +19,23 @@ namespace BookingApp.DTO
                 }
             }
         }
+
+        private Accommodation accommodation;
+        public Accommodation Accommodation
+        {
+            get { return accommodation; }
+            set
+            {
+                if (accommodation != value)
+                {
+                    accommodation = value;
+                    OnPropertyChanged(nameof(Accommodation));
+                }
+            }
+        }
+
         public bool HasModificationRequest { get; set; }
+
         private DateTime startDate;
         public DateTime StartDate
         {
@@ -96,9 +112,10 @@ namespace BookingApp.DTO
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public ReservationDisplayDTO(string accommodationName, DateTime startDate, DateTime endDate, AccommodationReservation reservation, string ownerComment, string requestStatusMessage)
+        public ReservationDisplayDTO(Accommodation accommodation, DateTime startDate, DateTime endDate, AccommodationReservation reservation, string ownerComment, string requestStatusMessage)
         {
-            AccommodationName = accommodationName;
+            Accommodation = accommodation;
+            AccommodationName = accommodation?.Name;
             StartDate = startDate;
             EndDate = endDate;
             Reservation = reservation;

@@ -74,11 +74,6 @@ namespace BookingApp.WPF.ViewModel.Guest
 
         public void Submit()
         {
-            if (string.IsNullOrEmpty(SelectedUrgencyLevel))
-            {
-                MessageBox.Show("Please select a renovation urgency level.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
 
             RenovationRecommendationLevel renovationLevel;
             switch (SelectedUrgencyLevel)

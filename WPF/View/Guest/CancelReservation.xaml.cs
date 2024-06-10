@@ -1,5 +1,6 @@
 ﻿using BookingApp.Domain.Model;
 using BookingApp.WPF.ViewModel.Guest;
+using MaterialDesignThemes.Wpf;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,11 +26,11 @@ namespace BookingApp.WPF.View.Guest
         private CancelReservationViewModel _viewModel;
         private GuestMainWindow _guestMainWindow;
 
-        public CancelReservation(AccommodationReservation reservation, Accommodation accommodation, GuestMainWindow guestMainWindow)
+        public CancelReservation(AccommodationReservation reservation, Accommodation accommodation, GuestMainWindow guestMainWindow, User guest, SnackbarMessageQueue messageQueue)
         {
             InitializeComponent();
             _guestMainWindow = guestMainWindow;
-            _viewModel = new CancelReservationViewModel(reservation, accommodation, _guestMainWindow);
+            _viewModel = new CancelReservationViewModel(reservation, accommodation, _guestMainWindow, guest, messageQueue);
             DataContext = _viewModel;
         }
     }

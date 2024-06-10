@@ -147,8 +147,6 @@ namespace BookingApp.Application.UseCases
         public void ConfirmReservation(int guestNumber, int accommodationId, int guestId, string selectedDateRange, int days, int maxCapacity)
         {
 
-            MessageBox.Show("Reservation successfully confirmed!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-
             DateTime startDate, endDate;
             (startDate, endDate) = ConvertStringToDates(selectedDateRange);
 

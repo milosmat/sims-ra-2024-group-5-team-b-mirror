@@ -4,20 +4,48 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
-      mc:Ignorable="d"
       Title="AnytimeAnywhere"
       Background="{StaticResource SeasaltBrush}">
+    <Page.Resources>
+        <local:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+    </Page.Resources>
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-        <StackPanel x:Name="SearchPanel" Margin="20">
-            <TextBlock Text="Number of people:" Foreground="{StaticResource TextBrush}" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,10"/>
-            <TextBox x:Name="PeopleTextBox" Text="{Binding NumberOfPeople}" Margin="0,0,0,20" Style="{StaticResource FormInput}"/>
-            <TextBlock Text="Start date:" Foreground="{StaticResource TextBrush}" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,10"/>
-            <DatePicker x:Name="StartDatePicker" SelectedDate="{Binding StartDate}" SelectedDateChanged="DatePicker_SelectedDateChanged" Margin="0,0,0,20"/>
-            <TextBlock Text="End date:" Foreground="{StaticResource TextBrush}" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,10"/>
-            <DatePicker x:Name="EndDatePicker" SelectedDate="{Binding EndDate}" SelectedDateChanged="DatePicker_SelectedDateChanged" Margin="0,0,0,20"/>
-            <TextBlock Text="Duration (days):" Foreground="{StaticResource TextBrush}" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,10"/>
-            <TextBox x:Name="DurationTextBox" Text="{Binding Duration}" Margin="0,0,0,20" Style="{StaticResource FormInput}"/>
-            <Button Content="Search" Command="{Binding SearchCommand}" Margin="20,0,20,0" Style="{StaticResource DefaultButton}" HorizontalAlignment="Center" Height="33" Width="129"/>
-        </StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Broj ljudi:" Foreground="{StaticResource TextBrush}" FontSize="16" FontWeight="Bold" VerticalAlignment="Top" Margin="5"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="PeopleTextBox" VerticalAlignment="Top" Text="{Binding NumberOfPeopleString, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5" Style="{StaticResource FormInput}" Height="30" FontSize="16"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Foreground="Red" FontSize="12" Text="{Binding NumberOfPeopleError}" Visibility="{Binding NumberOfPeopleError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="300" TextWrapping="Wrap" Margin="0,0,0,5"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Datum početka:" Foreground="{StaticResource TextBrush}" FontSize="16" FontWeight="Bold" VerticalAlignment="Top" Margin="5"/>
+        <DatePicker Grid.Row="2" Grid.Column="1" x:Name="StartDatePicker" VerticalAlignment="Center" SelectedDate="{Binding StartDate}" SelectedDateChanged="DatePicker_SelectedDateChanged" Width="300" Height="31"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="1" Foreground="Red" FontSize="12" Text="{Binding StartDateError}" Visibility="{Binding StartDateError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="300" TextWrapping="Wrap" Margin="0,0,0,5"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Datum završetka:" Foreground="{StaticResource TextBrush}" FontSize="16" FontWeight="Bold" VerticalAlignment="Top" Margin="5"/>
+        <DatePicker Grid.Row="4" Grid.Column="1" x:Name="EndDatePicker" VerticalAlignment="Center" SelectedDate="{Binding EndDate}" SelectedDateChanged="DatePicker_SelectedDateChanged" Width="300" Height="32"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="1" Foreground="Red" FontSize="12" Text="{Binding EndDateError}" Visibility="{Binding EndDateError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="300" TextWrapping="Wrap" Margin="0,0,0,5"/>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Trajanje (dani):" Foreground="{StaticResource TextBrush}" FontSize="16" FontWeight="Bold" VerticalAlignment="Top" Margin="5"/>
+        <TextBox Grid.Row="6" Grid.Column="1" x:Name="DurationTextBox" VerticalAlignment="Top" Text="{Binding DurationString, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5" Style="{StaticResource FormInput}" Height="30" FontSize="16"/>
+        <TextBlock Grid.Row="7" Grid.Column="1" Foreground="Red" FontSize="12" Text="{Binding DurationError}" Visibility="{Binding DurationError, Converter={StaticResource StringToVisibilityConverter}}" MaxWidth="300" TextWrapping="Wrap" Margin="0,0,0,5"/>
+
+        <Button Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Content="Pretraži" Command="{Binding SearchCommand}" Margin="20,10,20,0" Style="{StaticResource DefaultButton}" HorizontalAlignment="Center" Height="40" Width="160" FontSize="16"/>
     </Grid>
 </Page>

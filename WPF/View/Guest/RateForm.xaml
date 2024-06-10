@@ -5,7 +5,9 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
       mc:Ignorable="d"
-      Title="RateForm" Height="450" Width="800">
+      Title="RateForm" Height="450" Width="800"
+      Background="{StaticResource SeasaltBrush}">
+
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -19,14 +21,14 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Text="Rate Accommodation" FontWeight="Bold" FontSize="16" Margin="10" HorizontalAlignment="Center"/>
+        <TextBlock Grid.Row="0" Text="Oceni smeštaj" FontWeight="Bold" FontSize="16" Margin="10" HorizontalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
 
         <Grid Grid.Row="1" Margin="10" HorizontalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Cleanliness (1-5):" VerticalAlignment="Center" Margin="0 10 10 0"/>
+            <TextBlock Text="Čistoća (1-5):" VerticalAlignment="Center" Margin="0 10 10 0" Foreground="{StaticResource TextBrush}"/>
             <Slider Name="CleanlinessSlider" Minimum="1" Maximum="5" Value="3" Width="400" TickFrequency="1" IsSnapToTickEnabled="True" Grid.Column="1" VerticalAlignment="Center"/>
         </Grid>
 
@@ -35,22 +37,22 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Owner's correctness (1-5):" VerticalAlignment="Center" Margin="0 10 10 0"/>
+            <TextBlock Text="Vlasnikova ispravnost (1-5):" VerticalAlignment="Center" Margin="0 10 10 0" Foreground="{StaticResource TextBrush}"/>
             <Slider Name="OwnersCorrectnessSlider" Minimum="1" Maximum="5" Value="3" Width="400" TickFrequency="1" IsSnapToTickEnabled="True" Grid.Column="1" VerticalAlignment="Center"/>
         </Grid>
 
         <StackPanel Grid.Row="3" Margin="10" HorizontalAlignment="Center">
-            <TextBlock Text="Additional comments:" Margin="0 0 5 0"/>
+            <TextBlock Text="Dodatni komentari:" Margin="0 0 5 0" Foreground="{StaticResource TextBrush}"/>
             <DockPanel HorizontalAlignment="Center">
-                <TextBox Name="CommentsTextBox" Margin="0 0 0 5" Height="100" Width="400" VerticalScrollBarVisibility="Auto" DockPanel.Dock="Left"/>
-                <Button Command="{Binding AddPicturesCommand}" DockPanel.Dock="Right" Background="Transparent" BorderBrush="Transparent" Cursor="Hand" Height="24" Width="24">
-                    <Image Source="spajalica_icon.png" Width="24" Height="24"/>
+                <TextBox Name="CommentsTextBox" Margin="0 0 0 5" Height="100" Width="400" VerticalScrollBarVisibility="Auto" DockPanel.Dock="Left" Style="{StaticResource FormInput}"/>
+                <Button Command="{Binding AddPicturesCommand}" DockPanel.Dock="Right" Background="Transparent" BorderBrush="Transparent" Cursor="Hand" Height="28" Width="28">
+                    <Image Source="D:\SIMS_projekat\sims-ra-2024-group-5-team-b\Resources\Images\Guest\paperclip.png" Width="24" Height="24"/>
                 </Button>
             </DockPanel>
         </StackPanel>
 
-        <Button Grid.Row="4" Content="Renovation Recommendation" Command="{Binding RenovationRecommendationCommand}" Margin="10" HorizontalAlignment="Center" Width="200"/>
+        <Button Grid.Row="4" Content="Preporuka za renoviranje" Command="{Binding RenovationRecommendationCommand}" Margin="10" HorizontalAlignment="Center" Width="200" Height="25" Style="{StaticResource DefaultButton}"/>
 
-        <Button Grid.Row="5" Content="Rate" Command="{Binding RateCommand}" Margin="10" HorizontalAlignment="Center" Width="200"/>
+        <Button Grid.Row="5" Content="Oceni" Command="{Binding RateCommand}" Margin="10" HorizontalAlignment="Center" Width="200" Style="{StaticResource DefaultButton}" Height="30"/>
     </Grid>
 </Page>

@@ -89,7 +89,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             _reservation.IsAccommodationAndOwnerRated = true;
             _reservationService.Update(_reservation);
 
-            MessageBox.Show("Accommodation and owner successfully rated.");
+            
             _rateFormPage.NavigationService.GoBack();
         }
     }

@@ -6,7 +6,8 @@
       xmlns:local="clr-namespace:BookingApp.WPF.View.Guest"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ForumForm">
+      Title="ForumForm"
+      Background="{StaticResource SeasaltBrush}">
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -19,7 +20,8 @@
             <Button Content="Dodaj novi forum"
                     Width="120"
                     Margin="0,0,10,0"
-                    Command="{Binding CreateForumCommand}"/>
+                    Command="{Binding CreateForumCommand}"
+                    Style="{StaticResource DefaultButton}" Height="32"/>
         </StackPanel>
 
         <!-- ListView to display all forums -->
@@ -28,10 +30,11 @@
                   Margin="10"
                   ItemsSource="{Binding Forums}"
                   SelectedItem="{Binding SelectedForum}"
-                  SelectionChanged="ForumsListView_SelectionChanged">
+                  SelectionChanged="ForumsListView_SelectionChanged"
+                  Background="{StaticResource SeasaltBrush}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderThickness="1" BorderBrush="LightGray" Padding="5" Margin="5">
+                    <Border BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" Padding="5" Margin="5">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -43,14 +46,14 @@
 
                             <StackPanel Grid.Column="0" Orientation="Horizontal">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Lokacija:" FontWeight="Bold" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding Location}" Margin="5,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Lokacija:" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
+                                    <TextBlock Text="{Binding Location}" Margin="5,0" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
                                 </StackPanel>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="58" Margin="250,15,5,0"/>
+                                    <TextBlock Text="58" Margin="250,15,5,0" Foreground="{StaticResource TextBrush}"/>
                                     <Image Source="comment_icon.png" Width="20" Height="20" HorizontalAlignment="Right" Margin="0,0,5,0"/>
                                 </StackPanel>
                             </StackPanel>
@@ -58,11 +61,11 @@
                             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                                 <StackPanel Orientation="Horizontal">
                                     <Image Source="user_icon.png" Width="20" Height="20"/>
-                                    <TextBlock Text="Ime korisnika" Margin="255,0,10,0"/>
+                                    <TextBlock Text="Ime korisnika" Margin="255,0,10,0" Foreground="{StaticResource TextBrush}"/>
                                 </StackPanel>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="3" Text="{Binding Comment}" TextWrapping="Wrap" Margin="300,25,5,5"/>
+                            <TextBlock Grid.Column="3" Text="{Binding Comment}" TextWrapping="Wrap" Margin="300,25,5,5" Foreground="{StaticResource TextBrush}"/>
                         </Grid>
                     </Border>
                 </DataTemplate>

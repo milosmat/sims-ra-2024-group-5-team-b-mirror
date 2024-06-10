@@ -9,6 +9,8 @@
                 <ResourceDictionary Source="Themes/TouristLightTheme.xaml"/>
                 <ResourceDictionary Source="Styles/TouristStyles.xaml"/>
                 <ResourceDictionary Source="Styles/GuestStyle.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.Indigo.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

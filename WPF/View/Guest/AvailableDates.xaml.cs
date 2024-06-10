@@ -39,5 +39,6 @@ namespace BookingApp.WPF.View.Guest
                 viewModel.SelectDate(dateRange);
             }
         }
+
     }
 }

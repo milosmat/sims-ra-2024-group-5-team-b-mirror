@@ -18,7 +18,7 @@ namespace BookingApp.WPF.ViewModel.Guest
         private readonly AccommodationReservationService _reservationService;
         private readonly User _guest;
         private readonly GuestMainWindow _guestMainWindow;
-
+        public SingleImagePathConverter pathConverter;
         private List<Accommodation> _availableAccommodations;
         public List<Accommodation> AvailableAccommodations
         {
@@ -39,7 +39,7 @@ namespace BookingApp.WPF.ViewModel.Guest
             _reservationService = new AccommodationReservationService(accommodationService, Injector.CreateInstance<IAccommodationReservationRepository>());
             _guest = guest;
             _guestMainWindow = guestMainWindow;
-
+            pathConverter = new SingleImagePathConverter();
             SearchAvailableAccommodations(numberOfPeople, startDate, endDate, duration);
 
             SelectAccommodationCommand = new RelayCommand(SelectAccommodation);
@@ -62,7 +62,6 @@ namespace BookingApp.WPF.ViewModel.Guest
             var accommodation = parameter as Accommodation;
             if (accommodation != null)
             {
-                MessageBox.Show($"You selected: {accommodation.Name}", "Accommodation Selected", MessageBoxButton.OK, MessageBoxImage.Information);
                 // Implement any further action after selecting an accommodation, like navigating to details page.
                 _guestMainWindow.AccommodationReservationFormOpener(accommodation, _guest);
             }

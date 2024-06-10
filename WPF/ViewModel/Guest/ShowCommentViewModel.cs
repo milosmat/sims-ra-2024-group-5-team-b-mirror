@@ -134,7 +134,6 @@ namespace BookingApp.WPF.ViewModel.Guest
                 _forumService.Update(_forum);
                 IsCancelled = true;
                 NegateCancelled = false;
-                MessageBox.Show("Forum has been cancelled.");
                 OnPropertyChanged(nameof(IsUserCreator));
                 OnPropertyChanged(nameof(IsCancelled));
             }
@@ -156,7 +155,6 @@ namespace BookingApp.WPF.ViewModel.Guest
                 _forumCommentService.Save(newComment);
                 LoadComments(_forum.Id); // Refresh comments
                 NewCommentText = string.Empty;
-                MessageBox.Show("Comment has been submitted.");
                 _forumCommentService.IsForumUseful(_forum.Id);
             }
         }
